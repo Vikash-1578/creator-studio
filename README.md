@@ -24,7 +24,7 @@ What the voice says is what shows on screen, at the exact moment it is said.
 | HyperFrames | HTML से MP4 video बनाता है, agents के लिए ही बना है | laptop (Node + Chrome) |
 | ElevenLabs | अभी की voice, क्योंकि इसमें credits हैं | online API |
 | OmniVoice (बाद में) | free local TTS, ElevenLabs की जगह लेने के लिए: github.com/k2-fsa/OmniVoice | laptop (NVIDIA GPU) |
-| Hermes Agent + DeepSeek | पूरे studio को चलाने वाला agent, budget करीब $10 | laptop + DeepSeek API |
+| Hermes Agent + DeepSeek | **Manager agent** — मैं इसी से आम बातचीत की तरह बात करूँगा; यह पीछे बाकी tools और sub-agents को सोच-समझकर prompt देकर चलाएगा। Budget करीब $10 | laptop + DeepSeek API |
 
 ## Visuals: 5 free sources
 
@@ -53,8 +53,31 @@ What the voice says is what shows on screen, at the exact moment it is said.
 | 1 | फैसले: tools, voice और visuals तय करना | हो गया (20 Dec 2026) |
 | 2 | Laptop setup: Python, Node, ffmpeg ([docs/laptop-setup.md](docs/laptop-setup.md)) | अगला |
 | 3 | Tools एक-एक करके जोड़ना: WhisperX, librosa, HyperFrames, ElevenLabs | बाकी |
-| 4 | Hermes Agent को DeepSeek के साथ लगाना, ताकि वो studio चलाए (budget करीब $10) | बाकी |
+| 4 | **Manager agent** लगाना (Hermes + DeepSeek): मैं उससे normal बातचीत में काम कहूँगा, वो हर tool और sub-agent को अच्छे, सोचे-समझे prompt देकर चलाएगा — [नीचे देखें](#manager-agent-कैसा-होगा) (budget करीब $10) | बाकी |
 | 5 | एक छोटा test video बनाना | बाकी |
+
+## Manager agent कैसा होगा
+
+कदम 4 का असली मक़सद यह है:
+
+**एक manager agent होगा, जिससे मैं आम बातचीत की तरह बात करूँगा।** कोई command सीखने की
+ज़रूरत नहीं — "कल वाली video में captions थोड़े बड़े कर दो" जैसा कहना काफ़ी हो।
+
+वो manager पीछे खुद तय करेगा कि कौन-सा tool या sub-agent चलाना है (WhisperX, librosa,
+HyperFrames, ElevenLabs, Pexels/Pixabay), और **हर एक को सोचा-समझा, पूरा prompt देगा** —
+आधा-अधूरा निर्देश नहीं। उसके ज़िम्मे ये बातें हैं:
+
+- **मेरी बात को पूरे काम में खोलना।** एक लाइन की माँग से पूरा brief बनाना: किस भाग में
+  बदलाव, कौन-सा शब्द कब, कौन-सा visual source, कौन-सा हिस्सा हाथ नहीं लगाना।
+- **हर sub-agent को उसका context देना।** उसे यह भी बताना कि नतीजा कैसा *लगना* चाहिए,
+  सिर्फ़ यह नहीं कि क्या करना है।
+- **नतीजा ख़ुद जाँचना** — `hyperframes check` चलाना, frames देखना — और ठीक न लगे तो
+  बेहतर prompt के साथ दोबारा करवाना, मुझसे पूछे बिना।
+- **मुझसे इंसान की तरह बात करना:** क्या हुआ, क्या बाकी है, कहाँ फँसा।
+
+**सबसे ज़रूरी शर्त: नतीजा robotic या अजीब न लगे।** न आवाज़, न शब्द, न cuts, न captions।
+यही इस agent की सफलता की कसौटी है — "काम हो गया" काफ़ी नहीं, "देखने-सुनने में अच्छा लगा"
+चाहिए। इसीलिए prompt की गुणवत्ता इस कदम का मुख्य काम है, कोई बाद में जोड़ी जाने वाली चीज़ नहीं।
 
 ## Keys और passwords
 

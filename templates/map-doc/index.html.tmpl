@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<style>
+  :root { --ground:#0a0a0c; --ink:#f2efe8; --dim:#9a9793; --key:#f5c518; --red:#e03131;
+          --line:rgba(242,239,232,.16); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:var(--ground); }
+  #root { width:100%; height:100%; position:relative;
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; }
+  .clip { position:absolute; inset:0; }
+
+  #bg { position:absolute; inset:0;
+    background:
+      radial-gradient(130% 100% at 50% 34%, #17171b 0%, #0a0a0c 60%, #060607 100%),
+      repeating-linear-gradient(94deg, rgba(255,255,255,.012) 0 2px, transparent 2px 5px); }
+  #scan { position:absolute; inset:0; opacity:.45;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+
+  .bar { position:absolute; left:110px; right:110px; display:flex;
+    justify-content:space-between; align-items:center;
+    font-size:28px; letter-spacing:.3em; text-transform:uppercase; color:var(--dim); }
+  #top { top:66px; }
+  #top b { color:var(--ink); font-weight:600; letter-spacing:.42em; }
+
+  /* hook title card */
+  #title { position:absolute; left:0; right:0; top:360px; text-align:center;
+    font-family:Georgia,"Times New Roman",serif; font-size:118px; letter-spacing:.06em;
+    color:var(--ink); opacity:0; }
+  #title small { display:block; margin-top:26px; font-family:"Segoe UI",Arial,sans-serif;
+    font-size:30px; letter-spacing:.44em; color:var(--key); text-transform:uppercase; }
+
+  /* stage: B-roll left, globe right */
+  #stage { position:absolute; left:110px; right:110px; top:150px; height:540px; }
+  #brollbox { position:absolute; left:0; top:0; width:840px; height:540px; overflow:hidden;
+    border:1px solid var(--line); opacity:0; }
+  #broll { width:100%; height:100%; object-fit:cover; filter:saturate(.45) contrast(1.08); }
+  #broll-ph { width:100%; height:100%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:20px; color:var(--dim);
+    background:repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 14px, transparent 14px 28px); }
+  .ph-t { font-size:34px; letter-spacing:.34em; color:var(--ink); }
+  .ph-s { font-size:26px; max-width:620px; text-align:center; line-height:1.6; }
+
+  #globebox { position:absolute; right:0; top:0; width:700px; height:540px; opacity:0; }
+  #globe { width:700px; height:540px; }
+  #g-sphere { fill:#0e0e12; stroke:var(--line); stroke-width:1; }
+  #g-grat { fill:none; stroke:rgba(242,239,232,.10); stroke-width:.8; }
+  #g-land { fill:#2a2a31; stroke:#3b3b44; stroke-width:.6; }
+  #g-usa  { fill:#6b2020; stroke:var(--red); stroke-width:2.4; opacity:0; }
+  .route  { fill:none; stroke:var(--key); stroke-width:2.6; opacity:.9; }
+
+  /* captions */
+  #caps { position:absolute; left:160px; right:160px; top:716px; text-align:center;
+    font-family:Georgia,"Times New Roman",serif; font-size:52px; line-height:1.36; }
+  .w { opacity:0; color:#8d8a84; display:inline-block; margin:0 .12em; }
+  .w.on { color:var(--ink); }
+  .w.key.on { color:var(--key); }
+
+  /* archive card (README source 4: HTML card, no screenshots) */
+  #card { position:absolute; left:360px; top:706px; width:1200px; padding:28px 34px;
+    background:#121216; border:1px solid var(--line); border-left:5px solid var(--key);
+    opacity:0; }
+  #card .src { font-size:24px; letter-spacing:.3em; color:var(--dim); text-transform:uppercase; }
+  #card .hl { margin-top:14px; font-family:Georgia,serif; font-size:40px; color:var(--ink); }
+  #card .hl em { font-style:normal; background:rgba(245,197,24,.22);
+    box-shadow:inset 0 -2px 0 var(--key); padding:0 6px; }
+
+  #tcl { position:absolute; right:110px; bottom:116px; font-size:28px; letter-spacing:.3em;
+    text-transform:uppercase; color:var(--dim); text-align:right; }
+  #tc { position:absolute; right:110px; bottom:62px;
+    font-family:Consolas,"Courier New",monospace; font-size:36px; color:var(--key);
+    text-align:right; }
+  #track { position:absolute; left:110px; right:110px; bottom:36px; height:3px;
+    background:rgba(255,255,255,.12); }
+  #fill { position:absolute; inset:0; background:var(--key); transform-origin:left center; }
+  #credit { position:absolute; left:110px; bottom:68px; font-size:28px; color:var(--dim);
+    letter-spacing:.14em; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__"
+       data-width="1920" data-height="1080">
+    <div id="scene-main" class="clip" data-start="0" data-duration="__TOTAL__" data-track-index="0">
+      <div id="bg"></div><div id="scan"></div>
+
+      <div class="bar" id="top"><span><b>VERIOVA</b></span><span>WhisperX &middot; D3 &middot; Natural Earth</span></div>
+
+      <div id="title">THE OLD WORDS<small>1961 &mdash; and what they ask</small></div>
+
+      <div id="stage">
+        <div id="brollbox">__BROLL_HTML__</div>
+        <div id="globebox">
+          <svg id="globe" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid meet">
+            <path id="g-sphere"></path>
+            <path id="g-grat"></path>
+            <path id="g-land"></path>
+            <path id="g-usa"></path>
+            <g id="g-routes"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="caps">
+          __WORDS_HTML__
+      </div>
+
+      <div id="card">
+        <div class="src">Archive &middot; Inaugural Address &middot; 20 January 1961</div>
+        <div class="hl">Ask what you can do for <em>your country</em></div>
+      </div>
+
+      <div id="tcl">film time</div>
+      <div id="tc">00.00s</div>
+      <div id="track"><div id="fill"></div></div>
+      <div id="credit">__CREDIT__</div>
+    </div>
+    <audio id="vo" src="assets/vo.wav" data-start="0" data-duration="__AUDIO_DUR__"></audio>
+  </div>
+
+<script>
+const TOPO = __TOPO__;
+const WORDS = __WORDS_JSON__;
+const TOTAL = __TOTAL__;
+const T_AMER = __T_AMER__, T_COUNTRY = __T_COUNTRY__, T_ASK2 = __T_ASK2__, T_END = __T_END__;
+const FOCUS = [__FOCUS_L__, __FOCUS_P__];
+const ROUTES = __ROUTES__;
+const USA_LL = [-98.0, 39.0];
+
+const $ = (s) => document.querySelector(s);
+const els = WORDS.map(w => document.getElementById("w" + w.i));
+const tcEl = $("#tc");
+
+/* ---- globe (D3 orthographic over Natural Earth) ---- */
+const land = topojson.feature(TOPO, TOPO.objects.land);
+const countries = topojson.feature(TOPO, TOPO.objects.countries);
+const usa = countries.features.find(f => String(f.id) === "840");
+const grat = d3.geoGraticule10();
+const proj = d3.geoOrthographic().scale(250).translate([350, 300]).clipAngle(90);
+const geoPath = d3.geoPath(proj);
+
+const routesG = $("#g-routes");
+const interp = ROUTES.map(r => d3.geoInterpolate(USA_LL, r));
+const routeEls = ROUTES.map(() => {
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("class", "route"); routesG.appendChild(p); return p;
+});
+
+const state = { rl: 20, rp: -12, route: 0 };
+
+function drawGlobe() {
+  proj.rotate([state.rl, state.rp]);
+  $("#g-sphere").setAttribute("d", geoPath({ type: "Sphere" }) || "");
+  $("#g-grat").setAttribute("d", geoPath(grat) || "");
+  $("#g-land").setAttribute("d", geoPath(land) || "");
+  if (usa) $("#g-usa").setAttribute("d", geoPath(usa) || "");
+  routeEls.forEach((el, i) => {
+    if (state.route <= 0) { el.setAttribute("d", ""); return; }
+    const pts = [];
+    for (let k = 0; k <= 36; k++) pts.push(interp[i](state.route * k / 36));
+    el.setAttribute("d", geoPath({ type: "LineString", coordinates: pts }) || "");
+  });
+}
+drawGlobe();
+
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+/* hook title card */
+tl.fromTo("#title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0)
+  .to("#title", { opacity: 0, duration: 0.45, ease: "power2.in" }, T_AMER - 0.55);
+
+/* B-roll enters on "Americans" */
+tl.fromTo("#brollbox", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, T_AMER);
+
+/* globe rises, and lands on the USA exactly when "country" is said */
+tl.fromTo("#globebox", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, T_COUNTRY - 1.5)
+  .fromTo(state, { rl: 20, rp: -12 },
+    { rl: FOCUS[0], rp: FOCUS[1], duration: 1.5, ease: "power2.inOut" }, T_COUNTRY - 1.5)
+  .fromTo("#g-usa", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T_COUNTRY);
+
+/* routes draw out on the second "ask" */
+tl.fromTo(state, { route: 0 }, { route: 1, duration: 1.6, ease: "power2.inOut" }, T_ASK2);
+
+/* archive card on the last word */
+tl.to("#caps", { opacity: 0, duration: 0.4, ease: "power2.in" }, T_END + 0.5)
+  .fromTo("#card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T_END + 0.9);
+
+/* words appear on their own spoken time */
+WORDS.forEach(w => {
+  tl.fromTo(els[w.i], { opacity: 0, y: 12, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, w.s);
+});
+
+tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+
+/* Redraw AFTER the tweens have written `state`.
+   एक tween का onUpdate timeline के children के क्रम से चलता है. यह redraw सबसे
+   पहले (start 0) चलता था, इसलिए हर seek पर globe पिछले frame की स्थिति दिखाता था -
+   parallel render में हर worker के शुरुआती frames ग़लत आते.
+   Root timeline का onUpdate children के render के बाद चलता है: वही सही hook है. */
+tl.eventCallback("onUpdate", () => {
+  const t = tl.time();
+  tcEl.textContent = t.toFixed(2).padStart(5, "0") + "s";
+  WORDS.forEach(w => els[w.i].classList.toggle("on", t >= w.s));
+  drawGlobe();
+});
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

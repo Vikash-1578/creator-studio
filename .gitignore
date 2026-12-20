@@ -17,3 +17,10 @@ cache/
 *.mp4
 *.wav
 *.mp3
+
+# Local binary tools (ffmpeg 7 shared libs for torchcodec) - stay off GitHub
+tools/
+
+# Generated projects: code (index.html, meta.json) रहेगा, media और build artifacts नहीं
+projects/*/assets/
+projects/*/.hyperframes/

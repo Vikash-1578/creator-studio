@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  :root { --ground:#0a0a0c; --ink:#f2efe8; --dim:#9a9793; --key:#f5c518; --red:#e03131; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:var(--ground); }
+  #root { width:100%; height:100%; position:relative;
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; }
+  .clip { position:absolute; inset:0; }
+  /* paper/vignette ground */
+  #bg { position:absolute; inset:0;
+    background:
+      radial-gradient(120% 90% at 50% 38%, #17171b 0%, #0a0a0c 62%, #060607 100%),
+      repeating-linear-gradient(94deg, rgba(255,255,255,.012) 0 2px, transparent 2px 5px); }
+  #scan { position:absolute; inset:0; opacity:.5;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+
+  .bar { position:absolute; left:120px; right:120px; display:flex;
+    justify-content:space-between; align-items:center;
+    font-size:28px; letter-spacing:.30em; text-transform:uppercase; color:var(--dim); }
+  #top { top:84px; }
+  #top b { color:var(--ink); font-weight:600; letter-spacing:.42em; }
+
+  #quote { position:absolute; left:50%; top:50%; transform:translate(-50%,-54%);
+    width:1480px; text-align:center;
+    font-family:Georgia,"Times New Roman",serif; font-size:74px; line-height:1.42;
+    color:var(--ink); }
+  .w { opacity:0; color:#8d8a84; transition:none; display:inline-block; margin:0 .13em; }
+  .w.on { color:var(--ink); }
+  .w.key.on { color:var(--key); }
+
+  #callout { position:absolute; pointer-events:none; opacity:0; }
+  #callout ellipse { fill:none; stroke:var(--red); stroke-width:5; }
+
+  #tc { position:absolute; left:120px; bottom:150px;
+    font-family:Consolas,"Courier New",monospace; font-size:34px; color:var(--key);
+    letter-spacing:.06em; }
+  #tcl { position:absolute; left:120px; bottom:200px; font-size:28px;
+    letter-spacing:.3em; text-transform:uppercase; color:var(--dim); }
+  #said { position:absolute; right:120px; bottom:150px;
+    font-family:Consolas,"Courier New",monospace; font-size:34px; color:var(--ink); }
+
+  #track { position:absolute; left:120px; right:120px; bottom:96px; height:3px;
+    background:rgba(255,255,255,.12); }
+  #fill { position:absolute; inset:0; background:var(--key); transform-origin:left center; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="12.0"
+       data-width="1920" data-height="1080">
+    <div id="scene-main" class="clip" data-start="0" data-duration="12.0" data-track-index="0">
+      <div id="bg"></div><div id="scan"></div>
+
+      <div class="bar" id="top"><span><b>VERIOVA</b></span><span>WhisperX &middot; word-level sync</span></div>
+
+      <div id="quote">
+        <span class="w" id="w0" data-s="0.421" data-e="0.541">And</span>
+        <span class="w" id="w1" data-s="0.642" data-e="0.942">so</span>
+        <span class="w" id="w2" data-s="1.022" data-e="1.243">my</span>
+        <span class="w" id="w3" data-s="1.323" data-e="1.644">fellow</span>
+        <span class="w key" id="w4" data-s="1.704" data-e="2.225">Americans</span>
+        <span class="w" id="w5" data-s="3.548" data-e="3.788">ask</span>
+        <span class="w" id="w6" data-s="4.029" data-e="4.349">not</span>
+        <span class="w" id="w7" data-s="5.412" data-e="5.612">what</span>
+        <span class="w" id="w8" data-s="5.652" data-e="5.852">your</span>
+        <span class="w key" id="w9" data-s="5.953" data-e="6.414">country</span>
+        <span class="w" id="w10" data-s="6.494" data-e="6.674">can</span>
+        <span class="w" id="w11" data-s="6.694" data-e="6.895">do</span>
+        <span class="w" id="w12" data-s="6.975" data-e="7.115">for</span>
+        <span class="w" id="w13" data-s="7.155" data-e="7.456">you,</span>
+        <span class="w" id="w14" data-s="8.398" data-e="8.578">ask</span>
+        <span class="w" id="w15" data-s="8.638" data-e="8.819">what</span>
+        <span class="w" id="w16" data-s="8.899" data-e="9.139">you</span>
+        <span class="w" id="w17" data-s="9.239" data-e="9.4">can</span>
+        <span class="w" id="w18" data-s="9.44" data-e="9.62">do</span>
+        <span class="w" id="w19" data-s="9.7" data-e="9.821">for</span>
+        <span class="w" id="w20" data-s="9.861" data-e="10.021">your</span>
+        <span class="w key" id="w21" data-s="10.081" data-e="10.482">country.</span>
+      </div>
+
+      <svg id="callout"><ellipse cx="0" cy="0" rx="0" ry="0"></ellipse></svg>
+
+      <div id="tcl">film time</div>
+      <div id="tc">00.00s</div>
+      <div id="said">&mdash;</div>
+      <div id="track"><div id="fill"></div></div>
+    </div>
+    <audio id="vo" src="assets/vo.wav" data-start="0" data-duration="11.0"></audio>
+  </div>
+
+<script>
+const WORDS = [{"i": 0, "s": 0.421, "e": 0.541}, {"i": 1, "s": 0.642, "e": 0.942}, {"i": 2, "s": 1.022, "e": 1.243}, {"i": 3, "s": 1.323, "e": 1.644}, {"i": 4, "s": 1.704, "e": 2.225}, {"i": 5, "s": 3.548, "e": 3.788}, {"i": 6, "s": 4.029, "e": 4.349}, {"i": 7, "s": 5.412, "e": 5.612}, {"i": 8, "s": 5.652, "e": 5.852}, {"i": 9, "s": 5.953, "e": 6.414}, {"i": 10, "s": 6.494, "e": 6.674}, {"i": 11, "s": 6.694, "e": 6.895}, {"i": 12, "s": 6.975, "e": 7.115}, {"i": 13, "s": 7.155, "e": 7.456}, {"i": 14, "s": 8.398, "e": 8.578}, {"i": 15, "s": 8.638, "e": 8.819}, {"i": 16, "s": 8.899, "e": 9.139}, {"i": 17, "s": 9.239, "e": 9.4}, {"i": 18, "s": 9.44, "e": 9.62}, {"i": 19, "s": 9.7, "e": 9.821}, {"i": 20, "s": 9.861, "e": 10.021}, {"i": 21, "s": 10.081, "e": 10.482}];
+const TOTAL = 12.0;
+const TARGET = 9;
+const q = (s) => document.querySelector(s);
+const tcEl = q("#tc"), saidEl = q("#said");
+const els = WORDS.map(w => document.getElementById("w" + w.i));
+
+// position the red callout around the target word (measured, deterministic)
+(function () {
+  if (TARGET < 0) return;
+  const el = els[TARGET], svg = q("#callout"), e = svg.querySelector("ellipse");
+  const r = el.getBoundingClientRect();
+  const px = 34, py = 20;
+  svg.setAttribute("width", r.width + px * 2);
+  svg.setAttribute("height", r.height + py * 2);
+  svg.style.left = (r.left - px) + "px";
+  svg.style.top = (r.top - py) + "px";
+  e.setAttribute("cx", (r.width + px * 2) / 2);
+  e.setAttribute("cy", (r.height + py * 2) / 2);
+  e.setAttribute("rx", (r.width + px * 2) / 2 - 4);
+  e.setAttribute("ry", (r.height + py * 2) / 2 - 4);
+  const len = e.getTotalLength ? 2600 : 2600;
+  e.style.strokeDasharray = len;
+  e.style.strokeDashoffset = len;
+})();
+
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+// each word fades in exactly at its spoken start
+WORDS.forEach(w => {
+  tl.fromTo(els[w.i], { opacity: 0, y: 14, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, w.s);
+});
+
+// red callout draws on, exactly when the word is said
+tl.to("#callout", { opacity: 1, duration: 0.01 }, 5.953)
+  .to("#callout ellipse", { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 5.953)
+  .to("#callout", { opacity: 0, duration: 0.3 }, 5.953 + 1.9);
+
+tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+
+// live readout - proves the sync on screen
+const prox = { t: 0 };
+tl.to(prox, { t: TOTAL, duration: TOTAL, ease: "none", onUpdate: () => {
+  const t = prox.t;
+  tcEl.textContent = t.toFixed(2).padStart(5, "0") + "s";
+  let cur = null;
+  WORDS.forEach(w => {
+    const on = t >= w.s;
+    els[w.i].classList.toggle("on", on);
+    if (t >= w.s && t <= w.e) cur = w;
+  });
+  saidEl.textContent = cur ? els[cur.i].textContent : "\u2014";
+} }, 0);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

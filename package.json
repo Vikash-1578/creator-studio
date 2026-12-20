@@ -1,0 +1,27 @@
+{
+  "name": "creator-studio",
+  "version": "1.0.0",
+  "description": "नया video studio, बिल्कुल शुरू से। इसे इस तरह बनाया जा रहा है कि कोई भी AI agent इसे पढ़कर चला सके।",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vikash-1578/creator-studio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Vikash-1578/creator-studio/issues"
+  },
+  "homepage": "https://github.com/Vikash-1578/creator-studio#readme",
+  "dependencies": {
+    "hyperframes": "^0.10.56"
+  }
+}
