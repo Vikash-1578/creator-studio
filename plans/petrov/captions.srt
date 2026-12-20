@@ -1,0 +1,331 @@
+1
+00:00:00,000 --> 00:00:01,904
+The screen said: missile launch.
+
+2
+00:00:02,148 --> 00:00:03,483
+He decided it was lying.
+
+3
+00:00:03,692 --> 00:00:04,830
+He had five minutes.
+
+4
+00:00:05,341 --> 00:00:06,954
+Above him sat men who could answer
+
+5
+00:00:06,989 --> 00:00:08,963
+with everything the Soviet Union had.
+
+6
+00:00:09,346 --> 00:00:11,738
+And for fifteen years, nobody outside that
+
+7
+00:00:11,796 --> 00:00:13,201
+bunker knew his name.
+
+8
+00:00:13,712 --> 00:00:16,394
+Twenty-sixth of September, 1983.
+
+9
+00:00:16,835 --> 00:00:18,658
+The duty officer at the command centre
+
+10
+00:00:18,692 --> 00:00:21,351
+of the Soviet early-warning system is Lieutenant
+
+11
+00:00:21,421 --> 00:00:23,081
+Colonel Stanislav Petrov.
+
+12
+00:00:23,406 --> 00:00:25,705
+An engineer, not a career soldier.
+
+13
+00:00:26,146 --> 00:00:28,584
+His job is narrow: watch the satellites,
+
+14
+00:00:28,607 --> 00:00:30,245
+and if they see an American launch,
+
+15
+00:00:30,361 --> 00:00:31,336
+report it upward.
+
+16
+00:00:31,719 --> 00:00:33,507
+The decision to fire belongs to other
+
+17
+00:00:33,554 --> 00:00:34,041
+men.
+
+18
+00:00:34,552 --> 00:00:37,095
+Shortly after midnight, the system screams.
+
+19
+00:00:37,536 --> 00:00:40,473
+One intercontinental missile, launched from the United
+
+20
+00:00:40,520 --> 00:00:41,112
+States.
+
+21
+00:00:41,553 --> 00:00:42,574
+Then four more.
+
+22
+00:00:43,178 --> 00:00:44,746
+Petrov does not report it.
+
+23
+00:00:45,256 --> 00:00:46,580
+Not because he was certain.
+
+24
+00:00:47,091 --> 00:00:48,879
+He said later, plainly, that he was
+
+25
+00:00:48,937 --> 00:00:49,784
+never sure.
+
+26
+00:00:50,388 --> 00:00:51,526
+It was arithmetic.
+
+27
+00:00:52,130 --> 00:00:53,639
+He had been taught that an American
+
+28
+00:00:53,720 --> 00:00:55,473
+first strike would come as everything at
+
+29
+00:00:55,543 --> 00:00:56,089
+once.
+
+30
+00:00:56,530 --> 00:00:57,377
+Not five.
+
+31
+00:00:57,981 --> 00:00:59,769
+The satellite system was new, and he
+
+32
+00:00:59,827 --> 00:01:00,802
+did not trust it.
+
+33
+00:01:01,498 --> 00:01:03,786
+Thirty layers of verification had cleared too
+
+34
+00:01:03,867 --> 00:01:04,424
+fast.
+
+35
+00:01:04,668 --> 00:01:06,665
+And the ground radar, the second pair
+
+36
+00:01:06,723 --> 00:01:08,511
+of eyes, saw nothing at all.
+
+37
+00:01:09,208 --> 00:01:10,810
+If you want more files like this
+
+38
+00:01:10,879 --> 00:01:12,830
+one opened, join Veriova.
+
+39
+00:01:13,004 --> 00:01:14,572
+And leave a like — that is
+
+40
+00:01:14,618 --> 00:01:16,720
+how this file reaches the next person.
+
+41
+00:01:16,963 --> 00:01:18,426
+But here is where it turns.
+
+42
+00:01:18,867 --> 00:01:20,319
+The machine was not broken.
+
+43
+00:01:20,528 --> 00:01:23,024
+The satellites had caught sunlight, glancing off
+
+44
+00:01:23,105 --> 00:01:26,298
+high-altitude clouds over North Dakota, at exactly
+
+45
+00:01:26,356 --> 00:01:27,703
+the angle of their orbit.
+
+46
+00:01:28,144 --> 00:01:29,525
+The system did what it was built
+
+47
+00:01:29,572 --> 00:01:30,083
+to do.
+
+48
+00:01:30,257 --> 00:01:31,731
+It saw the sun, and called it
+
+49
+00:01:31,801 --> 00:01:32,323
+war.
+
+50
+00:01:33,020 --> 00:01:34,135
+Petrov was right.
+
+51
+00:01:34,309 --> 00:01:35,772
+He was questioned for days.
+
+52
+00:01:35,946 --> 00:01:37,153
+And then, nothing.
+
+53
+00:01:37,850 --> 00:01:38,593
+No medal.
+
+54
+00:01:38,744 --> 00:01:41,008
+He was reprimanded, for failing to describe
+
+55
+00:01:41,043 --> 00:01:42,993
+the night properly in the war diary.
+
+56
+00:01:43,504 --> 00:01:45,257
+He was moved to a quieter post,
+
+57
+00:01:45,373 --> 00:01:47,683
+took early retirement, and suffered a nervous
+
+58
+00:01:47,730 --> 00:01:48,438
+breakdown.
+
+59
+00:01:48,879 --> 00:01:50,493
+If he had been rewarded, the men
+
+60
+00:01:50,528 --> 00:01:51,921
+who built the system would have had
+
+61
+00:01:51,956 --> 00:01:52,769
+to be punished.
+
+62
+00:01:53,465 --> 00:01:54,893
+So he was not.
+
+63
+00:01:54,892 --> 00:01:56,053
+And he told no one.
+
+64
+00:01:56,494 --> 00:01:57,377
+Not the press.
+
+65
+00:01:57,446 --> 00:01:58,387
+Not his friends.
+
+66
+00:01:58,503 --> 00:01:59,408
+Not his wife.
+
+67
+00:01:59,791 --> 00:02:02,183
+Ten more years of marriage, and Raisa
+
+68
+00:02:02,253 --> 00:02:02,996
+never knew.
+
+69
+00:02:03,379 --> 00:02:04,795
+He said she asked him once what
+
+70
+00:02:04,830 --> 00:02:05,852
+he had done at work.
+
+71
+00:02:05,968 --> 00:02:07,478
+He told her: nothing.
+
+72
+00:02:07,803 --> 00:02:08,708
+I did nothing.
+
+73
+00:02:09,312 --> 00:02:11,785
+The world only found out in 1998,
+
+74
+00:02:11,901 --> 00:02:14,014
+when his commander published his memoirs.
+
+75
+00:02:14,455 --> 00:02:18,031
+When Petrov died in 2017, Britannica noted
+
+76
+00:02:18,066 --> 00:02:19,389
+that he was survived by his two
+
+77
+00:02:19,459 --> 00:02:22,385
+children, two grandchildren, and the entire human
+
+78
+00:02:22,455 --> 00:02:23,000
+race.
+
+79
+00:02:23,604 --> 00:02:25,938
+Five minutes, one screen, and no second
+
+80
+00:02:26,007 --> 00:02:26,553
+source.
+
+81
+00:02:26,936 --> 00:02:27,981
+What would you have done?
+
+82
+00:02:28,422 --> 00:02:30,164
+The next file is about an engineer
+
+83
+00:02:30,280 --> 00:02:32,091
+who warned them the night before.

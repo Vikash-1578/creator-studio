@@ -1,0 +1,243 @@
+{
+  "title": "THE NIGHT THE COMPUTER LIED",
+  "subtitle": "26 September 1983",
+  "audio": "cache/petrov/vo.wav",
+  "words": "plans/petrov/words.json",
+  "tail": 3.4,
+  "highlight": [
+    "lying.",
+    "five",
+    "minutes.",
+    "missile",
+    "launch.",
+    "false",
+    "sun,",
+    "war.",
+    "nothing.",
+    "race."
+  ],
+  "beats": [
+    {
+      "at": "The screen said",
+      "query": "control room monitors screens operator",
+      "query_alt": [
+        "computer screen data dark",
+        "server room lights night"
+      ],
+      "wi": 0,
+      "s": 0.0,
+      "e": 3.692,
+      "vs": 0.0,
+      "vd": 3.992,
+      "has": true
+    },
+    {
+      "at": "He had five minutes",
+      "query": "clock second hand ticking macro",
+      "wi": 10,
+      "s": 3.692,
+      "e": 13.712,
+      "vs": 3.392,
+      "vd": 10.62,
+      "has": true
+    },
+    {
+      "at": "Twenty-sixth of September",
+      "query": "cold war military bunker corridor",
+      "label": "The night the computer lied",
+      "sub": "Soviet early-warning command centre · 26 September 1983",
+      "wi": 38,
+      "s": 13.712,
+      "e": 23.406,
+      "vs": 13.412,
+      "vd": 10.294,
+      "has": true
+    },
+    {
+      "at": "An engineer, not a career",
+      "query": "vintage control panel switches dials",
+      "query_alt": [
+        "engineer technician machine panel",
+        "old machine buttons close up"
+      ],
+      "wi": 59,
+      "s": 23.406,
+      "e": 34.552,
+      "vs": 23.106,
+      "vd": 11.746,
+      "has": true
+    },
+    {
+      "at": "Shortly after midnight",
+      "query": "satellite orbiting earth night",
+      "wi": 90,
+      "s": 34.552,
+      "e": 37.536,
+      "vs": 34.252,
+      "vd": 3.584,
+      "has": true
+    },
+    {
+      "at": "One intercontinental missile",
+      "query": "rocket missile launch smoke",
+      "stamp": "LAUNCH DETECTED",
+      "stamp_at": "left:200px;top:300px",
+      "wi": 96,
+      "s": 37.536,
+      "e": 43.178,
+      "vs": 37.236,
+      "vd": 6.242,
+      "has": true
+    },
+    {
+      "at": "Petrov does not report it",
+      "query": "old telephone handset desk",
+      "stamp": "NO REPORT",
+      "stamp_at": "left:200px;top:300px",
+      "wi": 107,
+      "s": 43.178,
+      "e": 45.256,
+      "vs": 42.878,
+      "vd": 2.678,
+      "has": true
+    },
+    {
+      "at": "Not because he was certain",
+      "query": "cigarette smoke light beam dark",
+      "query_alt": [
+        "dust particles sunlight dark room",
+        "smoke swirling black background"
+      ],
+      "wi": 112,
+      "s": 45.256,
+      "e": 57.981,
+      "vs": 44.956,
+      "vd": 13.325,
+      "has": true
+    },
+    {
+      "at": "The satellite system was new",
+      "query": "radio telescope dish night sky",
+      "query_alt": [
+        "antenna tower sky clouds",
+        "satellite dish stars night"
+      ],
+      "wi": 146,
+      "s": 57.981,
+      "e": 69.208,
+      "vs": 57.681,
+      "vd": 11.827,
+      "has": true
+    },
+    {
+      "at": "If you want more files",
+      "query": "archive folders documents shelf",
+      "wi": 178,
+      "s": 69.208,
+      "e": 76.963,
+      "vs": 68.908,
+      "vd": 8.355,
+      "has": true
+    },
+    {
+      "at": "But here is where it turns",
+      "query": "clouds aerial view above sunlight",
+      "wi": 203,
+      "s": 76.963,
+      "e": 80.528,
+      "vs": 76.663,
+      "vd": 4.165,
+      "has": true
+    },
+    {
+      "at": "The satellites had caught sunlight",
+      "query": "sunlight clouds sunrise aerial",
+      "stamp": "FALSE ALARM",
+      "stamp_at": "left:200px;top:300px",
+      "wi": 214,
+      "s": 80.528,
+      "e": 93.02,
+      "vs": 80.228,
+      "vd": 13.092,
+      "has": true
+    },
+    {
+      "at": "Petrov was right",
+      "query": "dark tunnel lights",
+      "query_alt": [
+        "underground tunnel light",
+        "corridor lights dark",
+        "concrete stairs dark"
+      ],
+      "wi": 250,
+      "s": 93.02,
+      "e": 114.892,
+      "vs": 92.72,
+      "vd": 22.472,
+      "has": true
+    },
+    {
+      "at": "And he told no one",
+      "query": "rain window night",
+      "label": "He told no one",
+      "sub": "Not the press · not his friends · not his wife",
+      "query_alt": [
+        "raindrops glass window",
+        "snow falling window",
+        "curtain wind window"
+      ],
+      "wi": 313,
+      "s": 114.892,
+      "e": 129.312,
+      "vs": 114.592,
+      "vd": 15.02,
+      "has": true
+    },
+    {
+      "at": "The world only found out",
+      "query": "old typewriter paper typing",
+      "query_alt": [
+        "printing press machine paper",
+        "typewriter keys close up"
+      ],
+      "wi": 355,
+      "s": 129.312,
+      "e": 134.455,
+      "vs": 129.012,
+      "vd": 5.743,
+      "has": true
+    },
+    {
+      "at": "When Petrov died",
+      "query": "candle flame dark memorial",
+      "wi": 368,
+      "s": 134.455,
+      "e": 155.49,
+      "vs": 134.155,
+      "vd": 21.335,
+      "has": true
+    }
+  ],
+  "turns": [
+    {
+      "at": "But here is where it turns",
+      "text": "File 02 · the sun"
+    },
+    {
+      "at": "Petrov was right",
+      "text": "File 03 · the price"
+    }
+  ],
+  "callout": {
+    "at": "One intercontinental missile",
+    "cap": "Exhibit · Oko satellite view",
+    "chip": "UNITED STATES",
+    "until": "Not because he was certain"
+  },
+  "routes_at": "Then four more",
+  "close": {
+    "src": "Archive · 1983 Soviet nuclear false alarm",
+    "line": "the entire human race"
+  },
+  "_note": "vo.wav बड़ी है इसलिए git में नहीं; दोबारा चाहिए तो scripts/voiceover.py चलाओ. words.json यहाँ रहती है ताकि यह दिखे कि किस शब्द पर क्या दिखाया गया."
+}

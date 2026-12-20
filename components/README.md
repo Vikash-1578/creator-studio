@@ -16,6 +16,12 @@
 | word-sync captions | WhisperX के timestamps पर शब्द-दर-शब्द captions | [`templates/sync-captions/`](../templates/sync-captions/) | veriova-demo |
 | 2D map exhibit (SVG) | D3 orthographic globe, देश highlight + routes — हल्का विकल्प | [`templates/map-doc/`](../templates/map-doc/) | veriova-map |
 
+| पंक्ति वाले captions | एक बार screen पर एक पूरी पंक्ति; अपने आप इतनी देर रुकती है कि पढ़ी जा सके | `styles/veriova.css` → `.v-caps .line` | The night the computer lied |
+| नई फ़ाइल की पट्टी | हर मोड़ पर काग़ज़ी पट्टी screen पर से गुज़रती है: "FILE 02 · THE SUN" | `styles/veriova.css` → `.v-turn` | The night the computer lied |
+| शब्दों से beat ढूँढना | plan में शब्द-नंबर नहीं, वही वाक्य लिखो जो उस पल बोला जाता है | `scripts/build_dossier_video.py` → `find_at()` | The night the computer lied |
+| विषय की जाँच | Pixabay की भटकी हुई clip अपने आप छँट जाती है (stem के बाद पूरा शब्द मिले) | `scripts/build_dossier_video.py` → `relevant()` | JFK dossier |
+| एक clip दो बार नहीं | चुनी हुई हर clip दर्ज होती है, दोबारा नहीं आती | `scripts/build_dossier_video.py` → `used` | The night the computer lied |
+
 ## नया जोड़ते समय
 
 1. पहले उसे video में बनाओ और चलाकर देखो

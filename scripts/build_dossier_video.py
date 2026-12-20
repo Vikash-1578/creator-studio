@@ -62,6 +62,67 @@ def relevant(query, text):
     return len(hits) >= max(1, (len(want) + 1) // 2)
 
 
+def _plain(w):
+    return "".join(ch for ch in w.lower() if ch.isalnum())
+
+
+def find_at(words, phrase, what="beat"):
+    """script में से वाक्यांश ढूँढकर उसका शब्द-नंबर लौटाओ.
+
+    16 beats को शब्द-नंबर से लिखना ग़लती को न्यौता है. plan में सीधे वही शब्द
+    लिखे जाते हैं जो उस पल बोले जाते हैं, और यह उन्हें ढूँढ लेती है.
+    """
+    want = [_plain(x) for x in phrase.split() if _plain(x)]
+    if not want:
+        raise SystemExit(f"{what}: खाली वाक्यांश")
+    flat = [_plain(w["w"]) for w in words]
+    for i in range(len(flat) - len(want) + 1):
+        if flat[i:i + len(want)] == want:
+            return i
+    raise SystemExit(f"{what}: script में यह नहीं मिला -> {phrase!r}")
+
+
+def word_index(words, spec, what="beat"):
+    """plan में या तो \"word\": 12 हो, या \"at\": \"Shortly after midnight\"."""
+    if isinstance(spec, int):
+        return spec
+    return find_at(words, str(spec), what)
+
+
+def caption_lines(words, max_words=8, max_gap=0.75, max_len=4.2, cap=14):
+    """शब्दों को पढ़ने लायक़ पंक्तियों में बाँटो — एक बार screen पर एक ही पंक्ति.
+
+    HyperFrames का नियम: पंक्ति कम से कम 0.5 + 0.3 x शब्द सेकंड रहे. आवाज़ कभी-कभी
+    इससे तेज़ बोल जाती है, इसलिए जो पंक्ति अपनी गिनती पूरी नहीं करती उसे अगली के
+    साथ जोड़ दिया जाता है — जोड़ने से समय बढ़ता है गिनती से ज़्यादा, इसलिए यह
+    ठहरता है, घटता नहीं.
+    """
+    def floor(n):
+        return 0.5 + 0.3 * n
+
+    lines, cur = [], []
+    for w in words:
+        if cur and (len(cur) >= max_words
+                    or w["s"] - cur[-1]["e"] > max_gap
+                    or w["e"] - cur[0]["s"] > max_len
+                    or cur[-1]["w"].endswith((".", "?", "!", ":"))):
+            lines.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        lines.append(cur)
+
+    merged, i = [], 0
+    while i < len(lines):
+        ln = lines[i]
+        while (i + 1 < len(lines) and len(ln) + len(lines[i + 1]) <= cap
+               and (lines[i + 1][0]["s"] - ln[0]["s"]) < floor(len(ln))):
+            i += 1
+            ln = ln + lines[i]
+        merged.append(ln)
+        i += 1
+    return merged
+
+
 def read_env(path):
     out = {}
     if path.is_file():
@@ -83,32 +144,7 @@ def _download(url, dest):
         return False
 
 
-def pexels(key, query, dest, skip=0):
-    url = ("https://api.pexels.com/videos/search?per_page=8&orientation=landscape"
-           "&size=medium&query=" + urllib.parse.quote(query))
-    try:
-        req = urllib.request.Request(url, headers={"Authorization": key, **UA})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.loads(r.read().decode("utf-8"))
-    except Exception as e:
-        return None, f"Pexels failed: {type(e).__name__} {getattr(e, 'code', '')}".strip()
-    vids = data.get("videos") or []
-    if skip >= len(vids):
-        return None, f"Pexels: no clip #{skip + 1} for {query!r}"
-    v = vids[skip]
-    if not relevant(query, (v.get("url", "") + " " + str(v.get("tags", ""))).replace("-", " ")):
-        return None, f"Pexels: clip #{skip + 1} off-topic for {query!r}"
-    files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 1280]
-    if not files:
-        return None, "Pexels: nothing at 1280px+"
-    f = sorted(files, key=lambda x: x.get("width", 0))[0]
-    if not _download(f["link"], dest):
-        return None, "Pexels: download failed"
-    return dest, {"source": "Pexels", "author": (v.get("user") or {}).get("name", "unknown"),
-                  "page": v.get("url", ""), "license": "Pexels License"}
-
-
-def pixabay(key, query, dest, skip=0):
+def pixabay(key, query, dest, skip=0, used=()):
     url = ("https://pixabay.com/api/videos/?per_page=20&video_type=film"
            f"&key={urllib.parse.quote(key)}&q={urllib.parse.quote(query)}")
     try:
@@ -120,6 +156,8 @@ def pixabay(key, query, dest, skip=0):
     if not hits:
         return None, f"Pixabay: no clip #{skip + 1} for {query!r}"
     for h in hits:
+        if h.get("pageURL", "") in used:
+            continue          # यह clip किसी और beat पर पहले ही चल चुकी है
         tags = h.get("tags", "")
         if not relevant(query, tags + " " + h.get("pageURL", "").replace("-", " ")):
             continue
@@ -160,7 +198,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan")
     ap.add_argument("-o", "--out", required=True)
-    ap.add_argument("--min-luma", type=float, default=38.0)
+    ap.add_argument("--min-luma", type=float, default=30.0)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--reuse-clips", action="store_true",
                     help="पहले से उतरी clips दोबारा इस्तेमाल करो (API न पुकारो)")
@@ -206,20 +244,30 @@ def main():
 
     tail = float(plan.get("tail", 3.0))
     total = round(words[-1]["e"] + tail, 2)
-    audio_dur = round(max(w["e"] for w in words) + 0.5, 2)
+    # slot media से लंबा हुआ तो render उसे काट देता है; इसलिए असली लंबाई ही लो
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "csv=p=0", str(wav)], capture_output=True, text=True)
+    audio_dur = round(float(r.stdout.strip()), 2) if r.stdout.strip() else \
+        round(max(w["e"] for w in words) + 0.5, 2)
 
     # ---- beats: हर एक अपने शब्द से शुरू, अगले beat तक ----
     beats = plan["beats"]
     for i, b in enumerate(beats):
-        b["s"] = 0.0 if i == 0 else round(words[b["word"]]["s"], 3)
-        b["e"] = round(words[beats[i + 1]["word"]]["s"], 3) if i + 1 < len(beats) else total
+        b["wi"] = word_index(words, b.get("word", b.get("at")), f"beat {i}")
+    for i, b in enumerate(beats):
+        b["s"] = 0.0 if i == 0 else round(words[b["wi"]]["s"], 3)
+        b["e"] = round(words[beats[i + 1]["wi"]]["s"], 3) if i + 1 < len(beats) else total
 
     # ---- हर beat की clip ----
     env = read_env(ROOT / ".env")
     def keyof(n): return env.get(n, "") or os.environ.get(n, "")
-    sources = [("PEXELS_API_KEY", pexels), ("PIXABAY_API_KEY", pixabay)]
+    # Pexels अपनी API key नहीं देता, इसलिए B-roll का एकमात्र स्रोत Pixabay है.
+    sources = [("PIXABAY_API_KEY", pixabay)]
     raw = out / "assets" / "_src"
     credits, notes = [], []
+    # एक ही footage दो beats पर दिखे तो film सस्ती लगती है, और दर्शक को लगता है
+    # कहानी वहीं लौट आई. इसलिए हर चुनी हुई clip यहाँ दर्ज होती है.
+    used = {e.get("page") for e in old_credits.values() if e.get("page")}
     for i, b in enumerate(beats):
         s0 = max(0.0, b["s"] - LEAD)
         # clip कभी composition से लंबी न हो, वरना render में कट जाती है
@@ -231,6 +279,8 @@ def main():
             prev = old_credits.get(dest.name)
             if prev:
                 credits.append(prev)
+                if prev.get("page"):
+                    used.add(prev["page"])
                 notes.append(f"beat {i}: पहले वाली clip रखी ({prev.get('source')} / "
                              f"{prev.get('author')})")
             else:
@@ -245,7 +295,7 @@ def main():
                 continue
             for qi, q in enumerate(tries):
               for attempt in range(8):
-                got, meta = fn(k, q, raw, skip=attempt)
+                got, meta = fn(k, q, raw, skip=attempt, used=used)
                 if not got:
                     notes.append(f"beat {i} [{q}]: {meta}"); break
                 if not fit(raw, dest, want):
@@ -257,6 +307,8 @@ def main():
                 b["has"] = True
                 meta.update({"beat": i, "query": q, "file": dest.name, "luma": round(lum, 1)})
                 credits.append(meta)
+                if meta.get("page"):
+                    used.add(meta["page"])
                 notes.append(f"beat {i}: {meta['source']} / {meta['author']}, "
                              f"{want}s, luma {lum:.0f}, tags: {meta.get('tags','-')[:46]}")
                 break
@@ -288,16 +340,38 @@ def main():
             stamps.append(f'      <div id="stamp{i}" class="v-stamp" style="{pos}">'
                           f'{html.escape(b["stamp"])}</div>')
 
-    keys = {k.strip(".,!?;:").lower() for k in plan.get("highlight", [])}
-    def norm(s): return s.strip(".,!?;:").lower()
-    spans = "\n          ".join(
-        f'<span class="{"w key" if norm(w["w"]) in keys else "w"}" id="w{i}">'
-        f'{html.escape(w["w"])}</span>' for i, w in enumerate(words))
+    keys = {k.strip(".,!?;:\u201c\u201d").lower() for k in plan.get("highlight", [])}
+    def norm(s): return s.strip(".,!?;:\u201c\u201d").lower()
+
+    lines = caption_lines(words)
+    LEAD_CAP = 0.26      # पंक्ति बोले जाने से ज़रा पहले आ जाए, जैसे असली subtitles
+    starts = [round(ln[0]["s"] - LEAD_CAP, 3) for ln in lines]
+    lines_html, lines_json = [], []
+    for i, ln in enumerate(lines):
+        txt = " ".join(
+            (f'<i>{html.escape(w["w"])}</i>' if norm(w["w"]) in keys else html.escape(w["w"]))
+            for w in ln)
+        lines_html.append(f'        <div class="line" id="L{i}">{txt}</div>')
+        # ठीक अगली पंक्ति के आने तक, ताकि दोनों कभी एक साथ screen पर न हों
+        end = starts[i + 1] if i + 1 < len(lines) else ln[-1]["e"] + 0.9
+        end = min(end, ln[-1]["e"] + 1.6)
+        lines_json.append({"i": i, "s": starts[i], "e": round(end, 3)})
+
+    turns_html, turns_json = [], []
+    for i, tn in enumerate(plan.get("turns", [])):
+        ts = round(words[word_index(words, tn.get("word", tn.get("at")), f"turn {i}")]["s"], 3)
+        turns_html.append(f'      <div id="turn{i}" class="v-turn"><i></i>'
+                          f'<b>{html.escape(tn["text"])}</b></div>')
+        turns_json.append({"i": i, "s": round(ts - 2.35, 3)})
 
     co = plan.get("callout", {})
-    t_country = round(words[co.get("word", 0)]["s"], 3)
-    t_ask2 = round(words[plan.get("routes_word", len(words) - 8)]["s"], 3)
+    t_country = round(words[word_index(words, co.get("word", co.get("at", 0)), "callout")]["s"], 3)
+    t_ask2 = round(words[word_index(words, plan.get("routes_word",
+                   plan.get("routes_at", len(words) - 8)), "routes")]["s"], 3)
     t_end = round(words[-1]["s"], 3)
+    # exhibit panel कब जाए: plan में "until" हो तो वहाँ, वरना video के अंत तक
+    t_exh_out = (round(words[word_index(words, co["until"], "callout until")]["s"] + 1.2, 3)
+                 if co.get("until") else round(t_end + 0.6, 3))
 
     subs = {
         "__STYLE__": STYLE.read_text(encoding="utf-8"),
@@ -306,12 +380,16 @@ def main():
         "__SUBTITLE__": html.escape(plan.get("subtitle", "")),
         "__SHOTS_HTML__": "\n".join(shots), "__LABELS_HTML__": "\n".join(labels),
         "__STAMPS_HTML__": "\n".join(stamps),
-        "__WORDS_HTML__": spans,
-        "__WORDS_JSON__": json.dumps([{"i": i, "s": w["s"], "e": w["e"]}
+        "__LINES_HTML__": "\n".join(lines_html),
+        "__LINES_JSON__": json.dumps(lines_json, separators=(",", ":")),
+        "__TURNS_HTML__": "\n".join(turns_html),
+        "__TURNS_JSON__": json.dumps(turns_json, separators=(",", ":")),
+        "__UNUSED_WORDS__": json.dumps([{"i": i, "s": w["s"], "e": w["e"]}
                                       for i, w in enumerate(words)]),
         "__BEATS_JSON__": json.dumps([{"i": i, "s": b["s"], "e": b["e"]} for i, b in enumerate(beats)]),
         "__TOPO__": json.dumps(json.loads(TOPO.read_text(encoding="utf-8")), separators=(",", ":")),
         "__T_COUNTRY__": t_country, "__T_ASK2__": t_ask2, "__T_END__": t_end,
+        "__T_EXH_OUT__": t_exh_out,
         "__FOCUS_L__": FOCUS[0], "__FOCUS_P__": FOCUS[1],
         "__ROUTES__": json.dumps([[r[1], r[2]] for r in ROUTES]),
         "__EXHIBIT_CAP__": html.escape(co.get("cap", "Exhibit")),

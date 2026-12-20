@@ -30,7 +30,7 @@ What the voice says is what shows on screen, at the exact moment it is said.
 
 ## Visuals: 5 free sources
 
-1. Pexels और Pixabay: असली photos और video clips। दोनों की free API है। Pixabay की files download करके रखनी होती हैं, और दोनों को credit देना अच्छा है।
+1. Pixabay: असली photos और video clips, free API के साथ। files download करके रखनी होती हैं, और credit `credits.json` में दर्ज होता है (screen पर कभी नहीं)। **Pexels अपनी API key नहीं देता, इसलिए B-roll का एकमात्र स्रोत Pixabay है।**
 2. Library of Congress और Openverse: documentary वाला पुराना feel, जैसे पुराने maps, पुरानी photos और अखबार। हर image का licence एक बार देखना है।
 3. D3 और Natural Earth: globe, देश को highlight करना और रास्ते की लाइनें, सब code से बनेगा। Satellite जैसा look चाहिए तो MapLibre।
 4. HTML news cards: headline, source का नाम और तारीख HTML card में, highlight animation के साथ, HyperFrames में ही। असली news site का screenshot नहीं लेंगे, क्योंकि उसमें copyright और logo की दिक्कत आ सकती है। Paper collage वाला background ambientCG की free texture से।
@@ -57,7 +57,9 @@ What the voice says is what shows on screen, at the exact moment it is said.
 | 3 | Tools एक-एक करके जोड़ना: WhisperX, librosa, HyperFrames, ElevenLabs | हो गया (20 Dec 2026) |
 | 4 | **Manager agent** लगाना (Hermes + DeepSeek): मैं उससे normal बातचीत में काम कहूँगा, वो हर tool और sub-agent को अच्छे, सोचे-समझे prompt देकर चलाएगा — [नीचे देखें](#manager-agent-कैसा-होगा) (budget करीब $10) | बाकी |
 | 5 | एक छोटा test video बनाना | पहला demo बन गया (20 Dec 2026) |
-| 6 | ऊपर का पूरा तरीक़ा लागू करना — [हर video का तरीक़ा](#हर-video-का-तरीक़ा-manager-agent-इसी-क्रम-से-चलेगा) | बाकी |
+| 6 | Research (`sources.json`), script के नियम, ElevenLabs आवाज़ + captions, Pixabay-only B-roll, Three.js globe | हो गया (20 Dec 2026) |
+| 7 | पहली पूरी Veriova video: *The night the computer lied* (Stanislav Petrov, 1983) | हो गया (20 Dec 2026) |
+| 8 | ऊपर का पूरा तरीक़ा लागू करना — [हर video का तरीक़ा](#हर-video-का-तरीक़ा-manager-agent-इसी-क्रम-से-चलेगा) | बाकी |
 
 ## Manager agent कैसा होगा
 
@@ -67,7 +69,7 @@ What the voice says is what shows on screen, at the exact moment it is said.
 ज़रूरत नहीं — "कल वाली video में captions थोड़े बड़े कर दो" जैसा कहना काफ़ी हो।
 
 वो manager पीछे खुद तय करेगा कि कौन-सा tool या sub-agent चलाना है (WhisperX, librosa,
-HyperFrames, ElevenLabs, Pexels/Pixabay), और **हर एक को सोचा-समझा, पूरा prompt देगा** —
+HyperFrames, ElevenLabs, Pixabay), और **हर एक को सोचा-समझा, पूरा prompt देगा** —
 आधा-अधूरा निर्देश नहीं। उसके ज़िम्मे ये बातें हैं:
 
 - **मेरी बात को पूरे काम में खोलना।** एक लाइन की माँग से पूरा brief बनाना: किस भाग में
@@ -92,7 +94,8 @@ HyperFrames, ElevenLabs, Pexels/Pixabay), और **हर एक को सो�
 चैनल कैसा चल रहा है, कौन-सी video चली और कौन-सी नहीं, कहाँ लोग छोड़ देते हैं, क्या सुधारना
 है। उसी समझ के हिसाब से विषय, hook, लंबाई और look तय होंगे। यह कदम छोड़ना नहीं है।
 
-### 2. Research और fact-check
+### 2. Research
+`python scripts/research.py "<topic>" --claims claims.txt -o sources.json` और fact-check
 हर दावे का source `sources.json` में लिखा जाए — दावा, link, तारीख़, और कहाँ से लिया।
 **हर दावा कम से कम दो अलग sources से जाँचा जाए** (Wikipedia / Wikidata पहली पसंद)।
 जो दावा दो जगह से पक्का न हो, वो video में नहीं जाएगा।
@@ -103,6 +106,17 @@ HyperFrames, ElevenLabs, Pexels/Pixabay), और **हर एक को सो�
 10 सेकंड में दाँव, कोई भूमिका नहीं), हर डेढ़-दो मिनट पर नया मोड़, एक असली किरदार के साथ
 चलती कहानी, सबसे बड़ा राज़ आख़िर में + अटकने वाली लाइन, और subscribe/like/comment कहानी
 तोड़े बिना। Script पहले, visuals बाद में।
+
+### 3b. आवाज़ और captions
+`python scripts/voiceover.py <script.md> -o <folder>`
+
+ElevenLabs की `with-timestamps` एक ही बार में आवाज़ और **हर शब्द का सटीक समय** देती है,
+इसलिए captions लिखी हुई script से बनती हैं — आवाज़ को दोबारा सुनकर अंदाज़ा नहीं लगाना
+पड़ता। साथ में `captions.srt` बनती है और `cost.json` में उस video का ख़र्च दर्ज होता है।
+आवाज़ का मिज़ाज script के frontmatter में (`voice_mood`), style guide से मेल खाता हुआ।
+आवाज़ अपने आप **−14 LUFS** पर लाई जाती है (EBU R128, दो चक्कर), क्योंकि YouTube उसी स्तर पर
+चलाता है — ElevenLabs की फ़ाइल करीब −24 LUFS पर आती है और बिना इसके दर्शक को हर बार volume
+बढ़ाना पड़ता।
 
 ### 4. Scene plan (`scene-plan.json`)
 हर video के लिए एक JSON: **कौन-सा शब्द, उस पल कौन-सा visual, और कितनी देर।** यही file
@@ -130,7 +144,7 @@ YouTube Audio Library और Freesound (CC0)। **Narration के नीचे 
 ### 9. Credits और cache
 - हर video का `credits.json` — कौन-सा clip, किसका, किस licence पर। यही description में जाएगा।
 - **Screen पर कोई credit नहीं।** Credit सिर्फ़ `credits.json` और YouTube description में।
-- Pixabay/Pexels के search results **24 घंटे cache** (उनकी शर्त भी यही है), ताकि हर build पर
+- Pixabay के search results **24 घंटे cache** (उनकी शर्त भी यही है), ताकि हर build पर
   दोबारा API न पुकारनी पड़े
 - `gsap` और `d3` repo में रहें, CDN पर निर्भर न रहें — ताकि video सालों बाद भी वैसी ही बने
 
@@ -210,7 +224,7 @@ Video में सिर्फ़ video दिखे। कौन-से tool �
 
 ## Keys और passwords
 
-ElevenLabs, DeepSeek, Pexels या Pixabay की API key कभी इस repo में नहीं डालनी, और chat में भी नहीं भेजनी। Keys laptop पर `.env` file में रहेंगी। इस repo की `.gitignore` उस file को GitHub पर जाने से रोकती है।
+ElevenLabs, DeepSeek या Pixabay की API key कभी इस repo में नहीं डालनी, और chat में भी नहीं भेजनी। Keys laptop पर `.env` file में रहेंगी। इस repo की `.gitignore` उस file को GitHub पर जाने से रोकती है।
 
 Never commit API keys. Keep them in a local `.env` file, which `.gitignore` already blocks.
 

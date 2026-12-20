@@ -1,0 +1,842 @@
+{
+  "topic": "Stanislav Petrov",
+  "retrieved": "2026-12-20",
+  "rule": "हर दावा कम से कम दो अलग स्रोतों में मिलना चाहिए, वरना वह video में नहीं जाएगा। अपवाद सिर्फ़ उद्धरण (@quote): उसके लिए एक स्रोत काफ़ी है, पर script में कहने वाले का नाम लेना ज़रूरी है।",
+  "sources": [
+    {
+      "id": "wikipedia",
+      "kind": "encyclopedia",
+      "title": "Stanislav Petrov",
+      "url": "https://en.wikipedia.org/wiki/Stanislav_Petrov",
+      "revision": 1392214199,
+      "revision_date": "2026-12-18",
+      "qid": "Q52412"
+    },
+    {
+      "id": "wikidata",
+      "kind": "structured database",
+      "title": "Stanislav Petrov",
+      "url": "https://www.wikidata.org/wiki/Q52412",
+      "qid": "Q52412",
+      "description": "Soviet Air Defence Forces officer (1939–2017)",
+      "statements": [
+        {
+          "property": "sex or gender",
+          "value": "male"
+        },
+        {
+          "property": "country of citizenship",
+          "value": "Soviet Union"
+        },
+        {
+          "property": "country of citizenship",
+          "value": "Russia"
+        },
+        {
+          "property": "Commons category",
+          "value": "Stanislaw Jewgrafowitsch Petrow"
+        },
+        {
+          "property": "instance of",
+          "value": "human"
+        },
+        {
+          "property": "date of birth",
+          "value": "1939-09-07"
+        },
+        {
+          "property": "military branch",
+          "value": "Soviet Air Defence Forces"
+        },
+        {
+          "property": "Freebase ID",
+          "value": "/m/01sk3k"
+        },
+        {
+          "property": "given name",
+          "value": "Stanislav"
+        },
+        {
+          "property": "VIAF cluster ID",
+          "value": "1150083621314940205"
+        },
+        {
+          "property": "occupation",
+          "value": "military personnel"
+        },
+        {
+          "property": "occupation",
+          "value": "military officer"
+        },
+        {
+          "property": "award received",
+          "value": "Order \"For Service to the Homeland in the Armed Forces of the USSR\", 3rd class"
+        },
+        {
+          "property": "award received",
+          "value": "German Media Award"
+        },
+        {
+          "property": "award received",
+          "value": "Dresden Prize"
+        },
+        {
+          "property": "award received",
+          "value": "Jubilee Medal \"In Commemoration of the 100th Anniversary of the Birth of Vladimir Ilyich Lenin\""
+        },
+        {
+          "property": "award received",
+          "value": "Medal \"For Impeccable Service\""
+        },
+        {
+          "property": "award received",
+          "value": "Jubilee Medal \"50 Years of the Armed Forces of the USSR\""
+        },
+        {
+          "property": "award received",
+          "value": "Jubilee Medal \"Twenty Years of Victory in the Great Patriotic War 1941–1945\""
+        },
+        {
+          "property": "award received",
+          "value": "Medal \"Veteran of the Armed Forces of the USSR\""
+        },
+        {
+          "property": "award received",
+          "value": "Jubilee Medal \"60 Years of the Armed Forces of the USSR\""
+        },
+        {
+          "property": "award received",
+          "value": "Jubilee Medal \"70 Years of the Armed Forces of the USSR\""
+        },
+        {
+          "property": "award received",
+          "value": "Medal \"For Impeccable Service\", 3rd class"
+        },
+        {
+          "property": "award received",
+          "value": "Medal \"For Impeccable Service\", 2nd class"
+        },
+        {
+          "property": "place of birth",
+          "value": "Vladivostok"
+        },
+        {
+          "property": "family name",
+          "value": "Petrov"
+        },
+        {
+          "property": "image",
+          "value": "Stanislaw-jewgrafowitsch-petrow-2016.jpg"
+        },
+        {
+          "property": "military, police or special rank",
+          "value": "podpolkovnik"
+        },
+        {
+          "property": "military, police or special rank",
+          "value": "Lieutenant Colonel"
+        },
+        {
+          "property": "participated in conflict",
+          "value": "Cold War"
+        },
+        {
+          "property": "FilmPolski.pl ID",
+          "value": "4221793"
+        },
+        {
+          "property": "Quora topic ID",
+          "value": "Stanislav-Petrov-14"
+        },
+        {
+          "property": "date of death",
+          "value": "2017-05-19"
+        },
+        {
+          "property": "place of death",
+          "value": "Fryazino"
+        },
+        {
+          "property": "cause of death",
+          "value": "pneumonia"
+        },
+        {
+          "property": "allegiance",
+          "value": "Soviet Union"
+        },
+        {
+          "property": "Library of Congress Authorities ID",
+          "value": "nb2016023926"
+        },
+        {
+          "property": "GND ID",
+          "value": "1046663151"
+        },
+        {
+          "property": "BIBSYS ID",
+          "value": "1492758310070"
+        },
+        {
+          "property": "Bibliothèque nationale de France ID",
+          "value": "17038953r"
+        },
+        {
+          "property": "start of work period",
+          "value": "1972-00-00"
+        },
+        {
+          "property": "ČSFD person ID",
+          "value": "337477"
+        },
+        {
+          "property": "National Library of Poland MMS ID",
+          "value": "9811339303005606"
+        },
+        {
+          "property": "end of work period",
+          "value": "1984-00-00"
+        },
+        {
+          "property": "participant in",
+          "value": "1983 Soviet nuclear false alarm incident"
+        },
+        {
+          "property": "significant event",
+          "value": "1983 Soviet nuclear false alarm incident"
+        },
+        {
+          "property": "languages spoken, written or signed",
+          "value": "Russian"
+        },
+        {
+          "property": "educated at",
+          "value": "Kiev Military Aviation Engineering Academy"
+        },
+        {
+          "property": "WikiTree person ID",
+          "value": "Петров-5"
+        },
+        {
+          "property": "WorldCat Entities ID",
+          "value": "E39PBJgd7PPG6wdDHY3VXBfwmd"
+        },
+        {
+          "property": "has effect",
+          "value": "prevention"
+        },
+        {
+          "property": "patronym or matronym",
+          "value": "Evgrafovich"
+        },
+        {
+          "property": "‎Yale LUX ID",
+          "value": "person/3ff13867-c8ce-4a53-a92a-7d37b1abafd6"
+        },
+        {
+          "property": "IMDb ID",
+          "value": "nm2878393"
+        },
+        {
+          "property": "notable work",
+          "value": "The Man Who Saved the World"
+        },
+        {
+          "property": "RIA Novosti reference",
+          "value": "923455234"
+        },
+        {
+          "property": "TMDB person ID",
+          "value": "1198779"
+        },
+        {
+          "property": "manner of death",
+          "value": "natural causes"
+        },
+        {
+          "property": "plaque image",
+          "value": "2023 Warszawa Ogród Sprawiedliwych, Stanisław Jewgrafowicz Pietrow.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wikipedia:1983-soviet-nuclear-false-alarm-incident",
+      "kind": "encyclopedia",
+      "title": "1983 Soviet nuclear false alarm incident",
+      "url": "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident",
+      "revision": 1391463382,
+      "revision_date": "2026-12-14",
+      "qid": "Q4581203"
+    }
+  ],
+  "summary": {
+    "verified": 13,
+    "attributed_quote": 2
+  },
+  "claims": [
+    {
+      "claim": "Stanislav Petrov was a Lieutenant Colonel in the Soviet Air Defence Forces",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "Lieutenant Colonel",
+        "Soviet Air Defence Forces",
+        "Stanislav Petrov"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Lieutenant Colonel",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          },
+          {
+            "token": "Soviet Air Defence Forces",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          },
+          {
+            "token": "Stanislav Petrov",
+            "text": "It premiered in October 2014 at the Woodstock Film Festival in Woodstock, New York, winning \"Honorable Mention: Audience Award Winner for Best Narrative Feature\" and \"Honorable Mention: James Lyons Award for Best Editing of a Narrative Feature.\"\nVarious internet communities commemorate 26 September "
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "Lieutenant Colonel",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          },
+          {
+            "token": "Soviet Air Defence Forces",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          },
+          {
+            "token": "Stanislav Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "Lieutenant Colonel",
+            "text": "government preparing for a first strike, headed by a President Ronald Reagan capable of ordering a first strike.\" Regarding the incident involving Petrov, he said, \"I think that this is the closest our country has come to accidental nuclear war.\"\n\n\n== Incident ==\n\nOn 26 September 1983, Stanislav Pet"
+          },
+          {
+            "token": "Soviet Air Defence Forces",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          },
+          {
+            "token": "Stanislav Petrov",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "On 26 September 1983 Petrov was the duty officer at the command centre of the Oko early warning system",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "1983",
+        "26",
+        "Oko",
+        "Petrov",
+        "September"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "1983",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          },
+          {
+            "token": "26",
+            "text": "On 26 September 1983, Petrov was the duty officer at the command center for the Oko nuclear early-warning system when the system reported that a missile had been launched from the United States, followed by up to four more."
+          },
+          {
+            "token": "Oko",
+            "text": "On 26 September 1983, Petrov was the duty officer at the command center for the Oko nuclear early-warning system when the system reported that a missile had been launched from the United States, followed by up to four more."
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "1983",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          },
+          {
+            "token": "26",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          },
+          {
+            "token": "Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "1983",
+            "text": "On 26 September 1983, during the Cold War, the Soviet nuclear early warning system Oko reported the launch of one intercontinental ballistic missile with four more missiles behind it, from the United States."
+          },
+          {
+            "token": "26",
+            "text": "On 26 September 1983, during the Cold War, the Soviet nuclear early warning system Oko reported the launch of one intercontinental ballistic missile with four more missiles behind it, from the United States."
+          },
+          {
+            "token": "Oko",
+            "text": "On 26 September 1983, during the Cold War, the Soviet nuclear early warning system Oko reported the launch of one intercontinental ballistic missile with four more missiles behind it, from the United States."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "The system reported one intercontinental ballistic missile launched from the United States followed by four more",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "United States"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "United States",
+            "text": "On 26 September 1983, Petrov was the duty officer at the command center for the Oko nuclear early-warning system when the system reported that a missile had been launched from the United States, followed by up to four more."
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "United States",
+            "text": "On 26 September 1983, during the Cold War, the Soviet nuclear early warning system Oko reported the launch of one intercontinental ballistic missile with four more missiles behind it, from the United States."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Petrov judged the reports to be a false alarm and did not report them upward",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "Petrov"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Petrov",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "Petrov",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Petrov said he was never sure that the alarm was erroneous",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "Petrov"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Petrov",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "Petrov",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Petrov was told that a United States strike would be all out, so five missiles seemed illogical",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "Petrov",
+        "United States"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Petrov",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          },
+          {
+            "token": "United States",
+            "text": "On 26 September 1983, Petrov was the duty officer at the command center for the Oko nuclear early-warning system when the system reported that a missile had been launched from the United States, followed by up to four more."
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "Petrov",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          },
+          {
+            "token": "United States",
+            "text": "On 26 September 1983, during the Cold War, the Soviet nuclear early warning system Oko reported the launch of one intercontinental ballistic missile with four more missiles behind it, from the United States."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "30 layers of verification cleared too quickly and ground radar found no corroborating evidence",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "30"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "30",
+            "text": "strike would be all-out, so a mere five missiles seemed an illogical start; that the launch detection system was new and, in his view, not yet wholly trustworthy; that the message passed through 30 layers of verification too quickly; and that ground radar failed to pick up corroborating evidence, ev"
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "30",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "30",
+            "text": "30 years on: The day a computer glitch nearly caused World War III."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "The false alarm was caused by sunlight on high altitude clouds over North Dakota and the Molniya orbits of the satellites",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "Molniya",
+        "North Dakota"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Molniya",
+            "text": "It was subsequently determined that the false alarm had been created by a rare alignment of sunlight on high-altitude clouds above North Dakota and the Molniya orbits of the satellites, an error later corrected by cross-referencing a geostationary satellite."
+          },
+          {
+            "token": "North Dakota",
+            "text": "It was subsequently determined that the false alarm had been created by a rare alignment of sunlight on high-altitude clouds above North Dakota and the Molniya orbits of the satellites, an error later corrected by cross-referencing a geostationary satellite."
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "Molniya",
+            "text": "It was subsequently determined that the false alarms were caused by a rare alignment of sunlight on high-altitude clouds and the satellites' Molniya orbits, an error later corrected by cross-referencing a centered geostationary satellite."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Petrov was reprimanded for improper filing of paperwork because he had not described the incident in the war diary",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "Petrov"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Petrov",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "Petrov",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Petrov was reassigned to a less sensitive post, took early retirement and suffered a nervous breakdown",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "Petrov"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Petrov",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "Petrov",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Petrov was neither rewarded nor punished because rewarding him would have meant punishing the scientists responsible",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "Petrov"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Petrov",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "Petrov",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "His wife Raisa knew nothing about the incident, and he told her he did nothing",
+      "status": "attributed_quote",
+      "is_quote": true,
+      "checkable": [
+        "Raisa"
+      ],
+      "found_in": [
+        "wikipedia"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Raisa",
+            "text": "Petrov was married to Raisa, and had a son, Dmitri, and a daughter, Yelena."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "The incident became known publicly in 1998 upon the publication of Votintsev memoirs",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "1998",
+        "Votintsev"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "1998",
+            "text": "The incident became known publicly in 1998 upon the publication of Votintsev's memoirs."
+          },
+          {
+            "token": "Votintsev",
+            "text": "Colonel-general Yuri Votintsev, the then-commander of the Soviet Air Defense's Missile Defense Units, who was the first to hear Petrov's report of the incident (and the first to reveal it to the public in the 1990s), states that Petrov's \"correct actions\" were \"duly noted\"."
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "1998",
+            "text": "General Yuri Votintsev, then commander of the Soviet Air Defense's Missile Defense Units, who was the first to hear Petrov's report of the incident (and the first to reveal it to the public in 1998), stated that Petrov's \"correct actions\" were \"duly noted\"."
+          },
+          {
+            "token": "Votintsev",
+            "text": "General Yuri Votintsev, then commander of the Soviet Air Defense's Missile Defense Units, who was the first to hear Petrov's report of the incident (and the first to reveal it to the public in 1998), stated that Petrov's \"correct actions\" were \"duly noted\"."
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Petrov died on 19 May 2017",
+      "status": "verified",
+      "is_quote": false,
+      "checkable": [
+        "19",
+        "2017",
+        "May",
+        "Petrov"
+      ],
+      "found_in": [
+        "wikipedia",
+        "wikidata",
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "19",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          },
+          {
+            "token": "2017",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          },
+          {
+            "token": "May",
+            "text": "Stanislav Yevgrafovich Petrov (Russian: Станислав Евграфович Петров; 7 September 1939 – 19 May 2017) was a Russian lieutenant colonel of the Soviet Air Defence Forces who played a key role in the 1983 Soviet nuclear false alarm incident."
+          }
+        ],
+        "wikidata": [
+          {
+            "token": "19",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          },
+          {
+            "token": "2017",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          },
+          {
+            "token": "Petrov",
+            "text": "sex or gender: male · country of citizenship: Soviet Union · country of citizenship: Russia · Commons category: Stanislaw Jewgrafowitsch Petrow · instance of: human · date of birth: 1939-09-07 · military branch: Soviet Air Defence Forces · Freebase ID: /m/01sk3k · given name: Stanislav · VIAF cluste"
+          }
+        ],
+        "wikipedia:1983-soviet-nuclear-false-alarm-incident": [
+          {
+            "token": "19",
+            "text": "On 26 September 1983, during the Cold War, the Soviet nuclear early warning system Oko reported the launch of one intercontinental ballistic missile with four more missiles behind it, from the United States."
+          },
+          {
+            "token": "2017",
+            "text": "These missile attack warnings were suspected to be false alarms by Stanislav Petrov (1939–2017), an engineer of the Soviet Air Defence Forces on duty at the command center of the early-warning system."
+          },
+          {
+            "token": "May",
+            "text": "Then at the last minute the squadron would peel off and return home.\"\nFrom the accounts of CIA and senior KGB officers, by May 1981, obsessed with historical parallels with the 1941 German invasion and Reaganite rhetoric, and with no defensive capability against the Pershing IIs, Soviet leaders beli"
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Encyclopedia Britannica wrote that he is survived by his two children, two grandchildren, and the entire human race",
+      "status": "attributed_quote",
+      "is_quote": true,
+      "checkable": [
+        "Encyclopedia Britannica"
+      ],
+      "found_in": [
+        "wikipedia"
+      ],
+      "not_found": [],
+      "evidence": {
+        "wikipedia": [
+          {
+            "token": "Encyclopedia Britannica",
+            "text": "Encyclopedia Britannica noted his death with the words \"He is survived by his two children, two grandchildren, and the entire human race.\"\n\n\n== Awards and commendations ==\nOn 21 May 2004, the San Francisco-based Association of World Citizens gave Petrov its World Citizen Award along with a trophy an"
+          }
+        ]
+      }
+    }
+  ]
+}

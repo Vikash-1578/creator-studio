@@ -89,6 +89,26 @@ html, body { width:1920px; height:1080px; overflow:hidden; background:var(--desk
 .v-caps .w.on { color:var(--ink-light); }
 .v-caps .w.key.on { color:var(--tab); }
 
+/* लंबी video के captions: एक बार में एक पूरी पंक्ति, पढ़ने लायक़.
+   fade नहीं — documentary के subtitles कटकर बदलते हैं, और इससे contrast की
+   जाँच कभी आधे-fade पर नहीं पड़ती. */
+.v-caps .line { position:absolute; left:0; right:0; top:0; display:none;
+  color:var(--ink-light); text-shadow:0 2px 20px rgba(8,7,6,.9); }
+.v-caps .line.on { display:block; }
+.v-caps .line i { font-style:normal; color:var(--tab); }
+
+/* ---------- 6b. नई फ़ाइल खुलना ----------
+   हर मोड़ पर एक काग़ज़ी पट्टी screen पर से गुज़रती है: दर्शक को दिखे कि
+   केस का अगला हिस्सा खुल रहा है. script-rules.md का नियम 2. */
+.v-turn { position:absolute; left:0; right:0; top:470px; height:140px; overflow:hidden;
+  pointer-events:none; }
+.v-turn i { position:absolute; inset:0; background:var(--paper); }
+/* transform GSAP का है, CSS का नहीं — दोनों एक ही चीज़ पर लिखें तो टकराते हैं. */
+.v-turn b { position:absolute; inset:0; display:flex; align-items:center;
+  justify-content:center; font-family:"Courier New",monospace; font-weight:700;
+  font-size:40px; letter-spacing:.34em; text-transform:uppercase; color:var(--ink);
+  opacity:0; }
+
 /* ---------- 7. नीचे की पट्टी ----------
    screen पर सिर्फ़ फ़िल्म — कोई label, timer या credit नहीं. */
 .v-track { position:absolute; left:var(--margin); right:var(--margin); bottom:36px; height:3px;

@@ -27,7 +27,7 @@ __STYLE__
   transform-origin:center; }
 
 .v-label { top:604px; }
-#caps { top:792px; }
+#caps { top:762px; height:206px; font-size:46px; }
 
 #exh { left:1086px; top:196px; width:724px; height:624px; }
 #exh .in { position:absolute; left:0; top:56px; width:724px; height:568px; }
@@ -77,8 +77,10 @@ __STAMPS_HTML__
       <div id="chip"><span>__CHIP__</span></div>
 
       <div id="caps" class="v-caps">
-          __WORDS_HTML__
+__LINES_HTML__
       </div>
+
+__TURNS_HTML__
 
       <div id="close"><div class="body" data-layout-allow-overflow>
         <div class="c1">__CLOSE_SRC__</div>
@@ -95,16 +97,18 @@ __STAMPS_HTML__
 <script type="module">
 import * as THREE from "three";
 const TOPO = __TOPO__;
-const WORDS = __WORDS_JSON__;
+const LINES = __LINES_JSON__;
 const BEATS = __BEATS_JSON__;
 const TOTAL = __TOTAL__;
 const T_COUNTRY = __T_COUNTRY__, T_ASK2 = __T_ASK2__, T_END = __T_END__;
+const T_EXH_OUT = __T_EXH_OUT__;
 const FOCUS = [__FOCUS_L__, __FOCUS_P__];
 const ROUTES = __ROUTES__;
+const TURNS = __TURNS_JSON__;
 const LABEL_W = 860;
 
 const $ = (s) => document.querySelector(s);
-const els = WORDS.map(w => document.getElementById("w" + w.i));
+const lineEls = LINES.map(l => document.getElementById("L" + l.i));
 
 /* ---------- exhibit: Three.js का असली 3D globe ----------
    नक़्शा D3 से एक offscreen canvas पर equirectangular रूप में बनता है (कोई network नहीं,
@@ -272,16 +276,20 @@ tl.fromTo("#exh", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease
   .fromTo("#chip", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, T_COUNTRY + 0.1)
   .to("#chip", { opacity: 0, duration: 0.3, ease: "power2.in" }, T_ASK2 - 0.45)
   .fromTo(state, { route: 0 }, { route: 1, duration: 1.7, ease: "power2.inOut" }, T_ASK2)
-  .to("#exh", { opacity: 0, duration: 0.45, ease: "power2.in" }, T_END + 0.6);
+  .to("#exh", { opacity: 0, duration: 0.45, ease: "power2.in" }, T_EXH_OUT);
 
-/* ---------- 6. शब्द अपने ही समय पर ---------- */
-WORDS.forEach(w => {
-  tl.fromTo(els[w.i], { opacity: 0, y: 12, filter: "blur(7px)" },
-    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.17, ease: "power3.out" }, w.s);
+/* ---------- 6. हर मोड़ पर नई फ़ाइल ---------- */
+TURNS.forEach((tn, i) => {
+  const bar = "#turn" + i + " i", txt = "#turn" + i + " b";
+  tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "expo.out" }, tn.s)
+    .fromTo(txt, { opacity: 0 }, { opacity: 1, duration: 0.16 }, tn.s + 0.24)
+    .to(txt, { opacity: 0, duration: 0.16 }, tn.s + 1.92)
+    .to(bar, { scaleX: 0, transformOrigin: "right center", duration: 0.32,
+               ease: "power3.inOut" }, tn.s + 2.08);
 });
 
 /* ---------- 7. बंद होती फ़ाइल ---------- */
-tl.to("#caps", { opacity: 0, y: -14, duration: 0.32, ease: "power2.in" }, T_END + 0.47)
+tl.to("#caps", { opacity: 0, duration: 0.3, ease: "power2.in" }, T_END + 0.47)
   .fromTo("#close", { width: 0 }, { width: 1320, duration: 0.5, ease: "expo.out" }, T_END + 0.8)
   .fromTo("#close .body", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, T_END + 0.96);
 
@@ -290,7 +298,9 @@ tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 
 /* redraw children के बाद चले, वरना seek पर globe एक कदम पीछे रह जाता है */
 tl.eventCallback("onUpdate", () => {
   const t = tl.time();
-  WORDS.forEach(w => els[w.i].classList.toggle("on", t >= w.s));
+  for (let i = 0; i < LINES.length; i++) {
+    lineEls[i].classList.toggle("on", t >= LINES[i].s && t < LINES[i].e);
+  }
   drawGlobe();
 });
 

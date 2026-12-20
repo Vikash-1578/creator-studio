@@ -1,0 +1,22 @@
+{
+  "note": "हर video का ख़र्च, ताकि बजट से बाहर न जाएँ।",
+  "videos": [
+    {
+      "video": "The night the computer lied",
+      "date": "2026-12-20",
+      "generated_at": "2026-12-20T14:52:47+00:00",
+      "elevenlabs": {
+        "characters": 2330,
+        "requests": 2,
+        "model": "eleven_multilingual_v2",
+        "voice": "George",
+        "seconds": 152.09
+      },
+      "deepseek": {
+        "usd": 0.0,
+        "note": "अभी इस्तेमाल नहीं हुआ"
+      }
+    }
+  ],
+  "total_elevenlabs_characters": 2330
+}

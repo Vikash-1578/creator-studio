@@ -1,7 +1,7 @@
 """
-Documentary demo: word-synced captions + D3/Natural Earth globe + Pexels B-roll slot.
+Documentary demo: word-synced captions + D3/Natural Earth globe + Pixabay B-roll.
 
-README के visual sources: (1) Pexels/Pixabay B-roll, (3) D3 + Natural Earth globe,
+README के visual sources: (1) Pixabay B-roll, (3) D3 + Natural Earth globe,
 (4) HTML archive card, (5) inline icons. Hard rule: screen पर वही, जो उस पल बोला जा रहा है.
 
     python scripts/build_map_video.py cache/jfk-words.json cache/jfk.flac -o projects/veriova-map
@@ -47,31 +47,6 @@ def _download(url: str, dest: pathlib_Path) -> bool:
         return dest.is_file() and dest.stat().st_size > 0
     except Exception:
         return False
-
-
-def fetch_pexels_broll(key: str, query: str, dest, skip: int = 0):
-    """Pexels से एक landscape clip. लौटाता है (file, credit) या (None, reason)."""
-    url = ("https://api.pexels.com/videos/search?per_page=5&orientation=landscape"
-           "&size=medium&query=" + urllib.parse.quote(query))
-    req = urllib.request.Request(url, headers={"Authorization": key, **UA})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.loads(r.read().decode("utf-8"))
-    except Exception as e:
-        return None, f"Pexels API call failed: {type(e).__name__}"
-    vids = data.get("videos") or []
-    if not vids:
-        return None, f"Pexels has no clip for {query!r}"
-    if skip >= len(vids):
-        return None, f"Pexels: {skip + 1}वाँ clip नहीं है"
-    v = vids[skip]
-    files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 1280]
-    if not files:
-        return None, "Pexels: no clip at 1280px or wider"
-    f = sorted(files, key=lambda x: x.get("width", 0))[0]
-    if not _download(f["link"], dest):
-        return None, "Pexels: clip download failed"
-    return dest, f"B-roll: {v.get('user', {}).get('name', 'unknown')} / Pexels"
 
 
 def fetch_pixabay_broll(key: str, query: str, dest, skip: int = 0):

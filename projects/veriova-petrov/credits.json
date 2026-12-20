@@ -1,0 +1,181 @@
+{
+  "note": "On-screen credits are never shown; use these in the video description.",
+  "clips": [
+    {
+      "source": "Pixabay",
+      "author": "u_4uu0yatcnf",
+      "page": "https://pixabay.com/videos/id-174540/",
+      "tags": "concert, live-broadcast, video-production, control-room, video-switcher, multiview-monitor, laptop, operator, production-console, concert-stage, audience, screen, camera-feed, event, technology, backstage, darkness, hand, real-time, broadcasting",
+      "license": "Pixabay Content License",
+      "beat": 0,
+      "query": "control room monitors screens operator",
+      "file": "shot0.mp4",
+      "luma": 41.0
+    },
+    {
+      "source": "Pixabay",
+      "author": "dayanandgarg",
+      "page": "https://pixabay.com/videos/id-43295/",
+      "tags": "watch, wristwatch, time, clock, analog, watch-dial, watch-hand, second-hand, minute-hand, hour-hand, chronograph, stopwatch, close-up, macro, ticking, movement, precision, timekeeping, silver, cream, thirty",
+      "license": "Pixabay Content License",
+      "beat": 1,
+      "query": "clock second hand ticking macro",
+      "file": "shot1.mp4",
+      "luma": 153.6
+    },
+    {
+      "source": "Pixabay",
+      "author": "Matthias_Groeneveld",
+      "page": "https://pixabay.com/videos/id-189811/",
+      "tags": "bunker, military fortification, World War II, abandoned, ruin, brick wall, corridor, defensive structure, loophole, opening, overgrown, ivy, fern, moss, green, forest, Netherlands, Limburg, historic, slow push-in",
+      "license": "Pixabay Content License",
+      "beat": 2,
+      "query": "cold war military bunker corridor",
+      "file": "shot2.mp4",
+      "luma": 93.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "blackmarketmusic",
+      "page": "https://pixabay.com/videos/id-131130/",
+      "tags": "control panel, instrument panel, military vehicle, armored vehicle, armored vehicle interior, gauge, dial, control knob, switch, analog, mechanical, machinery, military, army, dashboard, Cyrillic, Russian text, metal, olive green, close-up, vintage equipment, vehicle interior",
+      "license": "Pixabay Content License",
+      "beat": 3,
+      "query": "vintage control panel switches dials",
+      "file": "shot3.mp4",
+      "luma": 101.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "Sachingh",
+      "page": "https://pixabay.com/videos/id-55990/",
+      "tags": "Earth, Moon, outer space, Milky Way, galaxy, planet, universe, astronomy, globe, cosmos, star, orbit, rotation, Earth at night, blue planet, celestial body, deep space, space animation, digital render, solar system",
+      "license": "Pixabay Content License",
+      "beat": 4,
+      "query": "satellite orbiting earth night",
+      "file": "shot4.mp4",
+      "luma": 52.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "NASA-Imagery",
+      "page": "https://pixabay.com/videos/id-229/",
+      "tags": "space-shuttle, launch, rocket, spacecraft, liftoff, propulsion, rocket-engine, exhaust, flame, smoke, smoke-plume, booster, spaceflight, astronautics, exploration, launchpad, Florida, Cape-Canaveral, spectator, American-flag",
+      "license": "Pixabay Content License",
+      "beat": 5,
+      "query": "rocket missile launch smoke",
+      "file": "shot5.mp4",
+      "luma": 90.7
+    },
+    {
+      "source": "Pixabay",
+      "author": "mootlak",
+      "page": "https://pixabay.com/videos/id-108946/",
+      "tags": "telephone, rotary-dial, vintage, retro, antique, black, handset, dial, telephone-cord, communication, analog, landline, old-fashioned, nostalgia, close-up, indoor, desk, still-life, low-light, shallow-depth-of-field",
+      "license": "Pixabay Content License",
+      "beat": 6,
+      "query": "old telephone handset desk",
+      "file": "shot6.mp4",
+      "luma": 59.3
+    },
+    {
+      "source": "Pixabay",
+      "author": "gustavo_belemmi",
+      "page": "https://pixabay.com/videos/id-3742/",
+      "tags": "fire, flame, campfire, heat, wood, burning, ignite, red, combustion, blaze, glow, embers, dark, orange, flicker, light, warmth, smoke, embers, ashes",
+      "license": "Pixabay Content License",
+      "beat": 7,
+      "query": "cigarette smoke light beam dark",
+      "file": "shot7.mp4",
+      "luma": 65.3
+    },
+    {
+      "source": "Pixabay",
+      "author": "Matthias_Groeneveld",
+      "page": "https://pixabay.com/videos/id-40040/",
+      "tags": "radio telescope, dish antenna, observatory, astronomy, radio astronomy, science, research, technology, antenna, telescope, Netherlands, Westerbork, woodland, vegetation, nature, landscape, sky, cloud, outdoor, infrastructure, communication, green, camera movement",
+      "license": "Pixabay Content License",
+      "beat": 8,
+      "query": "radio telescope dish night sky",
+      "file": "shot8.mp4",
+      "luma": 122.6
+    },
+    {
+      "source": "Pixabay",
+      "author": "luciusfelix",
+      "page": "https://pixabay.com/videos/id-164603/",
+      "tags": "archive, file, folder, document, record, library, shelf, storage, retrieval, hand, search, catalog, paperwork, historical, organization, label, binder, close-up, office, repository",
+      "license": "Pixabay Content License",
+      "beat": 9,
+      "query": "archive folders documents shelf",
+      "file": "shot9.mp4",
+      "luma": 73.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "padrinan",
+      "page": "https://pixabay.com/videos/id-64753/",
+      "tags": "cloud, cumulus, sky, blue-sky, white-cloud, fluffy, cloud-bank, cloudscape, atmosphere, weather, nature, daylight, sunlight, outdoors, aerial-view, above-clouds, formation, movement, serene, scenic",
+      "license": "Pixabay Content License",
+      "beat": 10,
+      "query": "clouds aerial view above sunlight",
+      "file": "shot10.mp4",
+      "luma": 151.5
+    },
+    {
+      "source": "Pixabay",
+      "author": "Nature-Stock-Footage",
+      "page": "https://pixabay.com/videos/id-18390/",
+      "tags": "aerial, clouds, sunlight, sky, nature, landscape, morning, dawn, daylight, dusk, fog, horizon, serene, tranquil, ambient, peaceful, sunrise, skyscape, vista",
+      "license": "Pixabay Content License",
+      "beat": 11,
+      "query": "sunlight clouds sunrise aerial",
+      "file": "shot11.mp4",
+      "luma": 137.7
+    },
+    {
+      "source": "Pixabay",
+      "author": "ChristianBodhi",
+      "page": "https://pixabay.com/videos/id-64628/",
+      "tags": "man, silhouette, tunnel, corridor, portal, light, backlight, shadow, perspective, geometry, tile, wall, passage, opening, abstract, surreal, transition, journey, darkness, white",
+      "license": "Pixabay Content License",
+      "beat": 12,
+      "query": "dark tunnel lights",
+      "file": "shot12.mp4",
+      "luma": 54.6
+    },
+    {
+      "source": "Pixabay",
+      "author": "Iconikmg",
+      "page": "https://pixabay.com/videos/id-11722/",
+      "tags": "rain, window, drops, dripping, night, light, wet, raindrops, reflection, storm, mood, dark, atmosphere, glass, blurred, evening, weather, downpour, gloomy, ambient",
+      "license": "Pixabay Content License",
+      "beat": 13,
+      "query": "rain window night",
+      "file": "shot13.mp4",
+      "luma": 26.2
+    },
+    {
+      "source": "Pixabay",
+      "author": "padrinan",
+      "page": "https://pixabay.com/videos/id-25833/",
+      "tags": "typewriter, subscribe, typing, paper, text, vintage, retro, close-up, mechanism, metal, writing, message, social-media, analog, antique, writer, letter, black, white, macro, keyboard, old-fashioned",
+      "license": "Pixabay Content License",
+      "beat": 14,
+      "query": "old typewriter paper typing",
+      "file": "shot14.mp4",
+      "luma": 83.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "conte_public",
+      "page": "https://pixabay.com/videos/id-216833/",
+      "tags": "candle, flame, wick, smoke, extinguishing, lighting, fire, wax, darkness, bokeh, vigil, memorial, mourning, spirituality, ritual, prayer, warm-light, close-up, candlelight, symbolism",
+      "license": "Pixabay Content License",
+      "beat": 15,
+      "query": "candle flame dark memorial",
+      "file": "shot15.mp4",
+      "luma": 42.6
+    }
+  ]
+}
