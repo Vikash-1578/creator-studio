@@ -19,7 +19,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
-W, H = 1280, 720
+# YouTube अब 3840x2160 माँगता है, 1280x720 नहीं — और 50 MB तक लेता है, 2 MB नहीं.
+# (पुराने 1280x720 / 2MB वाले आँकड़े हर जगह दोहराए जाते हैं, पर अब ग़लत हैं.)
+# नाप 1280x720 के हिसाब से लिखे हैं और S से बड़े कर दिए जाते हैं, ताकि पढ़ने में
+# आसानी रहे और text असली 4K तीखेपन में बने — बाद में खींचकर बड़ा नहीं किया जाता.
+BASE_W, BASE_H = 1280, 720
+S = 3                      # 3840x2160
+W, H = BASE_W * S, BASE_H * S
+MAX_BYTES = 50 * 1024 * 1024
 
 DESK, PAPER, INK = (11, 10, 8), (233, 226, 210), (21, 18, 12)
 INK_LIGHT, DIM, STAMP, TAB = (243, 238, 226), (167, 158, 140), (192, 57, 43), (217, 164, 65)
@@ -45,23 +52,50 @@ def grab(video, at, dest):
     return dest
 
 
-def backdrop(img, dark=0.42, blur=0):
+def backdrop(img, target=78, blur=0):
     """frame thumbnail की पीठ है, उसका विषय नहीं.
 
     बिना धुँधलाए video के अपने overlays — caption, "UNITED STATES" चिप, title —
     पीठ पर पढ़े जाते हैं और thumbnail ग़लती जैसी लगती है. इसलिए ख़ूब धुँधला.
+
+    **पहले सीधे गुणा करता था (0.42 वग़ैरह) और यही ग़लती थी:** यह film अपने-आप
+    गहरी है, तो गहरे frame को और गहरा करने पर thumbnail लगभग काली निकलती थी —
+    phone पर feed में कुछ दिखता ही नहीं. अब `target` माँगी गई औसत चमक है
+    (0-255). frame चाहे कितना भी गहरा या चमकीला हो, उसे उठाकर या दबाकर वहीं
+    लाया जाता है, इसलिए हर thumbnail एक जैसी पढ़ने लायक़ बनती है.
     """
-    """frame को thumbnail की पीठ बनाओ: भरकर काटो, दबाकर गहरा करो."""
     im = Image.open(img).convert("RGB")
     r = max(W / im.width, H / im.height)
     im = im.resize((int(im.width * r + 1), int(im.height * r + 1)), Image.LANCZOS)
     x, y = (im.width - W) // 2, (im.height - H) // 2
     im = im.crop((x, y, x + W, y + H))
     if blur:
-        im = im.filter(ImageFilter.GaussianBlur(blur))
+        im = im.filter(ImageFilter.GaussianBlur(blur * S))
     im = ImageEnhance.Color(im).enhance(0.45)
-    im = ImageEnhance.Brightness(im).enhance(dark)
+
+    # औसत चमक नापकर उतना ही उठाओ/दबाओ जितना चाहिए
+    small = im.resize((160, 90), Image.LANCZOS).convert("L")
+    mean = max(4.0, sum(small.getdata()) / (160 * 90))
+    im = ImageEnhance.Brightness(im).enhance(
+        min(3.2, max(0.25, target / mean)))
+    # थोड़ा और contrast, ताकि आकार दिखे और सपाट धुँध न लगे
+    im = ImageEnhance.Contrast(im).enhance(1.18)
     return im
+
+
+def scrim(im, top, strength=215):
+    """सिर्फ़ जहाँ लिखा है वहाँ गहरा करो, पूरी तस्वीर नहीं.
+
+    पूरी पीठ दबाने पर text तो पढ़ा जाता है पर thumbnail मर जाती है. ऊपर का
+    हिस्सा खुला रहता है और नीचे अक्षरों के पीछे ही अँधेरा उतरता है.
+    """
+    g = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(g)
+    span = max(1, H - top)
+    for i in range(span):
+        d.line((0, top + i, W, top + i), fill=int(strength * (i / span) ** 0.7))
+    g = g.filter(ImageFilter.GaussianBlur(10 * S))
+    return Image.composite(Image.new("RGB", (W, H), (10, 9, 8)), im, g)
 
 
 def vignette(im, strength=190):
@@ -69,7 +103,7 @@ def vignette(im, strength=190):
     g = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(g)
     d.ellipse((-W * 0.35, -H * 0.5, W * 1.35, H * 1.5), fill=strength)
-    g = g.filter(ImageFilter.GaussianBlur(160))
+    g = g.filter(ImageFilter.GaussianBlur(160 * S))
     return Image.composite(im, Image.new("RGB", (W, H), DESK), g)
 
 
@@ -105,12 +139,13 @@ def wrap(draw, text, fnt, width):
 
 def brand(d):
     """ऊपर बाएँ सिर्फ़ VERIOVA — और कुछ नहीं (§15)."""
-    f = MONO(26)
-    d.text((54, 46), "V E R I O V A", font=f, fill=INK_LIGHT)
-    d.line((54, 84, 54 + d.textlength("V E R I O V A", font=f), 84), fill=TAB, width=3)
+    f = MONO(26 * S)
+    d.text((54 * S, 46 * S), "V E R I O V A", font=f, fill=INK_LIGHT)
+    d.line((54 * S, 84 * S, 54 * S + d.textlength("V E R I O V A", font=f), 84 * S),
+           fill=TAB, width=3 * S)
 
 
-def stamp_box(d, xy, text, size=40, pad=(26, 14)):
+def stamp_box(d, xy, text, size=40 * 3, pad=(26 * 3, 14 * 3)):
     f = MONO(size)
     w = d.textlength(text, font=f)
     x, y = xy
@@ -121,64 +156,65 @@ def stamp_box(d, xy, text, size=40, pad=(26, 14)):
 
 
 def one_question(frame, question, kicker):
-    im = vignette(backdrop(frame, 0.52, 15))
+    im = vignette(backdrop(frame, 86, 15))
+    im = scrim(im, H - 470 * S)
     d = ImageDraw.Draw(im, "RGBA")
-    d.rectangle((0, H - 420, W, H), fill=(8, 7, 6, 165))
     brand(d)
-    f, lines = fit(d, question.upper(), SERIF, W - 150, 84, 3, 54)
-    step = f.size + 14
-    y = H - 104 - len(lines) * step
+    f, lines = fit(d, question.upper(), SERIF, W - 150 * S, 84 * S, 3, 54 * S)
+    step = f.size + 14 * S
+    y = H - 104 * S - len(lines) * step
     for ln in lines:
-        d.text((76, y), ln, font=f, fill=INK_LIGHT)
+        d.text((76 * S, y), ln, font=f, fill=INK_LIGHT)
         y += step
-    d.text((78, y + 10), kicker.upper(), font=MONO(30), fill=TAB)
+    d.text((78 * S, y + 10 * S), kicker.upper(), font=MONO(30 * S), fill=TAB)
     return im
 
 
 def two_face(frame, photo, name, line):
-    im = vignette(backdrop(frame, 0.40, 18))
+    im = vignette(backdrop(frame, 52, 18))
     d = ImageDraw.Draw(im, "RGBA")
     p = Image.open(photo).convert("RGB")
-    ph = 520
+    ph = 520 * S
     p = p.resize((max(1, int(p.width * ph / p.height)), ph), Image.LANCZOS)
     p = ImageEnhance.Color(p).enhance(0.22)
     p = ImageEnhance.Contrast(p).enhance(1.12)
-    px, py = 70, (H - ph) // 2
-    d.rectangle((px - 14, py - 14, px + p.width + 14, py + ph + 14), fill=PAPER)
+    px, py = 70 * S, (H - ph) // 2
+    d.rectangle((px - 14 * S, py - 14 * S, px + p.width + 14 * S, py + ph + 14 * S),
+                fill=PAPER)
     im.paste(p, (px, py))
     brand(d)
-    tx = px + p.width + 48
-    avail = W - tx - 54
-    f, lines = fit(d, line.upper(), SERIF, avail, 70, 4, 40)
-    step = f.size + 12
-    y = (H - len(lines) * step) // 2 + 6
+    tx = px + p.width + 48 * S
+    avail = W - tx - 54 * S
+    f, lines = fit(d, line.upper(), SERIF, avail, 70 * S, 4, 40 * S)
+    step = f.size + 12 * S
+    y = (H - len(lines) * step) // 2 + 6 * S
     for ln in lines:
         d.text((tx, y), ln, font=f, fill=INK_LIGHT)
         y += step
-    nf = MONO(26)
-    while d.textlength(name.upper(), font=nf) > avail and nf.size > 16:
-        nf = MONO(nf.size - 2)
-    d.text((tx, y + 18), name.upper(), font=nf, fill=DIM)
+    nf = MONO(26 * S)
+    while d.textlength(name.upper(), font=nf) > avail and nf.size > 16 * S:
+        nf = MONO(nf.size - 2 * S)
+    d.text((tx, y + 18 * S), name.upper(), font=nf, fill=DIM)
     return im
 
 
 def three_stamp(frame, word, under):
-    im = vignette(backdrop(frame, 0.50, 13), 205)
+    im = vignette(backdrop(frame, 80, 13), 205)
     d = ImageDraw.Draw(im, "RGBA")
     brand(d)
-    size = 190
+    size = 190 * S
     f = SERIF(size)
-    while d.textlength(word.upper(), font=f) > W - 180 and size > 90:
-        size -= 6
+    while d.textlength(word.upper(), font=f) > W - 180 * S and size > 90 * S:
+        size -= 6 * S
         f = SERIF(size)
     w = d.textlength(word.upper(), font=f)
-    x, y = (W - w) / 2, H / 2 - 150
+    x, y = (W - w) / 2, H / 2 - 150 * S
     d.text((x, y), word.upper(), font=f, fill=INK_LIGHT)
     base = y + f.size * 1.08
-    d.line((x, base, x + w, base), fill=STAMP, width=7)
-    f2 = MONO(34)
+    d.line((x, base, x + w, base), fill=STAMP, width=7 * S)
+    f2 = MONO(34 * S)
     t = under.upper()
-    d.text(((W - d.textlength(t, font=f2)) / 2, base + 34), t, font=f2, fill=TAB)
+    d.text(((W - d.textlength(t, font=f2)) / 2, base + 34 * S), t, font=f2, fill=TAB)
     return im
 
 
@@ -239,9 +275,9 @@ def main():
     for nm, im in made:
         p = out / f"{nm}.jpg"
         im.save(p, "JPEG", quality=92, optimize=True)
-        kb = p.stat().st_size // 1024
-        flag = "  ⚠ 2MB से बड़ी!" if kb > 2048 else ""
-        print(f"  {p}  {im.width}x{im.height}  {kb} KB{flag}")
+        n_bytes = p.stat().st_size
+        flag = "  ⚠ 50MB से बड़ी — YouTube नहीं लेगा!" if n_bytes > MAX_BYTES else ""
+        print(f"  {p}  {im.width}x{im.height}  {n_bytes // 1024} KB{flag}")
     print(f"\n{len(made)} thumbnails — तीनों YouTube पर डालकर A/B करो")
 
 

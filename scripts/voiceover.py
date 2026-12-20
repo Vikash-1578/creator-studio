@@ -97,11 +97,15 @@ def wav_seconds(path):
 
 
 def loudnorm(path, target=-14.0, tp=-1.5, lra=11.0):
-    """आवाज़ को YouTube के स्तर पर लाओ: दो चक्कर वाला EBU R128 loudnorm.
+    """आवाज़ को सुनने लायक़ एक जैसे स्तर पर लाओ: दो चक्कर वाला EBU R128 loudnorm.
 
-    ElevenLabs की फ़ाइल करीब -24 LUFS पर आती है, YouTube -14 LUFS पर चलाता है.
-    बिना इसके दर्शक को हर बार volume बढ़ाना पड़ता है. gain ही बदलता है, लंबाई नहीं,
-    इसलिए शब्दों का समय वैसा ही रहता है.
+    ElevenLabs की फ़ाइल करीब -24 LUFS पर आती है. बिना इसके दर्शक को हर बार volume
+    बढ़ाना पड़ता है. gain ही बदलता है, लंबाई नहीं, इसलिए शब्दों का समय वैसा ही रहता है.
+
+    -14 का आँकड़ा कहाँ से आया: **YouTube अपना कोई LUFS लक्ष्य नहीं बताता.** यह
+    चलन देखकर बना है — YouTube इससे तेज़ audio को दबा देता है पर धीमी को बढ़ाता
+    नहीं, इसलिए इसके आसपास रहना सुरक्षित है. प्रसारण का असली मानक EBU R128 है:
+    -23 LUFS, true peak -1 dBTP — पर वह TV के लिए है, YouTube के लिए नहीं.
     """
     f = f"loudnorm=I={target}:TP={tp}:LRA={lra}"
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path,
@@ -162,8 +166,30 @@ def words_from_alignment(al, offset):
     return words
 
 
-def srt(words, max_words=7, max_gap=0.7, max_len=3.6):
-    """शब्दों को पढ़ने लायक़ पंक्तियों में बाँधो."""
+# पढ़ने की रफ़्तार के मानक (प्रसारण उद्योग से, अंदाज़े से नहीं):
+#   Netflix Timed Text Style Guide — एक लाइन में 42 अक्षर, दो लाइन तक, 20 अक्षर
+#   प्रति सेकंड तक (बड़ों के लिए). BBC Subtitle Guidelines — 160-180 शब्द प्रति
+#   मिनट, और हर शब्द के लिए कम-से-कम 0.3 सेकंड.
+# हम 17 cps पर निशाना रखते हैं (थोड़ी गुंजाइश के साथ) और 20 के ऊपर को ख़राब मानते हैं.
+CPS_GOOD, CPS_MAX, MIN_EVENT = 17.0, 20.0, 0.833
+
+
+def caption_speed(lines):
+    """हर caption कितनी तेज़ पढ़नी पड़ती है — और कितनी बहुत तेज़ हैं."""
+    out = []
+    for text, s, e in lines:
+        dur = max(1e-3, e - s)
+        out.append({"text": text, "s": s, "e": e, "dur": round(dur, 2),
+                    "cps": round(len(text) / dur, 1), "chars": len(text)})
+    return out
+
+
+def srt(words, max_words=7, max_gap=0.7, max_len=3.6, with_lines=False):
+    """शब्दों को पढ़ने लायक़ पंक्तियों में बाँधो.
+
+    with_lines=True देने पर (text, शुरू, अंत) की सूची भी लौटाता है, ताकि पढ़ने की
+    रफ़्तार नापी जा सके.
+    """
     lines, cur = [], []
     for w in words:
         if cur and (len(cur) >= max_words
@@ -179,11 +205,13 @@ def srt(words, max_words=7, max_gap=0.7, max_len=3.6):
         h, r = divmod(x, 3600); m, s = divmod(r, 60)
         return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)):03d}"
 
-    out = []
+    out, spans = [], []
     for i, ln in enumerate(lines, 1):
-        out.append(f"{i}\n{ts(ln[0]['s'])} --> {ts(ln[-1]['e'])}\n"
-                   f"{' '.join(w['w'] for w in ln)}\n")
-    return "\n".join(out)
+        text = " ".join(w["w"] for w in ln)
+        spans.append((text, ln[0]["s"], ln[-1]["e"]))
+        out.append(f"{i}\n{ts(ln[0]['s'])} --> {ts(ln[-1]['e'])}\n{text}\n")
+    body = "\n".join(out)
+    return (body, spans) if with_lines else body
 
 
 def log_cost(path, entry):
@@ -276,7 +304,7 @@ def main():
             sys.exit(f"ffmpeg concat: {r.stderr[:200]}")
     before = loudnorm(out_wav)
     if before is not None:
-        print(f"  आवाज़ का स्तर: {before:.1f} -> -14.0 LUFS (YouTube का मानक)")
+        print(f"  आवाज़ का स्तर: {before:.1f} -> -14.0 LUFS (आम चलन; YouTube अपना कोई आँकड़ा नहीं बताता)")
     dur = wav_seconds(out_wav)
 
     with open(os.path.join(a.out, "words.json"), "w", encoding="utf-8") as f:
@@ -284,7 +312,24 @@ def main():
                    "language": meta.get("language", "en"), "source": "elevenlabs-timestamps",
                    "model": MODEL, "voice": vname, "words": words}, f,
                   ensure_ascii=False, indent=2)
-    open(os.path.join(a.out, "captions.srt"), "w", encoding="utf-8").write(srt(words))
+    srt_text, srt_lines = srt(words, with_lines=True)
+    open(os.path.join(a.out, "captions.srt"), "w", encoding="utf-8").write(srt_text)
+    speed = caption_speed(srt_lines)
+    fast = [x for x in speed if x["cps"] > CPS_MAX]
+    short = [x for x in speed if x["dur"] < MIN_EVENT]
+    worst = max(speed, key=lambda x: x["cps"]) if speed else None
+    print(f"पढ़ने की रफ़्तार: {len(speed)} captions, सबसे तेज़ "
+          f"{worst['cps'] if worst else 0} cps "
+          f"(निशाना {CPS_GOOD:.0f}, हद {CPS_MAX:.0f})")
+    if fast or short:
+        if fast:
+            print(f"  {len(fast)} बहुत तेज़ — पढ़ने का वक़्त नहीं मिलेगा:")
+            for x in fast[:4]:
+                print(f"    {x['cps']} cps  {x['dur']}s  \"{x['text'][:52]}\"")
+        if short:
+            print(f"  {len(short)} बहुत छोटी ({MIN_EVENT}s से कम)")
+    else:
+        print("  सब पढ़ने लायक़ हैं")
 
     tot = log_cost(a.cost, {
         "video": meta.get("case") or os.path.basename(a.script),

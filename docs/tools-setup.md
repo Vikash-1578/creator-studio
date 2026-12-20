@@ -16,39 +16,31 @@
 | HyperFrames | 0.10.56 (npm) |
 | ffmpeg | दो: PATH वाला (7.1.5) और `tools/ffmpeg7/` वाली DLLs |
 
-## ffmpeg — torchcodec को libraries कैसे मिलती हैं
+## ffmpeg — और वह जुगाड़ जिसकी ज़रूरत ही नहीं थी
 
-**दिक़्क़त:** torchcodec 0.7 को ffmpeg 7 की shared libraries चाहिए, और Windows पर
-वे `PATH` में होने भर से नहीं मिलतीं। Python 3.8 से DLL की खोज `PATH` को देखती ही
-नहीं (CPython का जानबूझकर किया बदलाव, सुरक्षा के लिए) — खोज
-`os.add_dll_directory()` से होती है। इसलिए ffmpeg लगा होते हुए भी WhisperX टूटता
-है, और error सिर्फ़ इतना कहता है:
+**असल बात:** WhisperX audio पढ़ने के लिए `ffmpeg` **command** चलाता है
+(`whisperx/audio.py` का `load_audio()`). उसे shared libraries नहीं चाहिए, बस
+PATH में ffmpeg चाहिए — कोई भी version.
 
-```
-RuntimeError: Could not load libtorchcodec. Likely causes:
-  1. FFmpeg is not properly installed in your environment...
-```
+**जो जुगाड़ लगा रखा था:** `.venv/Lib/site-packages/` में एक `.pth` फ़ाइल, जो
+torchcodec को repo के `tools/ffmpeg7/` (152 MB) की DLL दिखाती थी। वजह यह समझी
+गई थी कि WhisperX बिना इसके टूटता है।
 
-**पहले क्या किया था (और वह ठीक क्यों नहीं था):** `.venv/Lib/site-packages/` में
-एक `.pth` फ़ाइल रख दी थी जो यह काम कर देती थी। चलती तो थी, पर वह `.venv` के अंदर
-थी — और `.venv` git में नहीं जाता। `.venv` मिटाकर दोबारा बनाते ही वह फ़ाइल गायब,
-और WhisperX बिना साफ़ कारण बताए टूट जाता।
+**जाँचने पर निकला कि वह समझ ग़लत थी।** `tools/ffmpeg7/` पूरा हटाकर और `.pth`
+मिटाकर WhisperX वही **415 शब्द** निकालता है, GPU पर, बिना किसी error के — दोनों
+बार बिलकुल बराबर। torchcodec को WhisperX कहीं छूता ही नहीं; उसे सिर्फ़ pyannote
+लाता है, और pyannote उसे `try/except` में रखता है — न मिले तो बस एक warning।
 
-**अब क्या है:** वही काम `veriova/bootstrap.py` करता है, जो **repo में** है।
-Clone करते ही साथ आता है, `.venv` से कोई लेना-देना नहीं।
+इसलिए 152 MB की libraries और वह `.pth` दोनों हटा दिए गए। जुगाड़ का इलाज जुगाड़
+सुधारना नहीं था, जुगाड़ हटाना था।
 
-```python
-from veriova import ensure_ffmpeg
-ensure_ffmpeg()
-```
+### अब किस चीज़ की सचमुच ज़रूरत है
 
-यह तीन जगह ढूँढता है, इसी क्रम में:
-
-1. `VERIOVA_FFMPEG_DIR` — आपने ख़ुद बताया हो तो वही
-2. repo का `tools/ffmpeg7/` (git में है)
-3. किसी pip package के साथ आई libraries, जैसे PyAV
-
-Linux और macOS पर यह चुपचाप कुछ नहीं करता — वहाँ loader ख़ुद ढूँढ लेता है।
+| चीज़ | क्या चाहिए |
+|---|---|
+| WhisperX | PATH में `ffmpeg` command — कोई भी version (यहाँ 9.0.2) |
+| torch | cu128 build, क्योंकि RTX 5050 Blackwell (sm_120) है |
+| torchcodec | **कुछ नहीं** — न चले तो कुछ नहीं बिगड़ता |
 
 ### जाँच
 
@@ -56,11 +48,24 @@ Linux और macOS पर यह चुपचाप कुछ नहीं क�
 ./.venv/Scripts/python.exe -m veriova.bootstrap
 ```
 
-यह बताता है कि libraries कहाँ से मिलीं, torchcodec खुला या नहीं, और GPU दिख रहा
-है या नहीं। नया `.venv` बनाने के बाद **सबसे पहले यही चलाओ**।
+नया `.venv` बनाने के बाद **सबसे पहले यही चलाओ**। यह ffmpeg, torch, GPU, whisperx
+और librosa — पाँचों देखकर बताता है कि क्या ठीक है और क्या टूटा।
 
-जो scripts WhisperX इस्तेमाल करती हैं (`scripts/transcribe.py`) वे सबसे ऊपर यही
-bootstrap बुलाती हैं, इसलिए अलग से कुछ करने की ज़रूरत नहीं।
+`veriova/bootstrap.py` में `ensure_ffmpeg()` अब भी मौजूद है, पर सिर्फ़ उस दिन के
+लिए जब कोई **नई** dependency सचमुच torchcodec माँगे। कुछ न मिले तो चुपचाप कुछ
+नहीं करता। यह **repo में** है, `.venv` में नहीं, इसलिए clone करते ही साथ आता है।
+
+### अगर कभी सचमुच torchcodec चाहिए हुआ
+
+तब भी `.pth` मत लिखना — PEP 829 के तहत उसकी import-lines Python 3.15 से
+deprecated हैं और 3.18-3.19 में चुपचाप अनदेखी कर दी जाएँगी। तब
+`VERIOVA_FFMPEG_DIR` में ffmpeg **4-7** की shared libraries का folder देना
+(torchcodec 0.7 ffmpeg 8 नहीं लेता), और उसमें ठीक ये छह चाहिए:
+`avcodec`, `avformat`, `avutil`, `avfilter`, `swscale`, `swresample`।
+
+Windows पर `PATH` से DLL नहीं मिलतीं — Python 3.8 से DLL की खोज उसे देखती ही
+नहीं (CPython का जानबूझकर किया बदलाव, सुरक्षा के लिए), खोज
+`os.add_dll_directory()` से होती है। इसीलिए वह error इतना उलझाने वाला था।
 
 ## PyTorch सादा नहीं चलेगा
 

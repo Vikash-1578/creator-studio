@@ -1,12 +1,13 @@
-"""Veriova studio का bootstrap — हर script के सबसे ऊपर यह import होता है.
+"""Veriova studio का bootstrap.
 
-यह package **repo में** रहता है, `.venv` में नहीं. पहले यही काम
-`.venv/Lib/site-packages/zz_creator_studio_ffmpeg7.pth` करता था, पर वह virtualenv
-के अंदर था: `.venv` मिटाकर दोबारा बनाते ही गायब, और WhisperX बिना साफ़ error के
-टूट जाता. अब यह git में है, इसलिए clone करते ही साथ आता है.
+`ensure_ffmpeg()` — Windows पर, अगर ffmpeg की shared libraries कहीं रखी हों तो
+उन्हें DLL खोज में जोड़ देता है. आज इसकी किसी को ज़रूरत नहीं: WhisperX `ffmpeg`
+command से audio पढ़ता है. पूरी कहानी `bootstrap.py` के ऊपर और
+`docs/tools-setup.md` में.
 
-    from veriova import ensure_ffmpeg
-    ensure_ffmpeg()
+stack ठीक है या नहीं, यह देखने के लिए:
+
+    ./.venv/Scripts/python.exe -m veriova.bootstrap
 """
 __all__ = ["ensure_ffmpeg"]
 
