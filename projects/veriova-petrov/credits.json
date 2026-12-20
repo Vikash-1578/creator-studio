@@ -59,13 +59,13 @@
     {
       "source": "Pixabay",
       "author": "NASA-Imagery",
-      "page": "https://pixabay.com/videos/id-229/",
-      "tags": "space-shuttle, launch, rocket, spacecraft, liftoff, propulsion, rocket-engine, exhaust, flame, smoke, smoke-plume, booster, spaceflight, astronautics, exploration, launchpad, Florida, Cape-Canaveral, spectator, American-flag",
+      "page": "https://pixabay.com/videos/id-224/",
+      "tags": "space-shuttle, rocket-launch, nighttime, liftoff, launch-pad, spacecraft, booster, exhaust, flame, smoke, propulsion, spaceflight, astronautics, space-exploration, Kennedy-Space-Center, Florida, United-States, acceleration, plume, ascent",
       "license": "Pixabay Content License",
       "beat": 5,
-      "query": "rocket missile launch smoke",
+      "query": "rocket liftoff flames launch",
       "file": "shot5.mp4",
-      "luma": 90.7
+      "luma": 100.7
     },
     {
       "source": "Pixabay",

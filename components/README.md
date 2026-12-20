@@ -22,6 +22,8 @@
 | विषय की जाँच | Pixabay की भटकी हुई clip अपने आप छँट जाती है (stem के बाद पूरा शब्द मिले) | `scripts/build_dossier_video.py` → `relevant()` | JFK dossier |
 | एक clip दो बार नहीं | चुनी हुई हर clip दर्ज होती है, दोबारा नहीं आती | `scripts/build_dossier_video.py` → `used` | The night the computer lied |
 
+| frame की जाँच | हर beat का frame बोले गए शब्दों से मिलाकर देखा जाता है; tags पर भरोसा नहीं | `scripts/check_frames.py` | The night the computer lied |
+
 ## नया जोड़ते समय
 
 1. पहले उसे video में बनाओ और चलाकर देखो

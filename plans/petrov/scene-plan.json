@@ -49,9 +49,14 @@
     },
     {
       "at": "One intercontinental missile",
-      "query": "rocket missile launch smoke",
+      "query": "rocket liftoff flames launch",
       "stamp": "LAUNCH DETECTED",
-      "stamp_at": "left:200px;top:300px"
+      "stamp_at": "left:200px;top:300px",
+      "query_alt": [
+        "space shuttle launch smoke",
+        "rocket engine fire night",
+        "missile launch trail sky"
+      ]
     },
     {
       "at": "Petrov does not report it",

@@ -1,0 +1,21 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "tokens": {
+    "prompt": 639,
+    "completion": 66
+  },
+  "beats": [
+    {
+      "visible": "A grainy black-and-white shot of a missile or rocket standing in a launch silo or gantry, with bright exhaust or steam billowing around its base.",
+      "matches": "yes",
+      "face_at_camera": "no",
+      "modern_marker": "no",
+      "why": "",
+      "beat": 5,
+      "at": 40.07,
+      "query": "rocket liftoff flames launch",
+      "words": "One intercontinental missile, launched from the United States. Then four more."
+    }
+  ],
+  "needs_change": []
+}

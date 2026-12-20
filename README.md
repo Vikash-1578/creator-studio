@@ -26,7 +26,7 @@ What the voice says is what shows on screen, at the exact moment it is said.
 | D3 | 2D नक़्शे, चार्ट, और 3D globe की texture बनाना | laptop |
 | ElevenLabs | अभी की voice, क्योंकि इसमें credits हैं | online API |
 | OmniVoice (बाद में) | free local TTS, ElevenLabs की जगह लेने के लिए: github.com/k2-fsa/OmniVoice | laptop (NVIDIA GPU) |
-| Hermes Agent + DeepSeek | **Manager agent** — मैं इसी से आम बातचीत की तरह बात करूँगा; यह पीछे बाकी tools और sub-agents को सोच-समझकर prompt देकर चलाएगा। Budget करीब $10 | laptop + DeepSeek API |
+| Hermes Agent + OpenRouter | **Manager agent** — मैं इसी से आम बातचीत की तरह बात करूँगा; यह पीछे बाकी tools और sub-agents को सोच-समझकर prompt देकर चलाएगा। एक ही key से कई models, और frames देखने वाला model भी इसी से। Budget करीब $10 | laptop + OpenRouter API |
 
 ## Visuals: 5 free sources
 
@@ -55,7 +55,7 @@ What the voice says is what shows on screen, at the exact moment it is said.
 | 1 | फैसले: tools, voice और visuals तय करना | हो गया (20 Dec 2026) |
 | 2 | Laptop setup: Python, Node, ffmpeg ([docs/laptop-setup.md](docs/laptop-setup.md)) | हो गया (20 Dec 2026) |
 | 3 | Tools एक-एक करके जोड़ना: WhisperX, librosa, HyperFrames, ElevenLabs | हो गया (20 Dec 2026) |
-| 4 | **Manager agent** लगाना (Hermes + DeepSeek): मैं उससे normal बातचीत में काम कहूँगा, वो हर tool और sub-agent को अच्छे, सोचे-समझे prompt देकर चलाएगा — [ख़ाका तैयार](docs/manager-agent.md) (budget करीब $10) | ख़ाका बन गया, बनाना बाकी |
+| 4 | **Manager agent** लगाना (Hermes + OpenRouter): मैं उससे normal बातचीत में काम कहूँगा, वो हर tool और sub-agent को अच्छे, सोचे-समझे prompt देकर चलाएगा — [ख़ाका तैयार](docs/manager-agent.md) (budget करीब $10) | ख़ाका बन गया, बनाना बाकी |
 | 5 | एक छोटा test video बनाना | पहला demo बन गया (20 Dec 2026) |
 | 6 | Research (`sources.json`), script के नियम, ElevenLabs आवाज़ + captions, Pixabay-only B-roll, Three.js globe | हो गया (20 Dec 2026) |
 | 7 | पहली पूरी Veriova video: *The night the computer lied* (Stanislav Petrov, 1983) | हो गया (20 Dec 2026) |
@@ -118,6 +118,18 @@ ElevenLabs की `with-timestamps` एक ही बार में आवा�
 चलाता है — ElevenLabs की फ़ाइल करीब −24 LUFS पर आती है और बिना इसके दर्शक को हर बार volume
 बढ़ाना पड़ता।
 
+### 3c. हर frame शब्दों से मिलता है या नहीं
+`python scripts/check_frames.py <project> --plan <scene-plan.json>`
+
+Pixabay के tags झूठ बोलते हैं — "kitchen, table" वाली clip में भालू का mug निकला था।
+वैसी ग़लती सिर्फ़ frame देखकर पकड़ी जाती है। यह script हर beat के बीच का frame लेकर
+एक देखने वाले model को उन्हीं शब्दों के साथ भेजती है जो उस पल बोले जाते हैं, और तीन
+सवाल पूछती है: footage बात से मेल खाता है? कोई camera में घूर रहा है? कोई आधुनिक
+brand/logo दिख रहा है? जवाब `frame-check.json` में, ख़र्च `cost.json` में।
+
+OpenRouter से चलती है (`OPENROUTER_API_KEY`)। 16 frames पर करीब **$0.0005** —
+आधे पैसे से भी कम। Laptop पर कोई बोझ नहीं।
+
 ### 4. Scene plan (`scene-plan.json`)
 हर video के लिए एक JSON: **कौन-सा शब्द, उस पल कौन-सा visual, और कितनी देर।** यही file
 build script को चलाती है, इसलिए pipeline किसी एक demo (JFK) पर निर्भर नहीं रहती।
@@ -162,7 +174,7 @@ YouTube Audio Library और Freesound (CC0)। **Narration के नीचे 
   देखकर हाँ कह दूँ। बिना मेरी हाँ के कुछ भी live नहीं जाएगा।
 
 ### 13. ख़र्च का हिसाब (`cost.json`)
-हर video में कितना लगा, लिखा जाए: ElevenLabs के credits और DeepSeek का पैसा (tokens और
+हर video में कितना लगा, लिखा जाए: ElevenLabs के credits और OpenRouter का पैसा (tokens और
 डॉलर दोनों)। साथ में अब तक का कुल जोड़, ताकि **करीब $10 का budget चुपचाप न निकल जाए**।
 Budget के पास पहुँचते ही मुझे बताया जाए।
 
@@ -224,7 +236,7 @@ Video में सिर्फ़ video दिखे। कौन-से tool �
 
 ## Keys और passwords
 
-ElevenLabs, DeepSeek या Pixabay की API key कभी इस repo में नहीं डालनी, और chat में भी नहीं भेजनी। Keys laptop पर `.env` file में रहेंगी। इस repo की `.gitignore` उस file को GitHub पर जाने से रोकती है।
+ElevenLabs, OpenRouter या Pixabay की API key कभी इस repo में नहीं डालनी, और chat में भी नहीं भेजनी। Keys laptop पर `.env` file में रहेंगी। इस repo की `.gitignore` उस file को GitHub पर जाने से रोकती है।
 
 Never commit API keys. Keep them in a local `.env` file, which `.gitignore` already blocks.
 
