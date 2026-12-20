@@ -15,8 +15,18 @@
       "deepseek": {
         "usd": 0.0,
         "note": "अभी इस्तेमाल नहीं हुआ"
+      },
+      "frame_check": {
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "frames": 16,
+        "tokens": {
+          "prompt": 10485,
+          "completion": 965
+        },
+        "usd": 0.000749
       }
     }
   ],
-  "total_elevenlabs_characters": 2330
+  "total_elevenlabs_characters": 2330,
+  "total_openrouter_usd": 0.000749
 }
