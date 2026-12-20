@@ -410,5 +410,6 @@
       ]
     }
   ],
-  "_note": "vo.wav बड़ी है इसलिए git में नहीं; दोबारा चाहिए तो scripts/voiceover.py चलाओ. असली आदमी का नाम आने पर beat में \"image\" होता है — खुली licence वाली तस्वीर, credit credits.json में."
+  "_note": "vo.wav बड़ी है इसलिए git में नहीं; दोबारा चाहिए तो scripts/voiceover.py चलाओ. असली आदमी का नाम आने पर beat में \"image\" होता है — खुली licence वाली तस्वीर, credit credits.json में.",
+  "topic": "Stanislav Petrov"
 }

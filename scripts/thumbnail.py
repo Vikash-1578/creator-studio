@@ -13,7 +13,7 @@ README का कदम 11. YouTube तीन thumbnails तक test करन�
 
     python scripts/thumbnail.py projects/veriova-petrov --plan plans/petrov/scene-plan.json
 """
-import argparse, json, os, subprocess, sys, textwrap
+import argparse, json, os, subprocess, sys, textwrap, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
@@ -46,6 +46,11 @@ def grab(video, at, dest):
 
 
 def backdrop(img, dark=0.42, blur=0):
+    """frame thumbnail की पीठ है, उसका विषय नहीं.
+
+    बिना धुँधलाए video के अपने overlays — caption, "UNITED STATES" चिप, title —
+    पीठ पर पढ़े जाते हैं और thumbnail ग़लती जैसी लगती है. इसलिए ख़ूब धुँधला.
+    """
     """frame को thumbnail की पीठ बनाओ: भरकर काटो, दबाकर गहरा करो."""
     im = Image.open(img).convert("RGB")
     r = max(W / im.width, H / im.height)
@@ -66,6 +71,23 @@ def vignette(im, strength=190):
     d.ellipse((-W * 0.35, -H * 0.5, W * 1.35, H * 1.5), fill=strength)
     g = g.filter(ImageFilter.GaussianBlur(160))
     return Image.composite(im, Image.new("RGB", (W, H), DESK), g)
+
+
+def fit(draw, text, maker, width, size, lines_max=4, floor=40):
+    """इतना छोटा करो कि हर लाइन चौड़ाई में आ जाए.
+
+    पहली बार "HE HAD FIVE MINUTES" का आख़िरी शब्द किनारे से कट गया था: wrap()
+    लंबे शब्द को अकेली लाइन पर डाल देता है, चाहे वह चौड़ाई से बाहर जाए.
+    इसलिए अब नाप लेकर font घटाया जाता है, जब तक सब भीतर न आ जाए.
+    """
+    while size > floor:
+        f = maker(size)
+        ls = wrap(draw, text, f, width)
+        if len(ls) <= lines_max and all(draw.textlength(l, font=f) <= width for l in ls):
+            return f, ls
+        size -= 4
+    f = maker(floor)
+    return f, wrap(draw, text, f, width)[:lines_max]
 
 
 def wrap(draw, text, fnt, width):
@@ -99,54 +121,64 @@ def stamp_box(d, xy, text, size=40, pad=(26, 14)):
 
 
 def one_question(frame, question, kicker):
-    im = vignette(backdrop(frame, 0.34, 2))
+    im = vignette(backdrop(frame, 0.52, 15))
     d = ImageDraw.Draw(im, "RGBA")
     d.rectangle((0, H - 420, W, H), fill=(8, 7, 6, 165))
     brand(d)
-    f = SERIF(84)
-    lines = wrap(d, question.upper(), f, W - 150)[:3]
-    y = H - 100 - len(lines) * 96
+    f, lines = fit(d, question.upper(), SERIF, W - 150, 84, 3, 54)
+    step = f.size + 14
+    y = H - 104 - len(lines) * step
     for ln in lines:
         d.text((76, y), ln, font=f, fill=INK_LIGHT)
-        y += 96
+        y += step
     d.text((78, y + 10), kicker.upper(), font=MONO(30), fill=TAB)
     return im
 
 
 def two_face(frame, photo, name, line):
-    im = vignette(backdrop(frame, 0.26, 7))
+    im = vignette(backdrop(frame, 0.40, 18))
     d = ImageDraw.Draw(im, "RGBA")
     p = Image.open(photo).convert("RGB")
-    ph = 470
-    p = p.resize((int(p.width * ph / p.height), ph), Image.LANCZOS)
-    p = ImageEnhance.Color(p).enhance(0.3)
-    px, py = 78, (H - ph) // 2 + 18
-    d.rectangle((px - 12, py - 12, px + p.width + 12, py + ph + 12), fill=PAPER)
+    ph = 520
+    p = p.resize((max(1, int(p.width * ph / p.height)), ph), Image.LANCZOS)
+    p = ImageEnhance.Color(p).enhance(0.22)
+    p = ImageEnhance.Contrast(p).enhance(1.12)
+    px, py = 70, (H - ph) // 2
+    d.rectangle((px - 14, py - 14, px + p.width + 14, py + ph + 14), fill=PAPER)
     im.paste(p, (px, py))
     brand(d)
-    tx = px + p.width + 56
-    f = SERIF(64)
-    lines = wrap(d, line.upper(), f, W - tx - 60)[:4]
-    y = (H - len(lines) * 74) // 2 + 20
+    tx = px + p.width + 48
+    avail = W - tx - 54
+    f, lines = fit(d, line.upper(), SERIF, avail, 70, 4, 40)
+    step = f.size + 12
+    y = (H - len(lines) * step) // 2 + 6
     for ln in lines:
         d.text((tx, y), ln, font=f, fill=INK_LIGHT)
-        y += 74
-    d.text((tx, y + 16), name.upper(), font=MONO(26), fill=DIM)
+        y += step
+    nf = MONO(26)
+    while d.textlength(name.upper(), font=nf) > avail and nf.size > 16:
+        nf = MONO(nf.size - 2)
+    d.text((tx, y + 18), name.upper(), font=nf, fill=DIM)
     return im
 
 
 def three_stamp(frame, word, under):
-    im = vignette(backdrop(frame, 0.30, 0), 205)
+    im = vignette(backdrop(frame, 0.50, 13), 205)
     d = ImageDraw.Draw(im, "RGBA")
     brand(d)
-    f = SERIF(190)
+    size = 190
+    f = SERIF(size)
+    while d.textlength(word.upper(), font=f) > W - 180 and size > 90:
+        size -= 6
+        f = SERIF(size)
     w = d.textlength(word.upper(), font=f)
     x, y = (W - w) / 2, H / 2 - 150
     d.text((x, y), word.upper(), font=f, fill=INK_LIGHT)
-    d.line((x, y + 205, x + w, y + 205), fill=STAMP, width=7)
+    base = y + f.size * 1.08
+    d.line((x, base, x + w, base), fill=STAMP, width=7)
     f2 = MONO(34)
     t = under.upper()
-    d.text(((W - d.textlength(t, font=f2)) / 2, y + 240), t, font=f2, fill=TAB)
+    d.text(((W - d.textlength(t, font=f2)) / 2, base + 34), t, font=f2, fill=TAB)
     return im
 
 
@@ -176,12 +208,20 @@ def main():
     frames = [grab(vid, t, tmp / f"f{i}.png") for i, t in enumerate(ats)]
 
     # तस्वीर वाला beat — वही चेहरा जो video में है
+    # असली तस्वीर सीधे उतारो. clip का frame लेने पर उसमें पहले से काग़ज़ का किनारा
+    # और धुँधली पीठ होती है — उसके ऊपर फिर किनारा लगाओ तो डिब्बे में डिब्बा दिखता है.
     photo = None
     for i, b in enumerate(plan.get("beats", [])):
         if b.get("image"):
-            src = proj / "assets" / f"shot{i}_src.jpg"
-            photo = src if src.is_file() else grab(proj / "assets" / f"shot{i}.mp4",
-                                                   1.0, tmp / "face.png")
+            photo = tmp / "face.jpg"
+            try:
+                req = urllib.request.Request(b["image"]["url"], headers={
+                    "User-Agent": "Mozilla/5.0 (compatible; media-fetch/1.0)"})
+                with urllib.request.urlopen(req, timeout=60) as r, open(photo, "wb") as f:
+                    f.write(r.read())
+            except Exception as e:
+                print(f"  तस्वीर नहीं उतरी ({type(e).__name__}) — clip से ले रहा हूँ")
+                photo = grab(proj / "assets" / f"shot{i}.mp4", 1.0, tmp / "face.png")
             break
 
     q = a.question or "WHAT WOULD YOU HAVE DONE?"
