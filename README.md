@@ -161,8 +161,17 @@ ElevenLabs से voice, **with-timestamps** विकल्प के साथ
 - **"।" (दंड)** को वाक्य के अंत की तरह संभालना है — captions वहीं टूटें, बीच में नहीं
 
 ### 7. Music और SFX
-YouTube Audio Library और Freesound (CC0)। **Narration के नीचे music धीमा** (ducking),
-और पूरी आवाज़ **-14 LUFS** पर — यही YouTube का स्तर है।
+`python scripts/mix_audio.py <vo.wav> --music bed.mp3 -o mixed.wav`
+
+असली काम **ducking** है: बोलते समय संगीत अपने आप नीचे, चुप्पी में भर आए। ffmpeg
+का `sidechaincompress` — आवाज़ ही वह हाथ है जो संगीत दबाती है। attack 12ms (बोलते
+ही दबे), release 420ms (झटके से नहीं, धीरे भरे)।
+
+संगीत का अपना स्तर `--bed` (default −26 dB), कितना और दबे `--duck` (default 7 dB)।
+Sound effects `--sfx 12.4:whoosh.wav` से उस पल पर। आख़िर में पूरा मिश्रण −14 LUFS।
+
+`--tone` से एक सादा drone बन जाता है — सिर्फ़ जाँचने के लिए, असली video के लिए नहीं।
+
 
 ### 8. Shorts
 9:16 (**1080x1920**) के अपने templates। Shorts landscape video को काटकर नहीं बनेंगे;
@@ -180,7 +189,17 @@ YouTube Audio Library और Freesound (CC0)। **Narration के नीचे 
 कहीं **खामोशी** तो नहीं। कुछ भी मिले तो render रोक दो।
 
 ### 11. Thumbnail
-1280x720 template, और **हर बार तीन thumbnail** बनें — A/B test के लिए।
+`python scripts/thumbnail.py <project> --plan <scene-plan.json>`
+
+**तीन** बनते हैं, 1280×720, तीन अलग दाँव पर — YouTube तीन तक A/B करने देता है:
+
+1. **सवाल** — दर्शक से सीधा सवाल, बड़े Georgia serif में (जिज्ञासा)
+2. **चेहरा** — असली आदमी की तस्वीर और नाम (भरोसा)
+3. **मुहर** — एक शब्द, लाल रेखा के नीचे (झटका)
+
+तीनों "खुली फ़ाइल" शक्ल में, ऊपर सिर्फ़ VERIOVA, कोई credit नहीं (§15)।
+2 MB से बड़ी निकले तो script चेतावनी देती है — YouTube उससे बड़ी नहीं लेता।
+
 
 ### 12. Publish
 - Upload YouTube Data API से
