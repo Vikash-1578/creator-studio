@@ -98,6 +98,24 @@ def scrim(im, top, strength=215):
     return Image.composite(Image.new("RGB", (W, H), (10, 9, 8)), im, g)
 
 
+def halo(im, lines, spread=22):
+    """अक्षरों के ठीक पीछे नरम अँधेरा, ताकि किसी भी पीठ पर पढ़े जाएँ.
+
+    thumbnail phone पर अँगूठे के नाखून जितनी दिखती है. अगर पीठ का कोई चमकीला
+    हिस्सा अक्षर के पीछे आ जाए तो शब्द गुम हो जाता है. पूरी पीठ दबाने की जगह
+    सिर्फ़ अक्षरों की शक्ल धुँधलाकर उसी जगह गहरा किया जाता है.
+
+    lines: (text, x, y, font) की सूची.
+    """
+    m = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(m)
+    for text, x, y, f in lines:
+        md.text((x, y), text, font=f, fill=235)
+    m = m.filter(ImageFilter.GaussianBlur(spread * S))
+    m = m.point(lambda v: min(255, int(v * 2.1)))
+    return Image.composite(Image.new("RGB", (W, H), (6, 5, 5)), im, m)
+
+
 def vignette(im, strength=190):
     """किनारे गहरे — नज़र बीच में टिके."""
     g = Image.new("L", (W, H), 0)
@@ -162,10 +180,14 @@ def one_question(frame, question, kicker):
     brand(d)
     f, lines = fit(d, question.upper(), SERIF, W - 150 * S, 84 * S, 3, 54 * S)
     step = f.size + 14 * S
-    y = H - 104 * S - len(lines) * step
-    for ln in lines:
-        d.text((76 * S, y), ln, font=f, fill=INK_LIGHT)
-        y += step
+    y0 = H - 104 * S - len(lines) * step
+    placed = [(ln, 76 * S, y0 + i * step, f) for i, ln in enumerate(lines)]
+    im = halo(im, placed)
+    d = ImageDraw.Draw(im, "RGBA")
+    brand(d)
+    for ln, x, y, fnt in placed:
+        d.text((x, y), ln, font=fnt, fill=INK_LIGHT)
+    y = y0 + len(lines) * step
     d.text((78 * S, y + 10 * S), kicker.upper(), font=MONO(30 * S), fill=TAB)
     return im
 
@@ -209,6 +231,9 @@ def three_stamp(frame, word, under):
         f = SERIF(size)
     w = d.textlength(word.upper(), font=f)
     x, y = (W - w) / 2, H / 2 - 150 * S
+    im = halo(im, [(word.upper(), x, y, f)], spread=30)
+    d = ImageDraw.Draw(im, "RGBA")
+    brand(d)
     d.text((x, y), word.upper(), font=f, fill=INK_LIGHT)
     base = y + f.size * 1.08
     d.line((x, base, x + w, base), fill=STAMP, width=7 * S)
