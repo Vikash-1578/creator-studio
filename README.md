@@ -55,7 +55,7 @@ What the voice says is what shows on screen, at the exact moment it is said.
 | 1 | फैसले: tools, voice और visuals तय करना | हो गया (20 Dec 2026) |
 | 2 | Laptop setup: Python, Node, ffmpeg ([docs/laptop-setup.md](docs/laptop-setup.md)) | हो गया (20 Dec 2026) |
 | 3 | Tools एक-एक करके जोड़ना: WhisperX, librosa, HyperFrames, ElevenLabs | हो गया (20 Dec 2026) |
-| 4 | **Manager agent** लगाना (Hermes + DeepSeek): मैं उससे normal बातचीत में काम कहूँगा, वो हर tool और sub-agent को अच्छे, सोचे-समझे prompt देकर चलाएगा — [नीचे देखें](#manager-agent-कैसा-होगा) (budget करीब $10) | बाकी |
+| 4 | **Manager agent** लगाना (Hermes + DeepSeek): मैं उससे normal बातचीत में काम कहूँगा, वो हर tool और sub-agent को अच्छे, सोचे-समझे prompt देकर चलाएगा — [ख़ाका तैयार](docs/manager-agent.md) (budget करीब $10) | ख़ाका बन गया, बनाना बाकी |
 | 5 | एक छोटा test video बनाना | पहला demo बन गया (20 Dec 2026) |
 | 6 | Research (`sources.json`), script के नियम, ElevenLabs आवाज़ + captions, Pixabay-only B-roll, Three.js globe | हो गया (20 Dec 2026) |
 | 7 | पहली पूरी Veriova video: *The night the computer lied* (Stanislav Petrov, 1983) | हो गया (20 Dec 2026) |
