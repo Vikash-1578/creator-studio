@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js","three/":"https://cdn.jsdelivr.net/npm/three@0.182.0/"}}</script>
+<style>
+__STYLE__
+
+/* ---- इस composition का अपना layout (system styles ऊपर से आते हैं) ---- */
+#root { width:100%; height:100%; position:relative;
+  font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; }
+.clip { position:absolute; inset:0; }
+
+#title { position:absolute; left:0; right:0; top:360px; text-align:center; }
+.mask { overflow:hidden; display:block; }
+#t1 { font-family:Georgia,"Times New Roman",serif; font-size:132px; letter-spacing:.05em;
+  color:var(--ink-light); line-height:1.08; padding-bottom:12px;
+  text-shadow:0 6px 40px rgba(0,0,0,.65); }
+#t2 { margin-top:24px; font-family:"Courier New",Consolas,monospace; font-size:32px;
+  letter-spacing:.46em; color:var(--tab); text-transform:uppercase; }
+#trule { width:200px; height:3px; background:var(--tab); margin:36px auto 0;
+  transform-origin:center; }
+
+.v-label { top:604px; }
+#caps { top:792px; }
+
+#exh { left:1086px; top:196px; width:724px; height:624px; }
+#exh .in { position:absolute; left:0; top:56px; width:724px; height:568px; }
+#globe { width:724px; height:568px; display:block; }
+#chip { position:absolute; right:1086px; top:250px; padding:14px 22px; background:var(--paper);
+  border-left:6px solid var(--stamp); opacity:0; }
+#chip span { font-family:"Courier New",Consolas,monospace; font-size:var(--floor);
+  letter-spacing:.24em; text-transform:uppercase; color:var(--ink); }
+
+#close { position:absolute; left:300px; top:766px; width:1320px; overflow:hidden; }
+#close .body { width:1320px; background:var(--paper); border-left:8px solid var(--stamp);
+  padding:26px 34px 28px; }
+#close .c1 { font-family:"Courier New",Consolas,monospace; font-size:var(--floor);
+  letter-spacing:.24em; text-transform:uppercase; color:#4d463a; }
+#close .c2 { margin-top:14px; font-family:Georgia,serif; font-size:44px; color:var(--ink); }
+#close .c2 em { font-style:normal; background:rgba(192,57,43,.16);
+  box-shadow:inset 0 -3px 0 var(--stamp); padding:0 6px; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__"
+       data-width="1920" data-height="1080">
+    <div id="scene-main" class="clip">
+      <div class="v-desk"></div>
+__SHOTS_HTML__
+      <div class="v-scrim-t" data-layout-ignore></div>
+      <div class="v-scrim-b" data-layout-ignore></div>
+
+      <div class="v-tab"><span class="mark"></span><span class="name">VERIOVA</span></div>
+      <div class="v-hair"></div>
+
+      <div id="title">
+        <span class="mask"><div id="t1">__TITLE__</div></span>
+        <span class="mask"><div id="t2">__SUBTITLE__</div></span>
+        <div id="trule"></div>
+      </div>
+
+__LABELS_HTML__
+__STAMPS_HTML__
+
+      <div id="exh" class="v-exhibit">
+        <div class="cap">__EXHIBIT_CAP__</div>
+        <div class="in">
+          <canvas id="globe" width="724" height="568"></canvas>
+        </div>
+      </div>
+      <div id="chip"><span>__CHIP__</span></div>
+
+      <div id="caps" class="v-caps">
+          __WORDS_HTML__
+      </div>
+
+      <div id="close"><div class="body" data-layout-allow-overflow>
+        <div class="c1">__CLOSE_SRC__</div>
+        <div class="c2">__CLOSE_HL__</div>
+      </div></div>
+
+      <div class="v-track"><i id="fill"></i></div>
+      <div class="v-grain" data-layout-ignore></div>
+      <div class="v-vignette" data-layout-ignore></div>
+    </div>
+    <audio id="vo" src="assets/vo.wav" data-start="0" data-duration="__AUDIO_DUR__"></audio>
+  </div>
+
+<script type="module">
+import * as THREE from "three";
+const TOPO = __TOPO__;
+const WORDS = __WORDS_JSON__;
+const BEATS = __BEATS_JSON__;
+const TOTAL = __TOTAL__;
+const T_COUNTRY = __T_COUNTRY__, T_ASK2 = __T_ASK2__, T_END = __T_END__;
+const FOCUS = [__FOCUS_L__, __FOCUS_P__];
+const ROUTES = __ROUTES__;
+const LABEL_W = 860;
+
+const $ = (s) => document.querySelector(s);
+const els = WORDS.map(w => document.getElementById("w" + w.i));
+
+/* ---------- exhibit: Three.js का असली 3D globe ----------
+   नक़्शा D3 से एक offscreen canvas पर equirectangular रूप में बनता है (कोई network नहीं,
+   कोई यादृच्छिकता नहीं), फिर वही texture बनकर sphere पर चढ़ता है. render सिर्फ़ timeline
+   के onUpdate में होता है — rAF loop seek-आधारित render में जम जाता. */
+const land = topojson.feature(TOPO, TOPO.objects.land);
+const countries = topojson.feature(TOPO, TOPO.objects.countries);
+const usa = countries.features.find(f => String(f.id) === "840");
+const USA_LL = [-98.0, 39.0];
+
+function paintMap(w, h, draw) {
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  const pr = d3.geoEquirectangular().fitSize([w, h], { type: "Sphere" });
+  draw(ctx, d3.geoPath(pr, ctx), pr);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+const TEX_W = 2048, TEX_H = 1024;
+const texBase = paintMap(TEX_W, TEX_H, (ctx, path) => {
+  ctx.fillStyle = "#0d0c0a"; ctx.fillRect(0, 0, TEX_W, TEX_H);        /* समुद्र */
+  ctx.beginPath(); path(d3.geoGraticule10());
+  ctx.strokeStyle = "rgba(243,238,226,.07)"; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); path(land);
+  ctx.fillStyle = "#33302a"; ctx.fill();
+  ctx.strokeStyle = "#4a4539"; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.beginPath(); path(countries);
+  ctx.strokeStyle = "rgba(243,238,226,.10)"; ctx.lineWidth = 0.8; ctx.stroke();
+});
+/* सिर्फ़ USA, बाक़ी पारदर्शी — यही परत "country" कहते ही खुलती है */
+const texUsa = paintMap(TEX_W, TEX_H, (ctx, path) => {
+  ctx.clearRect(0, 0, TEX_W, TEX_H);
+  ctx.beginPath(); path(usa);
+  ctx.fillStyle = "rgba(132,36,28,.72)"; ctx.fill();
+  ctx.strokeStyle = "#cf5343"; ctx.lineWidth = 3; ctx.stroke();
+});
+
+const cv = document.getElementById("globe");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(2); renderer.setSize(724, 568, false);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(34, 724 / 568, 0.1, 100);
+
+const globe = new THREE.Group();
+/* three की SphereGeometry u=0 पर phi=0 रखती है, और हमारी texture u=0 पर lon=-180.
+   दोनों का सूत्र एक ही है (x=-r·sinθ·cosφ, z=r·sinθ·sinφ), इसलिए कोई घुमाव नहीं चाहिए —
+   camera, arcs और ring सब एक ही toVec() से चलते हैं. */
+scene.add(globe);
+
+const R = 1;
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64),
+  new THREE.MeshPhongMaterial({ map: texBase, shininess: 6, specular: 0x141210 })));
+const usaMat = new THREE.MeshBasicMaterial({ map: texUsa, transparent: true, opacity: 0 });
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.002, 96, 64), usaMat));
+/* किनारे की हल्की चमक */
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.055, 64, 48),
+  new THREE.MeshBasicMaterial({ color: 0xd9a441, transparent: true, opacity: 0.04,
+                                side: THREE.BackSide, blending: THREE.AdditiveBlending })));
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+const key = new THREE.DirectionalLight(0xfff2dd, 2.0);
+key.position.set(2.4, 1.6, 3.2); scene.add(key);
+
+const toVec = ([lon, lat], r = 1) => {
+  const p = (90 - lat) * Math.PI / 180, t = (lon + 180) * Math.PI / 180;
+  return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p),
+                            r * Math.sin(p) * Math.sin(t));
+};
+
+/* great-circle arcs, सतह से ऊपर उठी हुई */
+const arcs = ROUTES.map(dest => {
+  const a = toVec(USA_LL, R), b = toVec(dest, R);
+  const mid = a.clone().add(b).multiplyScalar(0.5)
+    .normalize().multiplyScalar(R + 0.16 + a.distanceTo(b) * 0.12);
+  const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+  const g = new THREE.TubeGeometry(curve, 72, 0.0075, 8, false);
+  globe.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xd9a441 })));
+  g.setDrawRange(0, 0);
+  return g;
+});
+
+/* "country" कहते ही फैलती लाल रिंग */
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.055, 0.075, 64),
+  new THREE.MeshBasicMaterial({ color: 0xe8614f, transparent: true, opacity: 0,
+                                side: THREE.DoubleSide }));
+const rp = toVec(USA_LL, R * 1.01);
+ring.position.copy(rp); ring.lookAt(rp.clone().multiplyScalar(2));
+globe.add(ring);
+
+const state = { lon: 24, lat: 12, dist: 4.6, route: 0, pulse: 0, usa: 0 };
+
+function drawGlobe() {
+  const p = (90 - state.lat) * Math.PI / 180, t = (state.lon + 180) * Math.PI / 180;
+  cam.position.set(-state.dist * Math.sin(p) * Math.cos(t),
+                    state.dist * Math.cos(p),
+                    state.dist * Math.sin(p) * Math.sin(t));
+  cam.lookAt(0, 0, 0);
+  key.position.copy(cam.position).multiplyScalar(0.9).add(new THREE.Vector3(1.2, 1.4, 0));
+  usaMat.opacity = state.usa;
+  arcs.forEach(g => g.setDrawRange(0, Math.round(g.index.count * state.route)));
+  const sc = 1 + 7.5 * state.pulse;
+  ring.scale.setScalar(sc);
+  ring.material.opacity = state.pulse > 0 && state.pulse < 1 ? (1 - state.pulse) * 0.9 : 0;
+  renderer.render(scene, cam);
+}
+drawGlobe();
+
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+/* ---------- 1. फ़ाइल खुलती है ---------- */
+tl.fromTo(".v-tab", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0)
+  .fromTo(".v-hair", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 0)
+  .fromTo("#t1", { yPercent: 118 }, { yPercent: 0, duration: 0.82, ease: "expo.out" }, 0)
+  .fromTo("#t2", { yPercent: 118 }, { yPercent: 0, duration: 0.82, ease: "expo.out" }, 0.06)
+  .fromTo("#trule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.3)
+  .to("#title", { opacity: 0, y: -44, duration: 0.5, ease: "power2.in" }, BEATS[1].s - 1.45);
+
+/* ---------- 2. हर beat की अपनी clip, बीच में cross-dissolve ---------- */
+BEATS.forEach((b, i) => {
+  const v = document.getElementById("shot" + i);
+  if (!v) return;
+  /* पहली clip frame 0 से ही दिखे — वही frame social players पर thumbnail बनता है */
+  if (i === 0) tl.set(v, { opacity: 1 }, 0);
+  else tl.fromTo(v, { opacity: 0 }, { opacity: 1, duration: 0.55,
+                                      ease: "power2.inOut" }, Math.max(0, b.s - 0.3));
+  if (i < BEATS.length - 1)
+    tl.to(v, { opacity: 0, duration: 0.55, ease: "power2.inOut" }, BEATS[i + 1].s - 0.3);
+});
+
+/* ---------- 3. केस-लेबल: कोई पट्टा कभी text के ऊपर से नहीं गुज़रता ----------
+   डिब्बा चौड़ाई से खुलता है (अंदर का text पूरी चौड़ाई पर पहले से तय, इसलिए दबता नहीं),
+   फिर text ऊपर उठकर आता है. हर frame पर या तो पूरा पढ़ने लायक, या है ही नहीं. */
+BEATS.forEach((b, i) => {
+  const box = document.getElementById("lab" + i);
+  if (!box) return;
+  const inner = box.querySelector(".body");
+  const out = Math.min(b.e - 0.35, b.s + 3.4);
+  tl.fromTo(box, { width: 0 }, { width: LABEL_W, duration: 0.42, ease: "expo.out" }, b.s + 0.3)
+    .fromTo(inner, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, b.s + 0.44)
+    .to(inner, { opacity: 0, duration: 0.22, ease: "power2.in" }, out - 0.28)
+    .to(box, { width: 0, duration: 0.34, ease: "power3.inOut" }, out);
+});
+
+/* ---------- 4. मुहर ---------- */
+BEATS.forEach((b, i) => {
+  const st = document.getElementById("stamp" + i);
+  if (!st) return;
+  tl.fromTo(st, { opacity: 0, scale: 1.2, rotation: -4 },
+    { opacity: 1, scale: 1, rotation: -4, duration: 0.34, ease: "back.out(2)" }, b.s + 0.18)
+    .to(st, { opacity: 0, duration: 0.3, ease: "power2.in" }, Math.min(b.e - 0.2, b.s + 2.0));
+});
+
+/* ---------- 5. नक़्शा ठीक उसी पल, जब "country" कहा जाता है ---------- */
+tl.fromTo("#exh", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T_COUNTRY - 1.5)
+  .fromTo(state, { lon: 24, lat: 12, dist: 4.6 },
+    { lon: FOCUS[0], lat: FOCUS[1], dist: 2.75, duration: 1.5, ease: "power2.inOut" }, T_COUNTRY - 1.5)
+  .fromTo(state, { usa: 0 }, { usa: 1, duration: 0.22, ease: "power2.out" }, T_COUNTRY)
+  .to(state, { dist: 3.25, lon: FOCUS[0] - 14, duration: 5.2, ease: "sine.inOut" }, T_COUNTRY + 0.6)
+  .fromTo(state, { pulse: 0 }, { pulse: 1, duration: 1.1, ease: "power2.out" }, T_COUNTRY)
+  .fromTo("#chip", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, T_COUNTRY + 0.1)
+  .to("#chip", { opacity: 0, duration: 0.3, ease: "power2.in" }, T_ASK2 - 0.45)
+  .fromTo(state, { route: 0 }, { route: 1, duration: 1.7, ease: "power2.inOut" }, T_ASK2)
+  .to("#exh", { opacity: 0, duration: 0.45, ease: "power2.in" }, T_END + 0.6);
+
+/* ---------- 6. शब्द अपने ही समय पर ---------- */
+WORDS.forEach(w => {
+  tl.fromTo(els[w.i], { opacity: 0, y: 12, filter: "blur(7px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.17, ease: "power3.out" }, w.s);
+});
+
+/* ---------- 7. बंद होती फ़ाइल ---------- */
+tl.to("#caps", { opacity: 0, y: -14, duration: 0.32, ease: "power2.in" }, T_END + 0.47)
+  .fromTo("#close", { width: 0 }, { width: 1320, duration: 0.5, ease: "expo.out" }, T_END + 0.8)
+  .fromTo("#close .body", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, T_END + 0.96);
+
+tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+
+/* redraw children के बाद चले, वरना seek पर globe एक कदम पीछे रह जाता है */
+tl.eventCallback("onUpdate", () => {
+  const t = tl.time();
+  WORDS.forEach(w => els[w.i].classList.toggle("on", t >= w.s));
+  drawGlobe();
+});
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

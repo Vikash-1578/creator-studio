@@ -1,0 +1,49 @@
+{
+  "note": "On-screen credits are never shown; use these in the video description.",
+  "clips": [
+    {
+      "source": "Pixabay",
+      "author": "Coverr-Free-Footage",
+      "page": "https://pixabay.com/videos/id-3627/",
+      "tags": "shoes, walking, feet, legs, crowd, people, city, urban, movement, footwear, street, busy, activity, fashion, sidewalk, shopping, outdoors, daylight, casual, stroll",
+      "license": "Pixabay Content License",
+      "beat": 0,
+      "query": "crowd of people walking city street",
+      "file": "shot0.mp4",
+      "luma": 101.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "lawlaw91",
+      "page": "https://pixabay.com/videos/id-28236/",
+      "tags": "rain, raindrop, wet, water, window, drop, weather, droplets, blue, rainy, dark, gloomy, city, glass, stormy, urban, background, live-wallpaper, moody, drizzle",
+      "license": "Pixabay Content License",
+      "beat": 1,
+      "query": "man alone looking out window rain",
+      "file": "shot1.mp4",
+      "luma": 76.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "DesignScape",
+      "page": "https://pixabay.com/videos/id-221814/",
+      "tags": "American flag, United States, national flag, flag, waving, wind, patriotism, freedom, independence, national symbol, star, stripe, red, white, blue, fabric, close-up, ripple, thirteen stripes, fifty stars",
+      "license": "Pixabay Content License",
+      "beat": 2,
+      "query": "american flag waving slow motion",
+      "file": "shot2.mp4",
+      "luma": 104.9
+    },
+    {
+      "source": "Pixabay",
+      "author": "TPMotion",
+      "page": "https://pixabay.com/videos/id-84624/",
+      "tags": "tractor, aerial view, drone, agriculture, farm, farmland, field, crop, crop row, fieldwork, agricultural machinery, cultivation, rural landscape, countryside, green, golden hour, summer, farm work, red tractor, parallel row, agricultural landscape, plowing, agricultural vehicle",
+      "license": "Pixabay Content License",
+      "beat": 3,
+      "query": "farmer working field harvest",
+      "file": "shot3.mp4",
+      "luma": 83.5
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "THE OLD WORDS",
+  "subtitle": "January 1961",
+  "audio": "cache/jfk.flac",
+  "words": "cache/jfk-words.json",
+  "tail": 3.0,
+  "highlight": [
+    "Americans",
+    "country",
+    "country."
+  ],
+  "routes_word": 14,
+  "beats": [
+    {
+      "word": 0,
+      "query": "crowd of people walking city street",
+      "label": "A promise made aloud",
+      "sub": "Washington, D.C. · 20 January 1961",
+      "query_alt": [
+        "people walking crowd street",
+        "crowd of people city"
+      ]
+    },
+    {
+      "word": 5,
+      "query": "man alone looking out window rain",
+      "stamp": "Ask not",
+      "stamp_at": "left:220px;top:452px",
+      "query_alt": [
+        "rain on window glass",
+        "lonely man window"
+      ]
+    },
+    {
+      "word": 7,
+      "query": "american flag waving slow motion",
+      "query_alt": [
+        "united states flag",
+        "flag waving wind"
+      ]
+    },
+    {
+      "word": 14,
+      "query": "farmer working field harvest",
+      "label": "And one asked back",
+      "sub": "What the answer costs",
+      "query_alt": [
+        "construction worker building site",
+        "volunteers helping community",
+        "people planting trees together"
+      ]
+    }
+  ],
+  "callout": {
+    "word": 9,
+    "cap": "Exhibit · Map",
+    "chip": "United States"
+  },
+  "close": {
+    "src": "Archive · Inaugural Address · 20 January 1961",
+    "line": "Ask what you can do for <em>your country</em>"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "title": "THE OLD WORDS",
+  "subtitle": "January 1961",
+  "audio": "cache/jfk.flac",
+  "words": "cache/jfk-words.json",
+  "tail": 3.0,
+  "highlight": [
+    "Americans",
+    "country",
+    "country."
+  ],
+  "routes_word": 14,
+  "beats": [
+    {
+      "word": 0,
+      "query": "crowd of people walking city street",
+      "label": "A promise made aloud",
+      "sub": "Washington, D.C. · 20 January 1961",
+      "query_alt": [
+        "people walking crowd street",
+        "crowd of people city"
+      ],
+      "s": 0.0,
+      "e": 3.548,
+      "vs": 0.0,
+      "vd": 3.848,
+      "has": true
+    },
+    {
+      "word": 5,
+      "query": "man alone looking out window rain",
+      "stamp": "Ask not",
+      "stamp_at": "left:220px;top:452px",
+      "query_alt": [
+        "rain on window glass",
+        "lonely man window"
+      ],
+      "s": 3.548,
+      "e": 5.412,
+      "vs": 3.248,
+      "vd": 2.464,
+      "has": true
+    },
+    {
+      "word": 7,
+      "query": "american flag waving slow motion",
+      "query_alt": [
+        "united states flag",
+        "flag waving wind"
+      ],
+      "s": 5.412,
+      "e": 8.398,
+      "vs": 5.112,
+      "vd": 3.586,
+      "has": true
+    },
+    {
+      "word": 14,
+      "query": "farmer working field harvest",
+      "label": "And one asked back",
+      "sub": "What the answer costs",
+      "query_alt": [
+        "construction worker building site",
+        "volunteers helping community",
+        "people planting trees together"
+      ],
+      "s": 8.398,
+      "e": 13.48,
+      "vs": 8.098,
+      "vd": 5.382,
+      "has": true
+    }
+  ],
+  "callout": {
+    "word": 9,
+    "cap": "Exhibit · Map",
+    "chip": "United States"
+  },
+  "close": {
+    "src": "Archive · Inaugural Address · 20 January 1961",
+    "line": "Ask what you can do for <em>your country</em>"
+  }
+}

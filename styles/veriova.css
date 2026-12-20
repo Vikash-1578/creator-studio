@@ -1,0 +1,97 @@
+/* ===========================================================================
+   VERIOVA — "खुली फ़ाइल" (open case file / documentary dossier)
+   docs/veriova-style-guide.md का असली रूप. हर composition यही file इस्तेमाल करे,
+   ताकि guide और videos कभी अलग न हों.
+   =========================================================================== */
+
+:root {
+  /* मेज़ और काग़ज़ */
+  --desk:     #0b0a08;   /* फ़ाइल जिस मेज़ पर खुली है */
+  --desk-2:   #16140f;   /* हल्की रोशनी वाला हिस्सा */
+  --paper:    #e9e2d2;   /* पुराना काग़ज़ */
+  --paper-2:  #d6cdb8;   /* काग़ज़ का किनारा/छाया */
+  --ink:      #15120c;   /* काग़ज़ पर स्याही */
+
+  /* अँधेरे पर text */
+  --ink-light:#f3eee2;
+  --dim:      #a79e8c;   /* desk पर ~6.9:1 — AA पार */
+
+  /* दो ही accent, इससे ज़्यादा नहीं */
+  --stamp:    #c0392b;   /* सबूत वाली लाल — सिर्फ़ रेखा, घेरा, रीढ़ */
+  --stamp-ink:#e8614f;   /* अँधेरे पर लाल *text* के लिए (desk पर ~5.4:1) */
+  --tab:      #d9a441;   /* फ़ाइल की amber पट्टी — ज़ोर देने के लिए */
+
+  --rule:     rgba(243,238,226,.16);
+  --scrim:    rgba(8,7,6,.82);
+
+  /* नाप: सब 1920x1080 के हिसाब से */
+  --margin:   110px;     /* हर तरफ़ का हाशिया */
+  --floor:    28px;      /* इससे छोटा कोई पढ़ने वाला text नहीं */
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:var(--desk); }
+
+/* ---------- 1. मेज़, काग़ज़ की बनावट, रोशनी ---------- */
+.v-desk { position:absolute; inset:0;
+  background:
+    radial-gradient(120% 92% at 50% 34%, var(--desk-2) 0%, var(--desk) 62%, #050504 100%); }
+.v-grain { position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg,  rgba(0,0,0,.20) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(94deg, rgba(255,255,255,.015) 0 2px, transparent 2px 5px); }
+.v-vignette { position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(74% 64% at 50% 46%, transparent 54%, rgba(0,0,0,.66) 100%); }
+
+/* footage हमेशा पूरी screen पर; grade एक ही, पूरे film में */
+.v-shot { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:saturate(.52) contrast(1.08) brightness(.84) sepia(.10); opacity:0; }
+
+/* text को पढ़ने लायक बनाने वाले scrim — footage चाहे कैसी भी हो */
+.v-scrim-b { position:absolute; left:0; right:0; bottom:0; height:460px; pointer-events:none;
+  background:linear-gradient(0deg, rgba(8,7,6,.94) 0%, rgba(8,7,6,.66) 44%, transparent 100%); }
+.v-scrim-t { position:absolute; left:0; right:0; top:0; height:230px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(8,7,6,.88) 0%, transparent 100%); }
+
+/* ---------- 2. फ़ाइल की पट्टी (ऊपर) ---------- */
+.v-tab { position:absolute; left:var(--margin); top:58px; display:flex; align-items:center; gap:18px; }
+.v-tab .mark { width:14px; height:34px; background:var(--tab); }
+.v-tab .name { font-size:30px; letter-spacing:.44em; font-weight:600; color:var(--ink-light); }
+/* ---------- 3. मुहर (stamp) ---------- */
+.v-stamp { position:absolute; padding:14px 26px; border:3px solid var(--stamp); font-family:"Courier New",Consolas,monospace; font-weight:700;
+  font-size:42px; letter-spacing:.22em; text-transform:uppercase;
+  background:#0e0c09; opacity:0; }
+.v-stamp { color:var(--stamp-ink); }
+
+/* ---------- 4. केस-लेबल (lower third) ----------
+   नियम: कोई पट्टा कभी text के ऊपर से नहीं गुज़रता. डिब्बा चौड़ाई से खुलता है,
+   फिर अंदर का text आता है. इसलिए हर frame पर या तो साफ़ दिखता है, या है ही नहीं. */
+.v-label { position:absolute; left:var(--margin); overflow:hidden; width:0; }
+.v-label .body { width:860px; background:var(--paper); border-left:8px solid var(--stamp);
+  padding:22px 30px 24px; }
+.v-label .l1 { font-family:Georgia,"Times New Roman",serif; font-size:44px; color:var(--ink);
+  line-height:1.15; }
+.v-label .l2 { margin-top:10px; font-family:"Courier New",Consolas,monospace;
+  font-size:var(--floor); letter-spacing:.2em; text-transform:uppercase; color:#4d463a; }
+
+/* ---------- 5. सबूत-पट्ट (exhibit panel) ---------- */
+.v-exhibit { position:absolute; background:rgba(11,10,8,.90); border:1px solid var(--rule);
+  overflow:hidden; opacity:0; }
+.v-exhibit .cap { position:absolute; left:20px; top:16px; font-size:var(--floor);
+  letter-spacing:.26em; text-transform:uppercase; color:var(--dim);
+  font-family:"Courier New",Consolas,monospace; }
+.v-corner { position:absolute; width:26px; height:26px; border:2px solid var(--tab); }
+
+/* ---------- 6. caption ---------- */
+.v-caps { position:absolute; left:200px; right:200px; text-align:center;
+  font-family:Georgia,"Times New Roman",serif; font-size:54px; line-height:1.34; }
+.v-caps .w { opacity:0; display:inline-block; margin:0 .12em; color:#a9a194; }
+.v-caps .w.on { color:var(--ink-light); }
+.v-caps .w.key.on { color:var(--tab); }
+
+/* ---------- 7. नीचे की पट्टी ----------
+   screen पर सिर्फ़ फ़िल्म — कोई label, timer या credit नहीं. */
+.v-track { position:absolute; left:var(--margin); right:var(--margin); bottom:36px; height:3px;
+  background:rgba(243,238,226,.12); }
+.v-track i { position:absolute; inset:0; background:var(--tab); transform-origin:left center;
+  display:block; }

@@ -102,16 +102,9 @@
     box-shadow:inset 0 -2px 0 var(--key); padding:0 6px; }
 
   /* ---- hud ---- */
-  #tcl { position:absolute; right:110px; bottom:116px; font-size:28px; letter-spacing:.3em;
-    text-transform:uppercase; color:var(--dim); text-align:right; }
-  #tc { position:absolute; right:110px; bottom:62px;
-    font-family:Consolas,"Courier New",monospace; font-size:36px; color:var(--key);
-    text-align:right; }
   #track { position:absolute; left:110px; right:110px; bottom:36px; height:3px;
     background:rgba(255,255,255,.1); }
   #fill { position:absolute; inset:0; background:var(--key); transform-origin:left center; }
-  #credit { position:absolute; left:110px; bottom:68px; font-size:28px; color:var(--dim);
-    letter-spacing:.1em; }
 </style>
 </head>
 <body>
@@ -143,7 +136,7 @@
         <div class="lt-2">Drawn from the United States</div></div>
         <div id="ltBbar" class="ltbar"></div></div>
 
-      <div id="top"><span><b>VERIOVA</b></span><span>WhisperX &middot; D3 &middot; Natural Earth</span></div>
+      <div id="top"><span><b>VERIOVA</b></span></div>
       <div id="rule"></div>
 
       <div id="title">
@@ -162,10 +155,7 @@
         <div id="cwipe" data-layout-allow-occlusion></div>
       </div>
 
-      <div id="tcl">film time</div>
-      <div id="tc">00.00s</div>
       <div id="track"><div id="fill"></div></div>
-      <div id="credit">__CREDIT__</div>
       <div id="vig" data-layout-ignore></div>
       <div id="scan" data-layout-ignore></div>
     </div>
@@ -183,7 +173,6 @@ const USA_LL = [-98.0, 39.0];
 
 const $ = (s) => document.querySelector(s);
 const els = WORDS.map(w => document.getElementById("w" + w.i));
-const tcEl = $("#tc");
 
 /* ---------- globe: D3 orthographic over Natural Earth ---------- */
 const land = topojson.feature(TOPO, TOPO.objects.land);
@@ -288,7 +277,6 @@ tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 
    children के render के बाद चलता है: वही सही hook है. */
 tl.eventCallback("onUpdate", () => {
   const t = tl.time();
-  tcEl.textContent = t.toFixed(2).padStart(5, "0") + "s";
   WORDS.forEach(w => els[w.i].classList.toggle("on", t >= w.s));
   drawGlobe();
 });

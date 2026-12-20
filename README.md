@@ -22,6 +22,8 @@ What the voice says is what shows on screen, at the exact moment it is said.
 | WhisperX | हर शब्द का time निकालता है (word-level timestamps), ताकि captions और callouts आवाज़ के साथ मिलें | laptop (GPU) |
 | librosa | music की beat ढूँढता है, ताकि cut beat पर लगे | laptop |
 | HyperFrames | HTML से MP4 video बनाता है, agents के लिए ही बना है | laptop (Node + Chrome) |
+| Three.js | **नक़्शे और 3D shots** — 3D globe, camera fly-through, particles, कमरे जैसे scenes। HyperFrames के अंदर, browser में render | laptop (GPU, WebGL 2) |
+| D3 | 2D नक़्शे, चार्ट, और 3D globe की texture बनाना | laptop |
 | ElevenLabs | अभी की voice, क्योंकि इसमें credits हैं | online API |
 | OmniVoice (बाद में) | free local TTS, ElevenLabs की जगह लेने के लिए: github.com/k2-fsa/OmniVoice | laptop (NVIDIA GPU) |
 | Hermes Agent + DeepSeek | **Manager agent** — मैं इसी से आम बातचीत की तरह बात करूँगा; यह पीछे बाकी tools और sub-agents को सोच-समझकर prompt देकर चलाएगा। Budget करीब $10 | laptop + DeepSeek API |
@@ -96,8 +98,11 @@ HyperFrames, ElevenLabs, Pexels/Pixabay), और **हर एक को सो�
 जो दावा दो जगह से पक्का न हो, वो video में नहीं जाएगा।
 
 ### 3. Script
-`script.md` में hook, beats और retention के नियम — पहले 3 सेकंड में क्या, हर beat कितनी
-लंबी, कहाँ सवाल छोड़ना है, कहाँ जवाब देना है। Script पहले, visuals बाद में।
+हर video की अपनी `script.md`, और उसके नियम एक ही जगह:
+**[docs/script-rules.md](docs/script-rules.md)** — cold-open hook (पहले 3 सेकंड में झटका,
+10 सेकंड में दाँव, कोई भूमिका नहीं), हर डेढ़-दो मिनट पर नया मोड़, एक असली किरदार के साथ
+चलती कहानी, सबसे बड़ा राज़ आख़िर में + अटकने वाली लाइन, और subscribe/like/comment कहानी
+तोड़े बिना। Script पहले, visuals बाद में।
 
 ### 4. Scene plan (`scene-plan.json`)
 हर video के लिए एक JSON: **कौन-सा शब्द, उस पल कौन-सा visual, और कितनी देर।** यही file
@@ -124,6 +129,7 @@ YouTube Audio Library और Freesound (CC0)। **Narration के नीचे 
 
 ### 9. Credits और cache
 - हर video का `credits.json` — कौन-सा clip, किसका, किस licence पर। यही description में जाएगा।
+- **Screen पर कोई credit नहीं।** Credit सिर्फ़ `credits.json` और YouTube description में।
 - Pixabay/Pexels के search results **24 घंटे cache** (उनकी शर्त भी यही है), ताकि हर build पर
   दोबारा API न पुकारनी पड़े
 - `gsap` और `d3` repo में रहें, CDN पर निर्भर न रहें — ताकि video सालों बाद भी वैसी ही बने
@@ -149,6 +155,48 @@ Budget के पास पहुँचते ही मुझे बताय�
 ### 14. सीख (`learnings.md`)
 हर video के बाद लिखा जाए: क्या चला, क्या नहीं, views और retention क्या रहे, अगली बार क्या
 बदलना है। अगली video इसी file को पढ़कर शुरू हो।
+
+### 14a. 3D shots (Three.js)
+
+नक़्शे और 3D के लिए **Three.js** — HyperFrames के अंदर ही, browser में render होता है
+(जाँच लिया: WebGL 2.0 हार्डवेयर पर चलता है)। कौन-सा 3D style कब, यह
+[style guide](docs/veriova-style-guide.md#10-3d-shots-threejs) में लिखा है। छोटा सार:
+
+- **बिंदुओं वाला globe** — धरती हज़ारों points से बनी। डेटा और "दुनिया भर में" वाले shots के लिए
+- **चमकते particles** — धूल, तारे, जुड़ती हुई रेखाएँ; beat के बीच की साँस के लिए
+- **असली धरती (NASA)** — NASA की free satellite तस्वीरों से: दिन का नक़्शा, **रात की रोशनी**,
+  **बादल**, और camera का किसी देश पर उतरना
+- **कमरा / desk वाला scene** — मेज़ पर खुली फ़ाइल, काग़ज़, लैंप — यानी Veriova का विचार असल 3D में
+- **उभरा हुआ नक़्शा** — देशों पर डेटा के खंभे (3D choropleth)
+- **सबूत की दीवार** — हवा में तैरते काग़ज़/तस्वीरें, camera एक-एक पर जाता हुआ
+
+**Models और textures सिर्फ़ free/CC0** — Poly Haven, ambientCG, Kenney (तीनों CC0), और
+NASA की तस्वीरें। हर asset का स्रोत `credits.json` में, चाहे licence credit माँगे या न माँगे।
+
+Car, city या game वाले demos नहीं — वो सिर्फ़ उदाहरण थे कि Three.js क्या कर सकता है।
+
+### 15. Screen साफ़ रहे
+Video में सिर्फ़ video दिखे। कौन-से tool लगे (WhisperX, D3 वग़ैरह), कोई timer या
+"film time", और footage का credit — इनमें से कुछ भी frame में नहीं आएगा। ऊपर सिर्फ़
+**VERIOVA**। पूरा विवरण [style guide](docs/veriova-style-guide.md) में।
+
+### 16. Studio हर video के साथ बढ़े
+
+किसी video के लिए जो भी नया बनाना पड़े — visual, 3D scene, template या effect — वो
+**धीरे-धीरे बने**, एक बार में सब कुछ नहीं।
+
+और जो **अच्छा निकले** (मैं पसंद करूँ, या `hyperframes check` साफ़ पास करे), वो उसी video
+में पड़ा न रह जाए — उसे studio की दोबारा-इस्तेमाल होने वाली library में डाल दिया जाए:
+
+- नए component या effect → [`components/`](components/) (नाम + छोटा description के साथ)
+- पूरे ढाँचे → [`templates/`](templates/)
+- साझा styles → [`styles/`](styles/)
+
+हर जोड़ी गई चीज़ [`components/README.md`](components/README.md) की सूची में लिखी जाए:
+**नाम, एक लाइन में क्या करती है, कहाँ पहली बार बनी।**
+
+इसका मतलब: हर अगली video पिछली से कम मेहनत माँगे। Studio हर video के साथ बड़ा होता जाए,
+शून्य से शुरू न हो।
 
 ## दो पक्के नियम
 
