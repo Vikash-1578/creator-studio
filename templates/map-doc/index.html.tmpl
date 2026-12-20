@@ -8,8 +8,8 @@
 <script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <style>
-  :root { --ground:#0a0a0c; --ink:#f2efe8; --dim:#9a9793; --key:#f5c518; --red:#e03131;
-          --line:rgba(242,239,232,.16); }
+  :root { --ground:#08080a; --ink:#f4f1ea; --dim:#9d9a95; --key:#f5c518; --red:#e03131;
+          --line:rgba(244,241,234,.14); --panel:#111116; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { width:1920px; height:1080px; overflow:hidden; background:var(--ground); }
   #root { width:100%; height:100%; position:relative;
@@ -18,83 +18,110 @@
 
   #bg { position:absolute; inset:0;
     background:
-      radial-gradient(130% 100% at 50% 34%, #17171b 0%, #0a0a0c 60%, #060607 100%),
+      radial-gradient(128% 96% at 50% 32%, #18181d 0%, #0b0b0e 58%, #060608 100%),
       repeating-linear-gradient(94deg, rgba(255,255,255,.012) 0 2px, transparent 2px 5px); }
-  #scan { position:absolute; inset:0; opacity:.45;
-    background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+  #scan { position:absolute; inset:0; opacity:.4; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px); }
+  #vig { position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(72% 62% at 50% 46%, transparent 55%, rgba(0,0,0,.62) 100%); }
 
-  .bar { position:absolute; left:110px; right:110px; display:flex;
+  /* ---- top bar + accent rule ---- */
+  #top { position:absolute; left:110px; right:110px; top:62px; display:flex;
     justify-content:space-between; align-items:center;
     font-size:28px; letter-spacing:.3em; text-transform:uppercase; color:var(--dim); }
-  #top { top:66px; }
   #top b { color:var(--ink); font-weight:600; letter-spacing:.42em; }
+  #rule { position:absolute; left:110px; top:116px; width:1700px; height:2px;
+    background:linear-gradient(90deg, var(--key) 0%, rgba(245,197,24,.12) 100%);
+    transform-origin:left center; }
 
-  /* hook title card */
-  #title { position:absolute; left:0; right:0; top:360px; text-align:center;
-    font-family:Georgia,"Times New Roman",serif; font-size:118px; letter-spacing:.06em;
-    color:var(--ink); opacity:0; }
-  #title small { display:block; margin-top:26px; font-family:"Segoe UI",Arial,sans-serif;
-    font-size:30px; letter-spacing:.44em; color:var(--key); text-transform:uppercase; }
+  /* ---- hook title: mask reveal ---- */
+  #title { position:absolute; left:0; right:0; top:352px; text-align:center; }
+  .mask { overflow:hidden; display:block; }
+  #t1 { font-family:Georgia,"Times New Roman",serif; font-size:126px; letter-spacing:.05em;
+    color:var(--ink); line-height:1.1; padding-bottom:10px; }
+  #t2 { margin-top:22px; font-size:30px; letter-spacing:.44em; color:var(--key);
+    text-transform:uppercase; }
+  #trule { width:180px; height:3px; background:var(--key); margin:34px auto 0;
+    transform-origin:center; }
 
-  /* stage: B-roll left, globe right */
+  /* ---- stage ---- */
   #stage { position:absolute; left:110px; right:110px; top:150px; height:540px; }
-  #brollbox { position:absolute; left:0; top:0; width:840px; height:540px; overflow:hidden;
-    border:1px solid var(--line); opacity:0; }
-  #broll { width:100%; height:100%; object-fit:cover; filter:saturate(.45) contrast(1.08); }
+  #brollbox { position:absolute; left:0; top:0; width:840px; height:540px;
+    overflow:hidden; border:1px solid var(--line); }
+  #broll { width:100%; height:100%; object-fit:cover;
+    filter:saturate(.42) contrast(1.1) brightness(.92); }
   #broll-ph { width:100%; height:100%; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:20px; color:var(--dim);
+    align-items:center; justify-content:center; gap:18px; color:var(--dim);
     background:repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 14px, transparent 14px 28px); }
   .ph-t { font-size:34px; letter-spacing:.34em; color:var(--ink); }
-  .ph-s { font-size:26px; max-width:620px; text-align:center; line-height:1.6; }
+  .ph-s { font-size:28px; max-width:660px; text-align:center; line-height:1.55; }
+  /* wipe panel that uncovers the b-roll */
+  #bwipe { position:absolute; inset:0; background:var(--ground); transform-origin:right center; }
 
   #globebox { position:absolute; right:0; top:0; width:700px; height:540px; opacity:0; }
   #globe { width:700px; height:540px; }
-  #g-sphere { fill:#0e0e12; stroke:var(--line); stroke-width:1; }
-  #g-grat { fill:none; stroke:rgba(242,239,232,.10); stroke-width:.8; }
-  #g-land { fill:#2a2a31; stroke:#3b3b44; stroke-width:.6; }
-  #g-usa  { fill:#6b2020; stroke:var(--red); stroke-width:2.4; opacity:0; }
-  .route  { fill:none; stroke:var(--key); stroke-width:2.6; opacity:.9; }
+  #g-sphere { fill:#0c0c10; stroke:var(--line); stroke-width:1; }
+  #g-grat { fill:none; stroke:rgba(244,241,234,.09); stroke-width:.8; }
+  #g-land { fill:#2b2b33; stroke:#3d3d47; stroke-width:.6; }
+  #g-usa  { fill:#6d1f1f; stroke:var(--red); stroke-width:2.4; opacity:0; }
+  .route  { fill:none; stroke:var(--key); stroke-width:2.6; opacity:.92; }
+  .pulse  { fill:none; stroke:var(--red); stroke-width:2.2; }
 
-  /* captions */
+  /* ---- callout chip ---- */
+  #chip { position:absolute; left:1136px; top:166px; padding:14px 22px;
+    background:rgba(17,17,22,.94); border:1px solid var(--line);
+    border-left:4px solid var(--red); opacity:0; }
+  #chip .k { font-size:28px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink); }
+
+  /* ---- lower third ---- */
+  .lt { position:absolute; left:110px; top:540px; width:800px; height:122px;
+    overflow:hidden; opacity:0; }
+  .ltin { position:absolute; inset:0; background:rgba(17,17,22,.93);
+    border-left:5px solid var(--key); padding:20px 28px; }
+  .ltbar { position:absolute; left:0; top:0; bottom:0; width:100%;
+    background:var(--key); transform-origin:left center; }
+  .lt-1 { font-size:34px; letter-spacing:.12em; color:var(--ink); }
+  .lt-2 { margin-top:12px; font-size:28px; letter-spacing:.26em; color:var(--dim);
+    text-transform:uppercase; }
+
+  /* ---- captions ---- */
   #caps { position:absolute; left:160px; right:160px; top:716px; text-align:center;
     font-family:Georgia,"Times New Roman",serif; font-size:52px; line-height:1.36; }
-  .w { opacity:0; color:#8d8a84; display:inline-block; margin:0 .12em; }
+  .w { opacity:0; color:#8e8b85; display:inline-block; margin:0 .12em; }
   .w.on { color:var(--ink); }
   .w.key.on { color:var(--key); }
 
-  /* archive card (README source 4: HTML card, no screenshots) */
+  /* ---- archive card ---- */
   #card { position:absolute; left:360px; top:706px; width:1200px; padding:28px 34px;
-    background:#121216; border:1px solid var(--line); border-left:5px solid var(--key);
-    opacity:0; }
-  #card .src { font-size:24px; letter-spacing:.3em; color:var(--dim); text-transform:uppercase; }
+    background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--key);
+    opacity:0; overflow:hidden; }
+  #cwipe { position:absolute; inset:0; background:var(--key); transform-origin:left center; }
+  #card .src { font-size:28px; letter-spacing:.26em; color:var(--dim); text-transform:uppercase; }
   #card .hl { margin-top:14px; font-family:Georgia,serif; font-size:40px; color:var(--ink); }
   #card .hl em { font-style:normal; background:rgba(245,197,24,.22);
     box-shadow:inset 0 -2px 0 var(--key); padding:0 6px; }
 
+  /* ---- hud ---- */
   #tcl { position:absolute; right:110px; bottom:116px; font-size:28px; letter-spacing:.3em;
     text-transform:uppercase; color:var(--dim); text-align:right; }
   #tc { position:absolute; right:110px; bottom:62px;
     font-family:Consolas,"Courier New",monospace; font-size:36px; color:var(--key);
     text-align:right; }
   #track { position:absolute; left:110px; right:110px; bottom:36px; height:3px;
-    background:rgba(255,255,255,.12); }
+    background:rgba(255,255,255,.1); }
   #fill { position:absolute; inset:0; background:var(--key); transform-origin:left center; }
   #credit { position:absolute; left:110px; bottom:68px; font-size:28px; color:var(--dim);
-    letter-spacing:.14em; }
+    letter-spacing:.1em; }
 </style>
 </head>
 <body>
   <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__"
        data-width="1920" data-height="1080">
-    <div id="scene-main" class="clip" data-start="0" data-duration="__TOTAL__" data-track-index="0">
-      <div id="bg"></div><div id="scan"></div>
-
-      <div class="bar" id="top"><span><b>VERIOVA</b></span><span>WhisperX &middot; D3 &middot; Natural Earth</span></div>
-
-      <div id="title">THE OLD WORDS<small>1961 &mdash; and what they ask</small></div>
+    <div id="scene-main" class="clip">
+      <div id="bg"></div>
 
       <div id="stage">
-        <div id="brollbox">__BROLL_HTML__</div>
+        <div id="brollbox">__BROLL_HTML__<div id="bwipe"></div></div>
         <div id="globebox">
           <svg id="globe" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid meet">
             <path id="g-sphere"></path>
@@ -102,8 +129,27 @@
             <path id="g-land"></path>
             <path id="g-usa"></path>
             <g id="g-routes"></g>
+            <circle id="g-pulse" class="pulse" r="0" opacity="0"></circle>
           </svg>
         </div>
+      </div>
+
+      <div id="chip"><div class="k">United States</div></div>
+
+      <div id="ltA" class="lt"><div class="ltin"><div class="lt-1">Inaugural Address</div>
+        <div class="lt-2">Washington &middot; 20 January 1961</div></div>
+        <div id="ltAbar" class="ltbar"></div></div>
+      <div id="ltB" class="lt"><div class="ltin"><div class="lt-1">Great-circle routes</div>
+        <div class="lt-2">Drawn from the United States</div></div>
+        <div id="ltBbar" class="ltbar"></div></div>
+
+      <div id="top"><span><b>VERIOVA</b></span><span>WhisperX &middot; D3 &middot; Natural Earth</span></div>
+      <div id="rule"></div>
+
+      <div id="title">
+        <span class="mask"><div id="t1">THE OLD WORDS</div></span>
+        <span class="mask"><div id="t2">January 1961</div></span>
+        <div id="trule"></div>
       </div>
 
       <div id="caps">
@@ -113,12 +159,15 @@
       <div id="card">
         <div class="src">Archive &middot; Inaugural Address &middot; 20 January 1961</div>
         <div class="hl">Ask what you can do for <em>your country</em></div>
+        <div id="cwipe" data-layout-allow-occlusion></div>
       </div>
 
       <div id="tcl">film time</div>
       <div id="tc">00.00s</div>
       <div id="track"><div id="fill"></div></div>
       <div id="credit">__CREDIT__</div>
+      <div id="vig" data-layout-ignore></div>
+      <div id="scan" data-layout-ignore></div>
     </div>
     <audio id="vo" src="assets/vo.wav" data-start="0" data-duration="__AUDIO_DUR__"></audio>
   </div>
@@ -136,7 +185,7 @@ const $ = (s) => document.querySelector(s);
 const els = WORDS.map(w => document.getElementById("w" + w.i));
 const tcEl = $("#tc");
 
-/* ---- globe (D3 orthographic over Natural Earth) ---- */
+/* ---------- globe: D3 orthographic over Natural Earth ---------- */
 const land = topojson.feature(TOPO, TOPO.objects.land);
 const countries = topojson.feature(TOPO, TOPO.objects.countries);
 const usa = countries.features.find(f => String(f.id) === "840");
@@ -144,14 +193,14 @@ const grat = d3.geoGraticule10();
 const proj = d3.geoOrthographic().scale(250).translate([350, 300]).clipAngle(90);
 const geoPath = d3.geoPath(proj);
 
-const routesG = $("#g-routes");
+const routesG = $("#g-routes"), pulseEl = $("#g-pulse");
 const interp = ROUTES.map(r => d3.geoInterpolate(USA_LL, r));
 const routeEls = ROUTES.map(() => {
   const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
   p.setAttribute("class", "route"); routesG.appendChild(p); return p;
 });
 
-const state = { rl: 20, rp: -12, route: 0 };
+const state = { rl: 22, rp: -12, route: 0, pulse: 0 };
 
 function drawGlobe() {
   proj.rotate([state.rl, state.rp]);
@@ -159,51 +208,84 @@ function drawGlobe() {
   $("#g-grat").setAttribute("d", geoPath(grat) || "");
   $("#g-land").setAttribute("d", geoPath(land) || "");
   if (usa) $("#g-usa").setAttribute("d", geoPath(usa) || "");
+
   routeEls.forEach((el, i) => {
     if (state.route <= 0) { el.setAttribute("d", ""); return; }
     const pts = [];
     for (let k = 0; k <= 36; k++) pts.push(interp[i](state.route * k / 36));
     el.setAttribute("d", geoPath({ type: "LineString", coordinates: pts }) || "");
   });
+
+  /* जहाँ "country" कहा गया, वहीं फैलती हुई लाल रिंग */
+  if (state.pulse > 0 && state.pulse < 1) {
+    const xy = proj(USA_LL);
+    const visible = xy && d3.geoDistance(USA_LL, [-state.rl, -state.rp]) < Math.PI / 2;
+    if (visible) {
+      pulseEl.setAttribute("cx", xy[0]); pulseEl.setAttribute("cy", xy[1]);
+      pulseEl.setAttribute("r", 14 + 62 * state.pulse);
+      pulseEl.setAttribute("opacity", (1 - state.pulse) * 0.85);
+    } else pulseEl.setAttribute("opacity", 0);
+  } else pulseEl.setAttribute("opacity", 0);
 }
 drawGlobe();
 
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
 
-/* hook title card */
-tl.fromTo("#title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0)
-  .to("#title", { opacity: 0, duration: 0.45, ease: "power2.in" }, T_AMER - 0.55);
+/* ---------- 1. open: rule wipes, title masks up ---------- */
+tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 0)
+  .fromTo("#top", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0)
+  .fromTo("#t1", { yPercent: 118 }, { yPercent: 0, duration: 0.82, ease: "expo.out" }, 0)
+  .fromTo("#t2", { yPercent: 118 }, { yPercent: 0, duration: 0.82, ease: "expo.out" }, 0.06)
+  .fromTo("#trule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.34);
 
-/* B-roll enters on "Americans" */
-tl.fromTo("#brollbox", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, T_AMER);
+/* title exits before the B-roll lands, so the two never share the frame */
+tl.to("#title", { opacity: 0, y: -46, duration: 0.5, ease: "power2.in" }, T_AMER - 0.45);
 
-/* globe rises, and lands on the USA exactly when "country" is said */
+/* ---------- 2. B-roll wipes in on "Americans" ---------- */
+tl.fromTo("#bwipe", { scaleX: 1 }, { scaleX: 0, duration: 0.66, ease: "power3.inOut" }, T_AMER);
+if (document.querySelector("#broll")) {   /* असली footage हो तो धीमा push-in */
+  tl.fromTo("#broll", { scale: 1.1 }, { scale: 1, duration: TOTAL - T_AMER, ease: "none" }, T_AMER);
+}
+
+/* ---------- 3. lower third #1 ---------- */
+tl.fromTo("#ltA", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, T_AMER + 0.55)
+  .fromTo("#ltAbar", { scaleX: 1 }, { scaleX: 0, duration: 0.5, ease: "power3.inOut" }, T_AMER + 0.6)
+  .to("#ltA", { opacity: 0, x: -24, duration: 0.4, ease: "power2.in" }, T_COUNTRY - 1.7);
+
+/* ---------- 4. globe lands on the USA exactly on "country" ---------- */
 tl.fromTo("#globebox", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, T_COUNTRY - 1.5)
-  .fromTo(state, { rl: 20, rp: -12 },
+  .fromTo(state, { rl: 22, rp: -12 },
     { rl: FOCUS[0], rp: FOCUS[1], duration: 1.5, ease: "power2.inOut" }, T_COUNTRY - 1.5)
-  .fromTo("#g-usa", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T_COUNTRY);
+  .fromTo("#g-usa", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, T_COUNTRY)
+  .fromTo(state, { pulse: 0 }, { pulse: 1, duration: 1.1, ease: "power2.out" }, T_COUNTRY)
+  .fromTo("#chip", { opacity: 0, x: 22 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, T_COUNTRY + 0.12);
 
-/* routes draw out on the second "ask" */
-tl.fromTo(state, { route: 0 }, { route: 1, duration: 1.6, ease: "power2.inOut" }, T_ASK2);
+/* ---------- 5. routes draw on the second "ask" ---------- */
+tl.fromTo(state, { route: 0 }, { route: 1, duration: 1.6, ease: "power2.inOut" }, T_ASK2)
+  .to("#chip", { opacity: 0, duration: 0.35, ease: "power2.in" }, T_ASK2 - 0.3)
+  .fromTo("#ltB", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, T_ASK2)
+  .fromTo("#ltBbar", { scaleX: 1 }, { scaleX: 0, duration: 0.42, ease: "power3.inOut" }, T_ASK2 + 0.04)
+  .to("#ltB", { opacity: 0, duration: 0.4, ease: "power2.in" }, T_END + 0.1);
 
-/* archive card on the last word */
-tl.to("#caps", { opacity: 0, duration: 0.4, ease: "power2.in" }, T_END + 0.5)
-  .fromTo("#card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T_END + 0.9);
-
-/* words appear on their own spoken time */
+/* ---------- 6. words arrive on their own spoken time ---------- */
 WORDS.forEach(w => {
-  tl.fromTo(els[w.i], { opacity: 0, y: 12, filter: "blur(6px)" },
-    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, w.s);
+  tl.fromTo(els[w.i], { opacity: 0, y: 12, filter: "blur(7px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.17, ease: "power3.out" }, w.s);
 });
+
+/* ---------- 7. captions clear, archive card wipes in ---------- */
+tl.to("#caps", { opacity: 0, y: -14, duration: 0.32, ease: "power2.in" }, T_END + 0.47)
+  .fromTo("#card", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T_END + 0.87)
+  .fromTo("#cwipe", { scaleX: 1 }, { scaleX: 0, duration: 0.5, ease: "power3.inOut" }, T_END + 0.89);
 
 tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
 
 /* Redraw AFTER the tweens have written `state`.
-   एक tween का onUpdate timeline के children के क्रम से चलता है. यह redraw सबसे
-   पहले (start 0) चलता था, इसलिए हर seek पर globe पिछले frame की स्थिति दिखाता था -
-   parallel render में हर worker के शुरुआती frames ग़लत आते.
-   Root timeline का onUpdate children के render के बाद चलता है: वही सही hook है. */
+   एक tween का onUpdate timeline के children के क्रम से चलता है. redraw सबसे पहले
+   (start 0) चलने पर हर seek में globe पिछले frame की स्थिति दिखाता था — parallel
+   render में हर worker के शुरुआती frames ग़लत आते. Root timeline का onUpdate
+   children के render के बाद चलता है: वही सही hook है. */
 tl.eventCallback("onUpdate", () => {
   const t = tl.time();
   tcEl.textContent = t.toFixed(2).padStart(5, "0") + "s";

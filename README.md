@@ -51,10 +51,11 @@ What the voice says is what shows on screen, at the exact moment it is said.
 | # | कदम | हालत |
 |---|---|---|
 | 1 | फैसले: tools, voice और visuals तय करना | हो गया (20 Dec 2026) |
-| 2 | Laptop setup: Python, Node, ffmpeg ([docs/laptop-setup.md](docs/laptop-setup.md)) | अगला |
-| 3 | Tools एक-एक करके जोड़ना: WhisperX, librosa, HyperFrames, ElevenLabs | बाकी |
+| 2 | Laptop setup: Python, Node, ffmpeg ([docs/laptop-setup.md](docs/laptop-setup.md)) | हो गया (20 Dec 2026) |
+| 3 | Tools एक-एक करके जोड़ना: WhisperX, librosa, HyperFrames, ElevenLabs | हो गया (20 Dec 2026) |
 | 4 | **Manager agent** लगाना (Hermes + DeepSeek): मैं उससे normal बातचीत में काम कहूँगा, वो हर tool और sub-agent को अच्छे, सोचे-समझे prompt देकर चलाएगा — [नीचे देखें](#manager-agent-कैसा-होगा) (budget करीब $10) | बाकी |
-| 5 | एक छोटा test video बनाना | बाकी |
+| 5 | एक छोटा test video बनाना | पहला demo बन गया (20 Dec 2026) |
+| 6 | ऊपर का पूरा तरीक़ा लागू करना — [हर video का तरीक़ा](#हर-video-का-तरीक़ा-manager-agent-इसी-क्रम-से-चलेगा) | बाकी |
 
 ## Manager agent कैसा होगा
 
@@ -78,6 +79,86 @@ HyperFrames, ElevenLabs, Pexels/Pixabay), और **हर एक को सो�
 **सबसे ज़रूरी शर्त: नतीजा robotic या अजीब न लगे।** न आवाज़, न शब्द, न cuts, न captions।
 यही इस agent की सफलता की कसौटी है — "काम हो गया" काफ़ी नहीं, "देखने-सुनने में अच्छा लगा"
 चाहिए। इसीलिए prompt की गुणवत्ता इस कदम का मुख्य काम है, कोई बाद में जोड़ी जाने वाली चीज़ नहीं।
+
+## हर video का तरीक़ा (manager agent इसी क्रम से चलेगा)
+
+हर video इन्हीं कदमों से बनेगी। हर कदम की अपनी file होगी, ताकि काम किसी एक demo पर न
+टिके और हर बार दोहराया जा सके।
+
+### 1. पहले channel देखो, फिर काम शुरू
+हर video से **पहले** YouTube channel का data देखना है (YouTube Data API + Analytics):
+चैनल कैसा चल रहा है, कौन-सी video चली और कौन-सी नहीं, कहाँ लोग छोड़ देते हैं, क्या सुधारना
+है। उसी समझ के हिसाब से विषय, hook, लंबाई और look तय होंगे। यह कदम छोड़ना नहीं है।
+
+### 2. Research और fact-check
+हर दावे का source `sources.json` में लिखा जाए — दावा, link, तारीख़, और कहाँ से लिया।
+**हर दावा कम से कम दो अलग sources से जाँचा जाए** (Wikipedia / Wikidata पहली पसंद)।
+जो दावा दो जगह से पक्का न हो, वो video में नहीं जाएगा।
+
+### 3. Script
+`script.md` में hook, beats और retention के नियम — पहले 3 सेकंड में क्या, हर beat कितनी
+लंबी, कहाँ सवाल छोड़ना है, कहाँ जवाब देना है। Script पहले, visuals बाद में।
+
+### 4. Scene plan (`scene-plan.json`)
+हर video के लिए एक JSON: **कौन-सा शब्द, उस पल कौन-सा visual, और कितनी देर।** यही file
+build script को चलाती है, इसलिए pipeline किसी एक demo (JFK) पर निर्भर नहीं रहती।
+**Manager agent यही file भरता है** — बाकी सब इसी से निकलता है।
+
+### 5. Voice और captions
+ElevenLabs से voice, **with-timestamps** विकल्प के साथ, ताकि captions लिखी हुई script से
+बनें (सुनकर दोबारा पहचानने की ज़रूरत नहीं)। साथ में `.srt` file भी बने — YouTube पर
+चढ़ाने और खोज में आने के लिए।
+
+### 6. Hindi videos
+- Font: **Noto Sans Devanagari** या **Mukta** (दोनों open licence)
+- WhisperX पर **large-v3** model, क्योंकि छोटे model हिंदी पर कमज़ोर हैं
+- **"।" (दंड)** को वाक्य के अंत की तरह संभालना है — captions वहीं टूटें, बीच में नहीं
+
+### 7. Music और SFX
+YouTube Audio Library और Freesound (CC0)। **Narration के नीचे music धीमा** (ducking),
+और पूरी आवाज़ **-14 LUFS** पर — यही YouTube का स्तर है।
+
+### 8. Shorts
+9:16 (**1080x1920**) के अपने templates। Shorts landscape video को काटकर नहीं बनेंगे;
+उनका अपना ढाँचा होगा।
+
+### 9. Credits और cache
+- हर video का `credits.json` — कौन-सा clip, किसका, किस licence पर। यही description में जाएगा।
+- Pixabay/Pexels के search results **24 घंटे cache** (उनकी शर्त भी यही है), ताकि हर build पर
+  दोबारा API न पुकारनी पड़े
+- `gsap` और `d3` repo में रहें, CDN पर निर्भर न रहें — ताकि video सालों बाद भी वैसी ही बने
+
+### 10. Render से पहले quality check
+अपने-आप जाँचा जाए: कहीं **placeholder** तो नहीं रह गया, कहीं **काली screen** तो नहीं,
+कहीं **खामोशी** तो नहीं। कुछ भी मिले तो render रोक दो।
+
+### 11. Thumbnail
+1280x720 template, और **हर बार तीन thumbnail** बनें — A/B test के लिए।
+
+### 12. Publish
+- Upload YouTube Data API से
+- **सही समय पर**: जब चैनल के दर्शक सबसे ज़्यादा online हों (Analytics से तय हो)
+- **मेरी हाँ के बाद ही।** Agent सब बना ले, पर YouTube पर publish तभी हो जब मैं एक बार
+  देखकर हाँ कह दूँ। बिना मेरी हाँ के कुछ भी live नहीं जाएगा।
+
+### 13. ख़र्च का हिसाब (`cost.json`)
+हर video में कितना लगा, लिखा जाए: ElevenLabs के credits और DeepSeek का पैसा (tokens और
+डॉलर दोनों)। साथ में अब तक का कुल जोड़, ताकि **करीब $10 का budget चुपचाप न निकल जाए**।
+Budget के पास पहुँचते ही मुझे बताया जाए।
+
+### 14. सीख (`learnings.md`)
+हर video के बाद लिखा जाए: क्या चला, क्या नहीं, views और retention क्या रहे, अगली बार क्या
+बदलना है। अगली video इसी file को पढ़कर शुरू हो।
+
+## दो पक्के नियम
+
+**हर channel का look अलग हो, और हर video के visuals अलग हों।** एक ही template पर दोहराई
+हुई videos को YouTube "दोहराया हुआ content" मान सकता है और कमाई बंद हो सकती है। इसलिए
+हर channel का अपना रंग, font और ढाँचा; और हर video में visuals बदलें — यह सुविधा की बात
+नहीं, कमाई बचाने की शर्त है।
+
+**कुछ भी robotic न लगे।** न आवाज़, न captions, न cuts। "काम हो गया" काफ़ी नहीं —
+"देखने-सुनने में अच्छा लगा" चाहिए।
 
 ## Keys और passwords
 

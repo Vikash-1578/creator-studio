@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPO = ROOT / "data" / "countries-110m.json"
-TAIL = 1.6
+TAIL = 3.0   # closing card को पढ़ने लायक देर तक टिकना है
 
 # globe एक बार में यहीं आकर रुकता है: USA
 FOCUS = (-98.0, 39.0)
@@ -49,7 +49,7 @@ def _download(url: str, dest: pathlib_Path) -> bool:
         return False
 
 
-def fetch_pexels_broll(key: str, query: str, dest):
+def fetch_pexels_broll(key: str, query: str, dest, skip: int = 0):
     """Pexels से एक landscape clip. लौटाता है (file, credit) या (None, reason)."""
     url = ("https://api.pexels.com/videos/search?per_page=5&orientation=landscape"
            "&size=medium&query=" + urllib.parse.quote(query))
@@ -62,7 +62,9 @@ def fetch_pexels_broll(key: str, query: str, dest):
     vids = data.get("videos") or []
     if not vids:
         return None, f"Pexels has no clip for {query!r}"
-    v = vids[0]
+    if skip >= len(vids):
+        return None, f"Pexels: {skip + 1}वाँ clip नहीं है"
+    v = vids[skip]
     files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 1280]
     if not files:
         return None, "Pexels: no clip at 1280px or wider"
@@ -72,7 +74,7 @@ def fetch_pexels_broll(key: str, query: str, dest):
     return dest, f"B-roll: {v.get('user', {}).get('name', 'unknown')} / Pexels"
 
 
-def fetch_pixabay_broll(key: str, query: str, dest):
+def fetch_pixabay_broll(key: str, query: str, dest, skip: int = 0):
     """Pixabay से एक landscape clip. लौटाता है (file, credit) या (None, reason)."""
     url = ("https://pixabay.com/api/videos/?per_page=10&video_type=film"
            f"&key={urllib.parse.quote(key)}&q={urllib.parse.quote(query)}")
@@ -85,6 +87,9 @@ def fetch_pixabay_broll(key: str, query: str, dest):
     hits = data.get("hits") or []
     if not hits:
         return None, f"Pixabay has no clip for {query!r}"
+    hits = hits[skip:]
+    if not hits:
+        return None, f"Pixabay: {skip + 1}वाँ clip नहीं है"
     best = None
     for h in hits:  # चौड़ाई >= 1280 वाला सबसे छोटा variant
         for name in ("medium", "large", "small"):
@@ -100,6 +105,19 @@ def fetch_pixabay_broll(key: str, query: str, dest):
     return dest, f"B-roll: {h.get('user', 'unknown')} / Pixabay"
 
 
+def mean_luma(path) -> float:
+    """clip की औसत चमक (0-255). काली या लगभग-काली footage पकड़ने के लिए."""
+    # metadata=print log पर INFO स्तर पर लिखता है, जिसे -v error दबा देता है;
+    # file=- उसे सीधे stdout पर भेजता है, इसलिए यह भरोसेमंद है.
+    r = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-vf",
+         "scale=64:36,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
+         "-f", "null", "-"], capture_output=True, text=True)
+    vals = [float(l.split("=")[-1]) for l in r.stdout.splitlines()
+            if "YAVG" in l and "=" in l]
+    return sum(vals) / len(vals) if vals else -1.0
+
+
 def fit_broll(src, dest, seconds: float, w: int = 1680, h: int = 1080) -> bool:
     """clip को ठीक उतने सेकंड, सही frame और बिना आवाज़ का बना देता है.
     छोटा हो तो loop; बड़ा हो तो काट देता है - ताकि render में कभी काला न पड़े."""
@@ -109,6 +127,7 @@ def fit_broll(src, dest, seconds: float, w: int = 1680, h: int = 1080) -> bool:
         "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,"
                f"crop={w}:{h},fps=30",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        "-g", "30", "-keyint_min", "30",   # घने keyframes: Studio में seeking तेज़
         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dest)])
     return r.returncode == 0 and dest.is_file()
 
@@ -121,7 +140,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("words"); ap.add_argument("audio")
     ap.add_argument("-o", "--out", required=True)
-    ap.add_argument("--broll-query", default="earth from space")
+    ap.add_argument("--broll-query", default="crowd people walking street")
+    ap.add_argument("--min-luma", type=float, default=38.0,
+                    help="इससे ज़्यादा काली clip रद्द (0-255 औसत चमक)")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
 
@@ -167,15 +188,21 @@ def main() -> int:
         k = keyof(name)
         if not k:
             notes.append(f"{name} खाली है"); continue
-        got, msg = fn(k, a.broll_query, raw)
-        if not got:
-            notes.append(msg); continue
-        need = round(total - T_AMER + 0.2, 2)
-        if fit_broll(raw, out / "assets" / "broll.mp4", need):
+        need = round(total + 0.3, 2)
+        for attempt in range(3):     # एक काली clip चुपचाप न घुसे
+            got, msg = fn(k, a.broll_query, raw, skip=attempt)
+            if not got:
+                notes.append(msg); break
+            if not fit_broll(raw, out / "assets" / "broll.mp4", need):
+                notes.append(f"{name}: ffmpeg clip को ढाल नहीं सका"); break
+            luma = mean_luma(out / "assets" / "broll.mp4")
+            if luma >= 0 and luma < a.min_luma:
+                notes.append(f"{name}: clip #{attempt + 1} बहुत काली (luma {luma:.0f} "
+                             f"< {a.min_luma:.0f}) — अगली देखता हूँ")
+                continue
             broll, credit = "broll.mp4", msg
-            notes.append(f"{name}: ठीक {need}s में ढाला")
-        else:
-            notes.append(f"{name}: ffmpeg clip को ढाल नहीं सका")
+            notes.append(f"{name}: clip #{attempt + 1}, {need}s, luma {luma:.0f}")
+            break
         break
     try:
         raw.unlink(missing_ok=True)
@@ -192,9 +219,10 @@ def main() -> int:
     topo = json.dumps(json.loads(TOPO.read_text(encoding="utf-8")), separators=(",", ":"))
 
 
-    broll_html = ((f'<video id="broll" src="assets/{broll}" muted '
-                   f'data-start="{T_AMER}" data-duration="{round(total - T_AMER + 0.2, 2)}">'
-                   f'</video>') if broll else
+    # #scene-main अब untimed wrapper है, इसलिए video अपना data-start रख सकता है
+    # (दो timed elements का घोंसला lint तोड़ता था). clip पूरी film जितना लंबा है.
+    broll_html = ((f'<video id="broll" src="assets/{broll}" muted data-layout-allow-overflow '
+                   f'data-start="0" data-duration="{total}"></video>') if broll else
                   '<div id="broll-ph"><div class="ph-ic">'
                   '<svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" '
                   'stroke-width="1.6"><path d="m22 8-6 4 6 4V8Z"/>'
