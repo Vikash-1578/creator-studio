@@ -15,7 +15,11 @@ from datetime import date, datetime, timezone
 sys.stdout.reconfigure(encoding="utf-8")
 
 API = "https://api.elevenlabs.io/v1/text-to-speech"
-MODEL = "eleven_multilingual_v2"
+MODEL = "eleven_v4"          # सबसे भावपूर्ण. script के frontmatter से बदला जा सकता है.
+# आवाज़ के निशान: बोले नहीं जाते, सिर्फ़ लय और भाव तय करते हैं. [pause] असली चुप्पी
+# बनाता है, बाकी सिर्फ़ अंदाज़ बदलते हैं. ये alignment में अक्षरों की तरह आते तो हैं,
+# पर लगभग शून्य समय लेकर — इसलिए captions बनाते समय इन्हें छाँट देना पड़ता है.
+TAG = re.compile(r"\[[a-z][a-z ]{0,18}\]")
 # मिज़ाज -> आवाज़. style guide के "आवाज़ का tone" से मेल खाती हैं.
 VOICES = {
     "warm storyteller":   ("JBFqnCBsd6RMkjVDRZzb", "George"),
@@ -120,10 +124,27 @@ def loudnorm(path, target=-14.0, tp=-1.5, lra=11.0):
 
 
 def words_from_alignment(al, offset):
-    """अक्षरों के समय को शब्दों में बाँधो."""
-    ch = al.get("characters", [])
-    st = al.get("character_start_times_seconds", [])
-    en = al.get("character_end_times_seconds", [])
+    """अक्षरों के समय को शब्दों में बाँधो, आवाज़ के निशान छोड़कर.
+
+    [pause] जैसे निशान alignment में अक्षरों की तरह आते हैं पर बोले नहीं जाते.
+    अगर वे captions में चले गए तो screen पर "[pause]" लिखा दिखेगा — इसलिए यहीं
+    छाँट दिए जाते हैं. [pause] का समय अपने-आप शब्दों के बीच की चुप्पी बन जाता है.
+    """
+    ch = list(al.get("characters", []))
+    st = list(al.get("character_start_times_seconds", []))
+    en = list(al.get("character_end_times_seconds", []))
+    keep = [True] * len(ch)
+    for m in TAG.finditer("".join(ch)):
+        a, b = m.span()
+        spoken = en[b - 1] - st[a]
+        if spoken > 0.9 and m.group(0) != "[pause]":
+            print(f"  चेतावनी: {m.group(0)} शायद बोला गया ({spoken:.2f}s) — "
+                  f"इसे script से हटाओ")
+        for i in range(a, b):
+            keep[i] = False
+    ch = [c for c, k in zip(ch, keep) if k]
+    st = [v for v, k in zip(st, keep) if k]
+    en = [v for v, k in zip(en, keep) if k]
     words, cur, s = [], "", None
     for i, c in enumerate(ch):
         if c.isspace():
@@ -217,7 +238,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     tmp = os.path.join(a.out, "_tts")
     os.makedirs(tmp, exist_ok=True)
-    settings = {"stability": 0.50, "similarity_boost": 0.75, "style": 0.20,
+    settings = {"stability": 0.35, "similarity_boost": 0.75, "style": 0.45,
                 "use_speaker_boost": True}
 
     words, offset, wavs = [], 0.0, []

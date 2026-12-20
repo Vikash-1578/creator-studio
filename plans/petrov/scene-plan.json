@@ -10,122 +10,10 @@
     "minutes.",
     "missile",
     "launch.",
-    "false",
     "sun,",
     "war.",
     "nothing.",
     "race."
-  ],
-  "beats": [
-    {
-      "at": "The screen said",
-      "query": "control room monitors screens operator",
-      "query_alt": [
-        "computer screen data dark",
-        "server room lights night"
-      ]
-    },
-    {
-      "at": "He had five minutes",
-      "query": "clock second hand ticking macro"
-    },
-    {
-      "at": "Twenty-sixth of September",
-      "query": "cold war military bunker corridor",
-      "label": "The night the computer lied",
-      "sub": "Soviet early-warning command centre · 26 September 1983"
-    },
-    {
-      "at": "An engineer, not a career",
-      "query": "vintage control panel switches dials",
-      "query_alt": [
-        "engineer technician machine panel",
-        "old machine buttons close up"
-      ]
-    },
-    {
-      "at": "Shortly after midnight",
-      "query": "satellite orbiting earth night"
-    },
-    {
-      "at": "One intercontinental missile",
-      "query": "rocket liftoff flames launch",
-      "stamp": "LAUNCH DETECTED",
-      "stamp_at": "left:200px;top:300px",
-      "query_alt": [
-        "space shuttle launch smoke",
-        "rocket engine fire night",
-        "missile launch trail sky"
-      ]
-    },
-    {
-      "at": "Petrov does not report it",
-      "query": "old telephone handset desk",
-      "stamp": "NO REPORT",
-      "stamp_at": "left:200px;top:300px"
-    },
-    {
-      "at": "Not because he was certain",
-      "query": "cigarette smoke light beam dark",
-      "query_alt": [
-        "dust particles sunlight dark room",
-        "smoke swirling black background"
-      ]
-    },
-    {
-      "at": "The satellite system was new",
-      "query": "radio telescope dish night sky",
-      "query_alt": [
-        "antenna tower sky clouds",
-        "satellite dish stars night"
-      ]
-    },
-    {
-      "at": "If you want more files",
-      "query": "archive folders documents shelf"
-    },
-    {
-      "at": "But here is where it turns",
-      "query": "clouds aerial view above sunlight"
-    },
-    {
-      "at": "The satellites had caught sunlight",
-      "query": "sunlight clouds sunrise aerial",
-      "stamp": "FALSE ALARM",
-      "stamp_at": "left:200px;top:300px"
-    },
-    {
-      "at": "Petrov was right",
-      "query": "dark tunnel lights",
-      "query_alt": [
-        "underground tunnel light",
-        "corridor lights dark",
-        "concrete stairs dark"
-      ]
-    },
-    {
-      "at": "And he told no one",
-      "query": "rain window night",
-      "label": "He told no one",
-      "sub": "Not the press · not his friends · not his wife",
-      "query_alt": [
-        "raindrops glass window",
-        "snow falling window",
-        "curtain wind window"
-      ]
-    },
-    {
-      "at": "The world only found out",
-      "query": "old typewriter paper typing",
-      "query_alt": [
-        "printing press machine paper",
-        "typewriter keys close up"
-      ]
-    },
-    {
-      "at": "When Petrov died",
-      "query": "candle flame dark memorial"
-    }
   ],
   "turns": [
     {
@@ -138,15 +26,372 @@
     }
   ],
   "callout": {
-    "at": "One intercontinental missile",
+    "at": "Then four more",
     "cap": "Exhibit · Oko satellite view",
     "chip": "UNITED STATES",
-    "until": "Not because he was certain"
+    "until": "Petrov does not"
   },
   "routes_at": "Then four more",
   "close": {
     "src": "Archive · 1983 Soviet nuclear false alarm",
     "line": "the entire human race"
   },
-  "_note": "vo.wav बड़ी है इसलिए git में नहीं; दोबारा चाहिए तो scripts/voiceover.py चलाओ. words.json यहाँ रहती है ताकि यह दिखे कि किस शब्द पर क्या दिखाया गया."
+  "beats": [
+    {
+      "at": "The screen said",
+      "query": "control room monitors screens operator",
+      "query_alt": [
+        "computer screen data dark"
+      ]
+    },
+    {
+      "at": "He decided it",
+      "query": "dark room single desk lamp",
+      "query_alt": [
+        "shadow wall night room"
+      ]
+    },
+    {
+      "at": "Five minutes",
+      "query": "clock second hand ticking macro",
+      "query_alt": [
+        "wristwatch dial close up"
+      ]
+    },
+    {
+      "at": "Above him sat men",
+      "query": "empty conference hall chairs",
+      "query_alt": [
+        "long table dark room"
+      ]
+    },
+    {
+      "at": "the Soviet Union had",
+      "query": "soviet flag wind red",
+      "query_alt": [
+        "kremlin moscow night"
+      ]
+    },
+    {
+      "at": "for fifteen years",
+      "query": "locked metal cabinet archive",
+      "query_alt": [
+        "padlock chain rust"
+      ]
+    },
+    {
+      "at": "Twenty-sixth of September",
+      "query": "old calendar pages turning",
+      "query_alt": [
+        "desk calendar paper close"
+      ]
+    },
+    {
+      "at": "A bunker outside Moscow",
+      "query": "cold war military bunker corridor",
+      "query_alt": [
+        "concrete tunnel underground"
+      ]
+    },
+    {
+      "at": "The duty officer",
+      "query": "vintage control panel switches dials",
+      "query_alt": [
+        "analog instrument gauges"
+      ]
+    },
+    {
+      "at": "Lieutenant Colonel Stanislav Petrov",
+      "query": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Stanislaw-jewgrafowitsch-petrow-2016.jpg",
+        "author": "Queery-54",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Stanislaw-jewgrafowitsch-petrow-2016.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    {
+      "at": "An engineer",
+      "query": "engineer hands technical drawing",
+      "query_alt": [
+        "blueprint drafting desk"
+      ]
+    },
+    {
+      "at": "watch the satellites",
+      "query": "satellite orbit earth space",
+      "query_alt": [
+        "spacecraft solar panels"
+      ]
+    },
+    {
+      "at": "If they see",
+      "query": "radio telescope dish sky",
+      "query_alt": [
+        "antenna rotating night"
+      ]
+    },
+    {
+      "at": "The decision to fire",
+      "query": "red telephone handset desk",
+      "query_alt": [
+        "rotary phone dark"
+      ]
+    },
+    {
+      "at": "Shortly after midnight",
+      "query": "clock midnight dark hands",
+      "query_alt": [
+        "night sky stars time"
+      ]
+    },
+    {
+      "at": "the system screams",
+      "query": "red warning light flashing",
+      "query_alt": [
+        "alarm lamp siren dark"
+      ]
+    },
+    {
+      "at": "One intercontinental missile",
+      "query": "rocket liftoff flames launch",
+      "query_alt": [
+        "space shuttle launch smoke"
+      ]
+    },
+    {
+      "at": "Then four more",
+      "query": "missile silo rockets row",
+      "query_alt": [
+        "launch pad night fire"
+      ]
+    },
+    {
+      "at": "Petrov does not",
+      "query": "hand reaching telephone hesitate",
+      "query_alt": [
+        "empty chair control room"
+      ]
+    },
+    {
+      "at": "Not because he was certain",
+      "query": "man silhouette window thinking",
+      "query_alt": [
+        "dark corridor light end"
+      ]
+    },
+    {
+      "at": "It was arithmetic",
+      "query": "handwritten numbers paper pencil",
+      "query_alt": [
+        "mathematics equations blackboard"
+      ]
+    },
+    {
+      "at": "an American first",
+      "query": "nuclear missile silo field",
+      "query_alt": [
+        "warhead weapon military"
+      ]
+    },
+    {
+      "at": "Not five",
+      "query": "empty night sky stars",
+      "query_alt": [
+        "dark clouds moon"
+      ]
+    },
+    {
+      "at": "The satellite system was new",
+      "query": "technician assembling satellite lab",
+      "query_alt": [
+        "spacecraft clean room engineers"
+      ]
+    },
+    {
+      "at": "30 layers",
+      "query": "stack of paper documents",
+      "query_alt": [
+        "files pile desk office"
+      ]
+    },
+    {
+      "at": "the ground radar",
+      "query": "radar screen sweep green",
+      "query_alt": [
+        "sonar display scope"
+      ]
+    },
+    {
+      "at": "saw nothing at all",
+      "query": "blank empty screen static",
+      "query_alt": [
+        "dark monitor off"
+      ]
+    },
+    {
+      "at": "If you want more files",
+      "query": "archive shelves folders hand",
+      "query_alt": [
+        "library records boxes"
+      ]
+    },
+    {
+      "at": "But here is where it turns",
+      "query": "clouds from above aerial",
+      "query_alt": [
+        "cloud layer sky plane"
+      ]
+    },
+    {
+      "at": "The machine was not broken",
+      "query": "circuit board electronics macro",
+      "query_alt": [
+        "computer hardware vintage"
+      ]
+    },
+    {
+      "at": "caught sunlight",
+      "query": "sun rays through clouds",
+      "query_alt": [
+        "sunrise above cloud layer"
+      ]
+    },
+    {
+      "at": "over North Dakota",
+      "query": "aerial farmland plains fields",
+      "query_alt": [
+        "wheat field wind sky"
+      ]
+    },
+    {
+      "at": "saw the sun",
+      "query": "sun flare bright horizon",
+      "query_alt": [
+        "lens flare sunlight sky"
+      ]
+    },
+    {
+      "at": "Petrov was right",
+      "query": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Stanislaw-jewgrafowitsch-petrow-2016-2.jpg",
+        "author": "Queery-54",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Stanislaw-jewgrafowitsch-petrow-2016-2.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    {
+      "at": "He was questioned",
+      "query": "empty interrogation room chair",
+      "query_alt": [
+        "bare room table light"
+      ]
+    },
+    {
+      "at": "No medal",
+      "query": "military uniform jacket close",
+      "query_alt": [
+        "empty display case glass"
+      ]
+    },
+    {
+      "at": "the war diary",
+      "query": "handwriting pen logbook paper",
+      "query_alt": [
+        "typewriter page close"
+      ]
+    },
+    {
+      "at": "was moved to a quieter post",
+      "query": "empty office desk window",
+      "query_alt": [
+        "abandoned room dust light"
+      ]
+    },
+    {
+      "at": "Suffered a nervous breakdown",
+      "query": "rain on window night",
+      "query_alt": [
+        "water drops glass dark"
+      ]
+    },
+    {
+      "at": "So he was not",
+      "query": "door closing dark hallway",
+      "query_alt": [
+        "corridor shadow door"
+      ]
+    },
+    {
+      "at": "And he told no one",
+      "query": "lone silhouette walking tunnel",
+      "query_alt": [
+        "man alone dark street"
+      ]
+    },
+    {
+      "at": "Not his wife",
+      "query": "two empty chairs room",
+      "query_alt": [
+        "wedding ring table close"
+      ]
+    },
+    {
+      "at": "Raisa never knew",
+      "query": "kitchen window morning light",
+      "query_alt": [
+        "home interior quiet room"
+      ]
+    },
+    {
+      "at": "He told her",
+      "query": "candle flame dark room",
+      "query_alt": [
+        "single candle burning"
+      ]
+    },
+    {
+      "at": "in 1998",
+      "query": "old book pages turning",
+      "query_alt": [
+        "newspaper print press"
+      ]
+    },
+    {
+      "at": "When Petrov died in 2017",
+      "query": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Stanislav_Petrov_memorial_stone.jpg/1280px-Stanislav_Petrov_memorial_stone.jpg",
+        "author": "Brandmeister (Togrul Safarov)",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Stanislav_Petrov_memorial_stone.jpg",
+        "source": "Wikimedia Commons"
+      }
+    },
+    {
+      "at": "the entire human race",
+      "query": "earth from space planet",
+      "query_alt": [
+        "globe stars space view"
+      ]
+    },
+    {
+      "at": "Five minutes. One screen",
+      "query": "computer monitor glow dark",
+      "query_alt": [
+        "screen pixels close macro"
+      ]
+    },
+    {
+      "at": "What would you have done",
+      "query": "dark empty room light",
+      "query_alt": [
+        "shadow silhouette quiet"
+      ]
+    }
+  ],
+  "_note": "vo.wav बड़ी है इसलिए git में नहीं; दोबारा चाहिए तो scripts/voiceover.py चलाओ. असली आदमी का नाम आने पर beat में \"image\" होता है — खुली licence वाली तस्वीर, credit credits.json में."
 }

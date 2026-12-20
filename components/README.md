@@ -24,6 +24,9 @@
 
 | frame की जाँच | हर beat का frame बोले गए शब्दों से मिलाकर देखा जाता है; tags पर भरोसा नहीं | `scripts/check_frames.py` | The night the computer lied |
 
+| फ़ाइल में चिपकी फ़ोटो | असली आदमी की तस्वीर — पीछे धुँधली परत, बीच में फ़ोटो, बहुत धीमा zoom | `still()` in `scripts/build_dossier_video.py` | The night the computer lied |
+| लय के निशान | script में `[pause]`/`[slow]`; बोले नहीं जाते, captions से हटते हैं | `scripts/voiceover.py` | The night the computer lied |
+
 ## नया जोड़ते समय
 
 1. पहले उसे video में बनाओ और चलाकर देखो

@@ -9,7 +9,7 @@ scene-plan.json + word timestamps + audio  ->  Veriova "खुली फ़ा�
 Style docs/veriova-style-guide.md से आता है, और उसका असली रूप styles/veriova.css है —
 वही inline होकर composition में जाता है, इसलिए guide और video कभी अलग नहीं होते.
 """
-import argparse, html, json, os, shutil, subprocess, sys
+import argparse, html, json, os, re, shutil, subprocess, sys
 import urllib.parse, urllib.request
 from pathlib import Path
 
@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOPO = ROOT / "data" / "countries-110m.json"
 STYLE = ROOT / "styles" / "veriova.css"
 TMPL = ROOT / "templates" / "dossier" / "index.html.tmpl"
+FPS = 25             # render की frame दर; still clips इसी पर बनती हैं
 LEAD = 0.30          # clip अपने beat से इतना पहले आना शुरू होती है (cross-dissolve)
 FOCUS = (-98.0, 39.0)
 ROUTES = [("London", -0.13, 51.51), ("Mexico City", -99.13, 19.43),
@@ -172,6 +173,46 @@ def pixabay(key, query, dest, skip=0, used=()):
     return None, f"Pixabay: nothing on-topic for {query!r}"
 
 
+def pathlib_suffix(url):
+    """तस्वीर के पते से उसका extension, वरना .jpg."""
+    tail = url.split("?")[0].rsplit("/", 1)[-1]
+    ext = ("." + tail.rsplit(".", 1)[-1].lower()) if "." in tail else ""
+    return ext if ext in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
+
+
+def still(url, dest, seconds):
+    """एक तस्वीर से clip बनाओ — फ़ाइल में लगी फ़ोटो की तरह.
+
+    जब script में किसी असली आदमी का नाम आता है, तो stock footage से काम नहीं
+    चलता: दर्शक उसी का चेहरा चाहता है. ऐसी तस्वीरें Wikimedia Commons से आती
+    हैं, खुली licence वाली, और credit credits.json में दर्ज होता है.
+
+    छोटी तस्वीर को खींचकर पूरी screen पर डालने से वह धुंधली लगती है. इसलिए पीछे
+    उसी तस्वीर की धुँधली, दबी हुई परत और बीच में असली तस्वीर — जैसे किसी ने
+    फ़ाइल में फ़ोटो चिपका दी हो. साथ में बहुत धीमा zoom, ताकि frame मरा हुआ न लगे.
+    """
+    # raw एक फ़ाइल है, folder नहीं — इसलिए तस्वीर clip के बग़ल में उतारी जाती है
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    src = dest.with_name(dest.stem + "_src" + pathlib_suffix(url))
+    if not src.is_file():
+        _download(url, src)
+    frames = max(2, int(round(seconds * FPS)))
+    vf = (
+        "[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+        "gblur=sigma=30,eq=brightness=-0.16:saturation=0.5[bg];"
+        "[0:v]scale=-2:840:flags=lanczos,pad=iw+16:ih+16:8:8:color=0xE8E0CE[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+        f"zoompan=z='min(zoom+0.00035,1.06)':d={frames}:"
+        "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=" + str(FPS) +
+        ",format=yuv420p"
+    )
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(src),
+                    "-t", f"{seconds:.3f}", "-filter_complex", vf,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                    "-an", str(dest)], check=True)
+    return dest.is_file()
+
+
 def mean_luma(path):
     """औसत चमक 0-255. metadata=print INFO पर लिखता है, इसलिए file=- से stdout पर लेते हैं."""
     r = subprocess.run(
@@ -288,6 +329,21 @@ def main():
                              f"-- credit पाने के लिए इसे --force से बिना --reuse-clips बनाओ")
             continue
         b["has"] = False
+        # असली आदमी का नाम लिया जा रहा हो तो stock footage नहीं चलती — वहाँ
+        # beat में "image" होता है, खुली licence वाली तस्वीर का सीधा पता.
+        img = b.get("image")
+        if img:
+            if still(img["url"], dest, want):
+                b["has"] = True
+                meta = {"beat": i, "source": img.get("source", "Wikimedia Commons"),
+                        "author": img.get("author", "?"), "licence": img.get("licence", "?"),
+                        "page": img.get("page", img["url"]), "file": dest.name,
+                        "query": "(तस्वीर)"}
+                credits.append(meta)
+                notes.append(f"beat {i}: तस्वीर — {meta['author']} / {meta['licence']}")
+            else:
+                notes.append(f"beat {i}: तस्वीर नहीं बनी")
+            continue
         tries = [b["query"]] + list(b.get("query_alt", []))
         for name, fn in sources:
             k = keyof(name)

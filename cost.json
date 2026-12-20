@@ -4,29 +4,20 @@
     {
       "video": "The night the computer lied",
       "date": "2026-12-20",
-      "generated_at": "2026-12-20T14:52:47+00:00",
+      "generated_at": "2026-12-20T16:36:39+00:00",
       "elevenlabs": {
-        "characters": 2330,
+        "characters": 2508,
         "requests": 2,
-        "model": "eleven_multilingual_v2",
+        "model": "eleven_v4",
         "voice": "George",
-        "seconds": 152.09
+        "seconds": 175.44
       },
       "deepseek": {
         "usd": 0.0,
         "note": "अभी इस्तेमाल नहीं हुआ"
-      },
-      "frame_check": {
-        "model": "deepseek/deepseek-v4.1-flash-1214",
-        "frames": 16,
-        "tokens": {
-          "prompt": 10485,
-          "completion": 965
-        },
-        "usd": 0.000749
       }
     }
   ],
-  "total_elevenlabs_characters": 2330,
+  "total_elevenlabs_characters": 2508,
   "total_openrouter_usd": 0.000749
 }

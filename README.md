@@ -118,6 +118,15 @@ ElevenLabs की `with-timestamps` एक ही बार में आवा�
 चलाता है — ElevenLabs की फ़ाइल करीब −24 LUFS पर आती है और बिना इसके दर्शक को हर बार volume
 बढ़ाना पड़ता।
 
+### 3b-2. आवाज़ एक ही सुर में न लगे
+Model **`eleven_v4`** (सबसे भावपूर्ण). script में लय के निशान लगाओ — `[pause]`,
+`[slow]`, `[tense]`, `[whispers]`, `[sad]`। ये बोले नहीं जाते; `voiceover.py`
+इन्हें alignment से छाँटकर captions साफ़ रखती है।
+
+पर model से ज़्यादा फ़र्क़ **लिखाई** से पड़ता है: एक जैसी लंबाई वाले वाक्य एक जैसी लय
+बनाते हैं। एक शब्द का वाक्य पच्चीस शब्द वाले के बग़ल में रखो। नाप: सुर का
+उतार-चढ़ाव 4.25 → 5.57, ठहराव 58 → 76।
+
 ### 3c. हर frame शब्दों से मिलता है या नहीं
 `python scripts/check_frames.py <project> --plan <scene-plan.json>`
 
@@ -131,6 +140,12 @@ OpenRouter से चलती है (`OPENROUTER_API_KEY`)। 16 frames पर
 आधे पैसे से भी कम। Laptop पर कोई बोझ नहीं।
 
 ### 4. Scene plan (`scene-plan.json`)
+एक clip **8 सेकंड से ज़्यादा** screen पर न रहे, औसत **3-5 सेकंड**। 2:30 की video में
+35-50 beats। हर beat का `at` ठीक उसी वाक्यांश पर जहाँ वह बात कही जा रही है।
+
+असली इंसान का नाम आए तो beat में `"image"` दो — खुली licence वाली तस्वीर
+(Wikimedia Commons)। Stock footage वहाँ नहीं चलती। Credit `credits.json` में,
+screen पर कभी नहीं।
 हर video के लिए एक JSON: **कौन-सा शब्द, उस पल कौन-सा visual, और कितनी देर।** यही file
 build script को चलाती है, इसलिए pipeline किसी एक demo (JFK) पर निर्भर नहीं रहती।
 **Manager agent यही file भरता है** — बाकी सब इसी से निकलता है।

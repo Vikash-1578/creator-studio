@@ -10,218 +10,10 @@
     "minutes.",
     "missile",
     "launch.",
-    "false",
     "sun,",
     "war.",
     "nothing.",
     "race."
-  ],
-  "beats": [
-    {
-      "at": "The screen said",
-      "query": "control room monitors screens operator",
-      "query_alt": [
-        "computer screen data dark",
-        "server room lights night"
-      ],
-      "wi": 0,
-      "s": 0.0,
-      "e": 3.692,
-      "vs": 0.0,
-      "vd": 3.992,
-      "has": true
-    },
-    {
-      "at": "He had five minutes",
-      "query": "clock second hand ticking macro",
-      "wi": 10,
-      "s": 3.692,
-      "e": 13.712,
-      "vs": 3.392,
-      "vd": 10.62,
-      "has": true
-    },
-    {
-      "at": "Twenty-sixth of September",
-      "query": "cold war military bunker corridor",
-      "label": "The night the computer lied",
-      "sub": "Soviet early-warning command centre · 26 September 1983",
-      "wi": 38,
-      "s": 13.712,
-      "e": 23.406,
-      "vs": 13.412,
-      "vd": 10.294,
-      "has": true
-    },
-    {
-      "at": "An engineer, not a career",
-      "query": "vintage control panel switches dials",
-      "query_alt": [
-        "engineer technician machine panel",
-        "old machine buttons close up"
-      ],
-      "wi": 59,
-      "s": 23.406,
-      "e": 34.552,
-      "vs": 23.106,
-      "vd": 11.746,
-      "has": true
-    },
-    {
-      "at": "Shortly after midnight",
-      "query": "satellite orbiting earth night",
-      "wi": 90,
-      "s": 34.552,
-      "e": 37.536,
-      "vs": 34.252,
-      "vd": 3.584,
-      "has": true
-    },
-    {
-      "at": "One intercontinental missile",
-      "query": "rocket liftoff flames launch",
-      "stamp": "LAUNCH DETECTED",
-      "stamp_at": "left:200px;top:300px",
-      "query_alt": [
-        "space shuttle launch smoke",
-        "rocket engine fire night",
-        "missile launch trail sky"
-      ],
-      "wi": 96,
-      "s": 37.536,
-      "e": 43.178,
-      "vs": 37.236,
-      "vd": 6.242,
-      "has": true
-    },
-    {
-      "at": "Petrov does not report it",
-      "query": "old telephone handset desk",
-      "stamp": "NO REPORT",
-      "stamp_at": "left:200px;top:300px",
-      "wi": 107,
-      "s": 43.178,
-      "e": 45.256,
-      "vs": 42.878,
-      "vd": 2.678,
-      "has": true
-    },
-    {
-      "at": "Not because he was certain",
-      "query": "cigarette smoke light beam dark",
-      "query_alt": [
-        "dust particles sunlight dark room",
-        "smoke swirling black background"
-      ],
-      "wi": 112,
-      "s": 45.256,
-      "e": 57.981,
-      "vs": 44.956,
-      "vd": 13.325,
-      "has": true
-    },
-    {
-      "at": "The satellite system was new",
-      "query": "radio telescope dish night sky",
-      "query_alt": [
-        "antenna tower sky clouds",
-        "satellite dish stars night"
-      ],
-      "wi": 146,
-      "s": 57.981,
-      "e": 69.208,
-      "vs": 57.681,
-      "vd": 11.827,
-      "has": true
-    },
-    {
-      "at": "If you want more files",
-      "query": "archive folders documents shelf",
-      "wi": 178,
-      "s": 69.208,
-      "e": 76.963,
-      "vs": 68.908,
-      "vd": 8.355,
-      "has": true
-    },
-    {
-      "at": "But here is where it turns",
-      "query": "clouds aerial view above sunlight",
-      "wi": 203,
-      "s": 76.963,
-      "e": 80.528,
-      "vs": 76.663,
-      "vd": 4.165,
-      "has": true
-    },
-    {
-      "at": "The satellites had caught sunlight",
-      "query": "sunlight clouds sunrise aerial",
-      "stamp": "FALSE ALARM",
-      "stamp_at": "left:200px;top:300px",
-      "wi": 214,
-      "s": 80.528,
-      "e": 93.02,
-      "vs": 80.228,
-      "vd": 13.092,
-      "has": true
-    },
-    {
-      "at": "Petrov was right",
-      "query": "dark tunnel lights",
-      "query_alt": [
-        "underground tunnel light",
-        "corridor lights dark",
-        "concrete stairs dark"
-      ],
-      "wi": 250,
-      "s": 93.02,
-      "e": 114.892,
-      "vs": 92.72,
-      "vd": 22.472,
-      "has": true
-    },
-    {
-      "at": "And he told no one",
-      "query": "rain window night",
-      "label": "He told no one",
-      "sub": "Not the press · not his friends · not his wife",
-      "query_alt": [
-        "raindrops glass window",
-        "snow falling window",
-        "curtain wind window"
-      ],
-      "wi": 313,
-      "s": 114.892,
-      "e": 129.312,
-      "vs": 114.592,
-      "vd": 15.02,
-      "has": true
-    },
-    {
-      "at": "The world only found out",
-      "query": "old typewriter paper typing",
-      "query_alt": [
-        "printing press machine paper",
-        "typewriter keys close up"
-      ],
-      "wi": 355,
-      "s": 129.312,
-      "e": 134.455,
-      "vs": 129.012,
-      "vd": 5.743,
-      "has": true
-    },
-    {
-      "at": "When Petrov died",
-      "query": "candle flame dark memorial",
-      "wi": 368,
-      "s": 134.455,
-      "e": 155.49,
-      "vs": 134.155,
-      "vd": 21.335,
-      "has": true
-    }
   ],
   "turns": [
     {
@@ -234,15 +26,666 @@
     }
   ],
   "callout": {
-    "at": "One intercontinental missile",
+    "at": "Then four more",
     "cap": "Exhibit · Oko satellite view",
     "chip": "UNITED STATES",
-    "until": "Not because he was certain"
+    "until": "Petrov does not"
   },
   "routes_at": "Then four more",
   "close": {
     "src": "Archive · 1983 Soviet nuclear false alarm",
     "line": "the entire human race"
   },
-  "_note": "vo.wav बड़ी है इसलिए git में नहीं; दोबारा चाहिए तो scripts/voiceover.py चलाओ. words.json यहाँ रहती है ताकि यह दिखे कि किस शब्द पर क्या दिखाया गया."
+  "beats": [
+    {
+      "at": "The screen said",
+      "query": "control room monitors screens operator",
+      "query_alt": [
+        "computer screen data dark"
+      ],
+      "wi": 0,
+      "s": 0.0,
+      "e": 3.16,
+      "vs": 0.0,
+      "vd": 3.46,
+      "has": true
+    },
+    {
+      "at": "He decided it",
+      "query": "dark room single desk lamp",
+      "query_alt": [
+        "shadow wall night room"
+      ],
+      "wi": 5,
+      "s": 3.16,
+      "e": 5.12,
+      "vs": 2.86,
+      "vd": 2.56,
+      "has": true
+    },
+    {
+      "at": "Five minutes",
+      "query": "clock second hand ticking macro",
+      "query_alt": [
+        "wristwatch dial close up"
+      ],
+      "wi": 10,
+      "s": 5.12,
+      "e": 8.24,
+      "vs": 4.82,
+      "vd": 3.72,
+      "has": true
+    },
+    {
+      "at": "Above him sat men",
+      "query": "empty conference hall chairs",
+      "query_alt": [
+        "long table dark room"
+      ],
+      "wi": 17,
+      "s": 8.24,
+      "e": 10.88,
+      "vs": 7.94,
+      "vd": 3.24,
+      "has": true
+    },
+    {
+      "at": "the Soviet Union had",
+      "query": "soviet flag wind red",
+      "query_alt": [
+        "kremlin moscow night"
+      ],
+      "wi": 26,
+      "s": 10.88,
+      "e": 12.92,
+      "vs": 10.58,
+      "vd": 2.64,
+      "has": true
+    },
+    {
+      "at": "for fifteen years",
+      "query": "locked metal cabinet archive",
+      "query_alt": [
+        "padlock chain rust"
+      ],
+      "wi": 32,
+      "s": 12.92,
+      "e": 17.92,
+      "vs": 12.62,
+      "vd": 5.6,
+      "has": true
+    },
+    {
+      "at": "Twenty-sixth of September",
+      "query": "old calendar pages turning",
+      "query_alt": [
+        "desk calendar paper close"
+      ],
+      "wi": 42,
+      "s": 17.92,
+      "e": 21.2,
+      "vs": 17.62,
+      "vd": 3.88,
+      "has": true
+    },
+    {
+      "at": "A bunker outside Moscow",
+      "query": "cold war military bunker corridor",
+      "query_alt": [
+        "concrete tunnel underground"
+      ],
+      "wi": 46,
+      "s": 21.2,
+      "e": 23.76,
+      "vs": 20.9,
+      "vd": 3.16,
+      "has": true
+    },
+    {
+      "at": "The duty officer",
+      "query": "vintage control panel switches dials",
+      "query_alt": [
+        "analog instrument gauges"
+      ],
+      "wi": 50,
+      "s": 23.76,
+      "e": 28.0,
+      "vs": 23.46,
+      "vd": 4.84,
+      "has": true
+    },
+    {
+      "at": "Lieutenant Colonel Stanislav Petrov",
+      "query": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Stanislaw-jewgrafowitsch-petrow-2016.jpg",
+        "author": "Queery-54",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Stanislaw-jewgrafowitsch-petrow-2016.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "wi": 63,
+      "s": 28.0,
+      "e": 30.56,
+      "vs": 27.7,
+      "vd": 3.16,
+      "has": true
+    },
+    {
+      "at": "An engineer",
+      "query": "engineer hands technical drawing",
+      "query_alt": [
+        "blueprint drafting desk"
+      ],
+      "wi": 67,
+      "s": 30.56,
+      "e": 35.44,
+      "vs": 30.26,
+      "vd": 5.48,
+      "has": true
+    },
+    {
+      "at": "watch the satellites",
+      "query": "satellite orbit earth space",
+      "query_alt": [
+        "spacecraft solar panels"
+      ],
+      "wi": 77,
+      "s": 35.44,
+      "e": 37.04,
+      "vs": 35.14,
+      "vd": 2.2,
+      "has": true
+    },
+    {
+      "at": "If they see",
+      "query": "radio telescope dish sky",
+      "query_alt": [
+        "antenna rotating night"
+      ],
+      "wi": 80,
+      "s": 37.04,
+      "e": 40.24,
+      "vs": 36.74,
+      "vd": 3.8,
+      "has": true
+    },
+    {
+      "at": "The decision to fire",
+      "query": "red telephone handset desk",
+      "query_alt": [
+        "rotary phone dark"
+      ],
+      "wi": 89,
+      "s": 40.24,
+      "e": 43.68,
+      "vs": 39.94,
+      "vd": 4.04,
+      "has": true
+    },
+    {
+      "at": "Shortly after midnight",
+      "query": "clock midnight dark hands",
+      "query_alt": [
+        "night sky stars time"
+      ],
+      "wi": 97,
+      "s": 43.68,
+      "e": 44.8,
+      "vs": 43.38,
+      "vd": 1.72,
+      "has": true
+    },
+    {
+      "at": "the system screams",
+      "query": "red warning light flashing",
+      "query_alt": [
+        "alarm lamp siren dark"
+      ],
+      "wi": 100,
+      "s": 44.8,
+      "e": 46.64,
+      "vs": 44.5,
+      "vd": 2.44,
+      "has": true
+    },
+    {
+      "at": "One intercontinental missile",
+      "query": "rocket liftoff flames launch",
+      "query_alt": [
+        "space shuttle launch smoke"
+      ],
+      "wi": 103,
+      "s": 46.64,
+      "e": 51.38,
+      "vs": 46.34,
+      "vd": 5.34,
+      "has": true
+    },
+    {
+      "at": "Then four more",
+      "query": "missile silo rockets row",
+      "query_alt": [
+        "launch pad night fire"
+      ],
+      "wi": 111,
+      "s": 51.38,
+      "e": 53.04,
+      "vs": 51.08,
+      "vd": 2.26,
+      "has": true
+    },
+    {
+      "at": "Petrov does not",
+      "query": "hand reaching telephone hesitate",
+      "query_alt": [
+        "empty chair control room"
+      ],
+      "wi": 114,
+      "s": 53.04,
+      "e": 55.44,
+      "vs": 52.74,
+      "vd": 3.0,
+      "has": true
+    },
+    {
+      "at": "Not because he was certain",
+      "query": "man silhouette window thinking",
+      "query_alt": [
+        "dark corridor light end"
+      ],
+      "wi": 119,
+      "s": 55.44,
+      "e": 60.8,
+      "vs": 55.14,
+      "vd": 5.96,
+      "has": true
+    },
+    {
+      "at": "It was arithmetic",
+      "query": "handwritten numbers paper pencil",
+      "query_alt": [
+        "mathematics equations blackboard"
+      ],
+      "wi": 133,
+      "s": 60.8,
+      "e": 63.12,
+      "vs": 60.5,
+      "vd": 2.92,
+      "has": true
+    },
+    {
+      "at": "an American first",
+      "query": "nuclear missile silo field",
+      "query_alt": [
+        "warhead weapon military"
+      ],
+      "wi": 141,
+      "s": 63.12,
+      "e": 68.26,
+      "vs": 62.82,
+      "vd": 5.74,
+      "has": true
+    },
+    {
+      "at": "Not five",
+      "query": "empty night sky stars",
+      "query_alt": [
+        "dark clouds moon"
+      ],
+      "wi": 152,
+      "s": 68.26,
+      "e": 69.44,
+      "vs": 67.96,
+      "vd": 1.78,
+      "has": true
+    },
+    {
+      "at": "The satellite system was new",
+      "query": "technician assembling satellite lab",
+      "query_alt": [
+        "spacecraft clean room engineers"
+      ],
+      "wi": 154,
+      "s": 69.44,
+      "e": 72.96,
+      "vs": 69.14,
+      "vd": 4.12,
+      "has": true
+    },
+    {
+      "at": "30 layers",
+      "query": "stack of paper documents",
+      "query_alt": [
+        "files pile desk office"
+      ],
+      "wi": 165,
+      "s": 72.96,
+      "e": 76.52,
+      "vs": 72.66,
+      "vd": 4.16,
+      "has": true
+    },
+    {
+      "at": "the ground radar",
+      "query": "radar screen sweep green",
+      "query_alt": [
+        "sonar display scope"
+      ],
+      "wi": 174,
+      "s": 76.52,
+      "e": 79.2,
+      "vs": 76.22,
+      "vd": 3.28,
+      "has": true
+    },
+    {
+      "at": "saw nothing at all",
+      "query": "blank empty screen static",
+      "query_alt": [
+        "dark monitor off"
+      ],
+      "wi": 184,
+      "s": 79.2,
+      "e": 81.04,
+      "vs": 78.9,
+      "vd": 2.44,
+      "has": true
+    },
+    {
+      "at": "If you want more files",
+      "query": "archive shelves folders hand",
+      "query_alt": [
+        "library records boxes"
+      ],
+      "wi": 188,
+      "s": 81.04,
+      "e": 89.2,
+      "vs": 80.74,
+      "vd": 8.76,
+      "has": true
+    },
+    {
+      "at": "But here is where it turns",
+      "query": "clouds from above aerial",
+      "query_alt": [
+        "cloud layer sky plane"
+      ],
+      "wi": 211,
+      "s": 89.2,
+      "e": 91.28,
+      "vs": 88.9,
+      "vd": 2.68,
+      "has": true
+    },
+    {
+      "at": "The machine was not broken",
+      "query": "circuit board electronics macro",
+      "query_alt": [
+        "computer hardware vintage"
+      ],
+      "wi": 217,
+      "s": 91.28,
+      "e": 94.28,
+      "vs": 90.98,
+      "vd": 3.6,
+      "has": true
+    },
+    {
+      "at": "caught sunlight",
+      "query": "sun rays through clouds",
+      "query_alt": [
+        "sunrise above cloud layer"
+      ],
+      "wi": 225,
+      "s": 94.28,
+      "e": 97.36,
+      "vs": 93.98,
+      "vd": 3.68,
+      "has": true
+    },
+    {
+      "at": "over North Dakota",
+      "query": "aerial farmland plains fields",
+      "query_alt": [
+        "wheat field wind sky"
+      ],
+      "wi": 232,
+      "s": 97.36,
+      "e": 103.92,
+      "vs": 97.06,
+      "vd": 7.16,
+      "has": true
+    },
+    {
+      "at": "saw the sun",
+      "query": "sun flare bright horizon",
+      "query_alt": [
+        "lens flare sunlight sky"
+      ],
+      "wi": 252,
+      "s": 103.92,
+      "e": 106.32,
+      "vs": 103.62,
+      "vd": 3.0,
+      "has": true
+    },
+    {
+      "at": "Petrov was right",
+      "query": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Stanislaw-jewgrafowitsch-petrow-2016-2.jpg",
+        "author": "Queery-54",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Stanislaw-jewgrafowitsch-petrow-2016-2.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "wi": 259,
+      "s": 106.32,
+      "e": 108.0,
+      "vs": 106.02,
+      "vd": 2.28,
+      "has": true
+    },
+    {
+      "at": "He was questioned",
+      "query": "empty interrogation room chair",
+      "query_alt": [
+        "bare room table light"
+      ],
+      "wi": 262,
+      "s": 108.0,
+      "e": 112.56,
+      "vs": 107.7,
+      "vd": 5.16,
+      "has": true
+    },
+    {
+      "at": "No medal",
+      "query": "military uniform jacket close",
+      "query_alt": [
+        "empty display case glass"
+      ],
+      "wi": 270,
+      "s": 112.56,
+      "e": 117.44,
+      "vs": 112.26,
+      "vd": 5.48,
+      "has": true
+    },
+    {
+      "at": "the war diary",
+      "query": "handwriting pen logbook paper",
+      "query_alt": [
+        "typewriter page close"
+      ],
+      "wi": 284,
+      "s": 117.44,
+      "e": 119.04,
+      "vs": 117.14,
+      "vd": 2.2,
+      "has": true
+    },
+    {
+      "at": "was moved to a quieter post",
+      "query": "empty office desk window",
+      "query_alt": [
+        "abandoned room dust light"
+      ],
+      "wi": 288,
+      "s": 119.04,
+      "e": 123.04,
+      "vs": 118.74,
+      "vd": 4.6,
+      "has": true
+    },
+    {
+      "at": "Suffered a nervous breakdown",
+      "query": "rain on window night",
+      "query_alt": [
+        "water drops glass dark"
+      ],
+      "wi": 297,
+      "s": 123.04,
+      "e": 130.8,
+      "vs": 122.74,
+      "vd": 8.36,
+      "has": true
+    },
+    {
+      "at": "So he was not",
+      "query": "door closing dark hallway",
+      "query_alt": [
+        "corridor shadow door"
+      ],
+      "wi": 318,
+      "s": 130.8,
+      "e": 132.4,
+      "vs": 130.5,
+      "vd": 2.2,
+      "has": true
+    },
+    {
+      "at": "And he told no one",
+      "query": "lone silhouette walking tunnel",
+      "query_alt": [
+        "man alone dark street"
+      ],
+      "wi": 322,
+      "s": 132.4,
+      "e": 136.64,
+      "vs": 132.1,
+      "vd": 4.84,
+      "has": true
+    },
+    {
+      "at": "Not his wife",
+      "query": "two empty chairs room",
+      "query_alt": [
+        "wedding ring table close"
+      ],
+      "wi": 333,
+      "s": 136.64,
+      "e": 140.08,
+      "vs": 136.34,
+      "vd": 4.04,
+      "has": true
+    },
+    {
+      "at": "Raisa never knew",
+      "query": "kitchen window morning light",
+      "query_alt": [
+        "home interior quiet room"
+      ],
+      "wi": 342,
+      "s": 140.08,
+      "e": 145.333,
+      "vs": 139.78,
+      "vd": 5.853,
+      "has": true
+    },
+    {
+      "at": "He told her",
+      "query": "candle flame dark room",
+      "query_alt": [
+        "single candle burning"
+      ],
+      "wi": 357,
+      "s": 145.333,
+      "e": 150.24,
+      "vs": 145.033,
+      "vd": 5.507,
+      "has": true
+    },
+    {
+      "at": "in 1998",
+      "query": "old book pages turning",
+      "query_alt": [
+        "newspaper print press"
+      ],
+      "wi": 369,
+      "s": 150.24,
+      "e": 154.76,
+      "vs": 149.94,
+      "vd": 5.12,
+      "has": true
+    },
+    {
+      "at": "When Petrov died in 2017",
+      "query": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Stanislav_Petrov_memorial_stone.jpg/1280px-Stanislav_Petrov_memorial_stone.jpg",
+        "author": "Brandmeister (Togrul Safarov)",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Stanislav_Petrov_memorial_stone.jpg",
+        "source": "Wikimedia Commons"
+      },
+      "wi": 377,
+      "s": 154.76,
+      "e": 162.56,
+      "vs": 154.46,
+      "vd": 8.4,
+      "has": true
+    },
+    {
+      "at": "the entire human race",
+      "query": "earth from space planet",
+      "query_alt": [
+        "globe stars space view"
+      ],
+      "wi": 396,
+      "s": 162.56,
+      "e": 165.36,
+      "vs": 162.26,
+      "vd": 3.4,
+      "has": true
+    },
+    {
+      "at": "Five minutes. One screen",
+      "query": "computer monitor glow dark",
+      "query_alt": [
+        "screen pixels close macro"
+      ],
+      "wi": 400,
+      "s": 165.36,
+      "e": 169.547,
+      "vs": 165.06,
+      "vd": 4.787,
+      "has": true
+    },
+    {
+      "at": "What would you have done",
+      "query": "dark empty room light",
+      "query_alt": [
+        "shadow silhouette quiet"
+      ],
+      "wi": 407,
+      "s": 169.547,
+      "e": 178.92,
+      "vs": 169.247,
+      "vd": 9.673,
+      "has": true
+    }
+  ],
+  "_note": "vo.wav बड़ी है इसलिए git में नहीं; दोबारा चाहिए तो scripts/voiceover.py चलाओ. असली आदमी का नाम आने पर beat में \"image\" होता है — खुली licence वाली तस्वीर, credit credits.json में."
 }

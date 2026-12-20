@@ -10,7 +10,18 @@
       "beat": 0,
       "query": "control room monitors screens operator",
       "file": "shot0.mp4",
-      "luma": 41.0
+      "luma": 41.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "Sang_Soi",
+      "page": "https://pixabay.com/videos/id-145428/",
+      "tags": "student, study, writing, notebook, book, education, homework, learning, concentration, desk, pencil, bookshelf, desk lamp, study room, houseplant, indoor, warm light, knowledge, school, stationery",
+      "license": "Pixabay Content License",
+      "beat": 1,
+      "query": "dark room single desk lamp",
+      "file": "shot1.mp4",
+      "luma": 116.0
     },
     {
       "source": "Pixabay",
@@ -18,10 +29,54 @@
       "page": "https://pixabay.com/videos/id-43295/",
       "tags": "watch, wristwatch, time, clock, analog, watch-dial, watch-hand, second-hand, minute-hand, hour-hand, chronograph, stopwatch, close-up, macro, ticking, movement, precision, timekeeping, silver, cream, thirty",
       "license": "Pixabay Content License",
-      "beat": 1,
+      "beat": 2,
       "query": "clock second hand ticking macro",
-      "file": "shot1.mp4",
-      "luma": 153.6
+      "file": "shot2.mp4",
+      "luma": 153.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "Vimeo-Free-Videos",
+      "page": "https://pixabay.com/videos/id-1191/",
+      "tags": "conference room, boardroom, interior, business, table, chair, projector, projection screen, bottle, water, cup, presentation, meeting, seminar, training, empty, modern, dark, lighting, ceiling light, workplace",
+      "license": "Pixabay Content License",
+      "beat": 3,
+      "query": "empty conference hall chairs",
+      "file": "shot3.mp4",
+      "luma": 70.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "smilingpixell",
+      "page": "https://pixabay.com/videos/id-3208/",
+      "tags": "Italian flag, Italy, flag, tricolor, wind, waving, fluttering, fabric, green, white, red, blue sky, national symbol, patriotism, Italian, close-up, outdoors, breeze, national identity, motion, symbol",
+      "license": "Pixabay Content License",
+      "beat": 4,
+      "query": "soviet flag wind red",
+      "file": "shot4.mp4",
+      "luma": 103.6
+    },
+    {
+      "source": "Pixabay",
+      "author": "MuhammadAhmad10",
+      "page": "https://pixabay.com/videos/id-349087/",
+      "tags": "file folder, archive, document, paper, filing cabinet, hand, search, sorting, record, office, index, tab, storage, organization, paperwork, administration, close-up, shallow focus, drawer, manual, document handling",
+      "license": "Pixabay Content License",
+      "beat": 5,
+      "query": "locked metal cabinet archive",
+      "file": "shot5.mp4",
+      "luma": 146.5
+    },
+    {
+      "source": "Pixabay",
+      "author": "Oliver_GR",
+      "page": "https://pixabay.com/videos/id-84005/",
+      "tags": "book, read, novel, literature, learning, pages, knowledge, information, culture, stories, history, reading, vintage, hand, close-up, touching, paper, turning, focus",
+      "license": "Pixabay Content License",
+      "beat": 6,
+      "query": "old calendar pages turning",
+      "file": "shot6.mp4",
+      "luma": 92.2
     },
     {
       "source": "Pixabay",
@@ -29,10 +84,10 @@
       "page": "https://pixabay.com/videos/id-189811/",
       "tags": "bunker, military fortification, World War II, abandoned, ruin, brick wall, corridor, defensive structure, loophole, opening, overgrown, ivy, fern, moss, green, forest, Netherlands, Limburg, historic, slow push-in",
       "license": "Pixabay Content License",
-      "beat": 2,
+      "beat": 7,
       "query": "cold war military bunker corridor",
-      "file": "shot2.mp4",
-      "luma": 93.1
+      "file": "shot7.mp4",
+      "luma": 104.4
     },
     {
       "source": "Pixabay",
@@ -40,10 +95,30 @@
       "page": "https://pixabay.com/videos/id-131130/",
       "tags": "control panel, instrument panel, military vehicle, armored vehicle, armored vehicle interior, gauge, dial, control knob, switch, analog, mechanical, machinery, military, army, dashboard, Cyrillic, Russian text, metal, olive green, close-up, vintage equipment, vehicle interior",
       "license": "Pixabay Content License",
-      "beat": 3,
+      "beat": 8,
       "query": "vintage control panel switches dials",
-      "file": "shot3.mp4",
-      "luma": 101.8
+      "file": "shot8.mp4",
+      "luma": 100.9
+    },
+    {
+      "beat": 9,
+      "source": "Wikimedia Commons",
+      "author": "Queery-54",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Stanislaw-jewgrafowitsch-petrow-2016.jpg",
+      "file": "shot9.mp4",
+      "query": "(तस्वीर)"
+    },
+    {
+      "source": "Pixabay",
+      "author": "Vimeo-Free-Videos",
+      "page": "https://pixabay.com/videos/id-960/",
+      "tags": "drawing, painting, marker, crayon, paper, artwork, creativity, art, hand, color, heart, love, lettering, outdoors, grass, craft, collaboration, close-up, red, blue",
+      "license": "Pixabay Content License",
+      "beat": 10,
+      "query": "engineer hands technical drawing",
+      "file": "shot10.mp4",
+      "luma": 98.7
     },
     {
       "source": "Pixabay",
@@ -51,43 +126,10 @@
       "page": "https://pixabay.com/videos/id-55990/",
       "tags": "Earth, Moon, outer space, Milky Way, galaxy, planet, universe, astronomy, globe, cosmos, star, orbit, rotation, Earth at night, blue planet, celestial body, deep space, space animation, digital render, solar system",
       "license": "Pixabay Content License",
-      "beat": 4,
-      "query": "satellite orbiting earth night",
-      "file": "shot4.mp4",
-      "luma": 52.8
-    },
-    {
-      "source": "Pixabay",
-      "author": "NASA-Imagery",
-      "page": "https://pixabay.com/videos/id-224/",
-      "tags": "space-shuttle, rocket-launch, nighttime, liftoff, launch-pad, spacecraft, booster, exhaust, flame, smoke, propulsion, spaceflight, astronautics, space-exploration, Kennedy-Space-Center, Florida, United-States, acceleration, plume, ascent",
-      "license": "Pixabay Content License",
-      "beat": 5,
-      "query": "rocket liftoff flames launch",
-      "file": "shot5.mp4",
-      "luma": 100.7
-    },
-    {
-      "source": "Pixabay",
-      "author": "mootlak",
-      "page": "https://pixabay.com/videos/id-108946/",
-      "tags": "telephone, rotary-dial, vintage, retro, antique, black, handset, dial, telephone-cord, communication, analog, landline, old-fashioned, nostalgia, close-up, indoor, desk, still-life, low-light, shallow-depth-of-field",
-      "license": "Pixabay Content License",
-      "beat": 6,
-      "query": "old telephone handset desk",
-      "file": "shot6.mp4",
-      "luma": 59.3
-    },
-    {
-      "source": "Pixabay",
-      "author": "gustavo_belemmi",
-      "page": "https://pixabay.com/videos/id-3742/",
-      "tags": "fire, flame, campfire, heat, wood, burning, ignite, red, combustion, blaze, glow, embers, dark, orange, flicker, light, warmth, smoke, embers, ashes",
-      "license": "Pixabay Content License",
-      "beat": 7,
-      "query": "cigarette smoke light beam dark",
-      "file": "shot7.mp4",
-      "luma": 65.3
+      "beat": 11,
+      "query": "satellite orbit earth space",
+      "file": "shot11.mp4",
+      "luma": 52.7
     },
     {
       "source": "Pixabay",
@@ -95,87 +137,402 @@
       "page": "https://pixabay.com/videos/id-40040/",
       "tags": "radio telescope, dish antenna, observatory, astronomy, radio astronomy, science, research, technology, antenna, telescope, Netherlands, Westerbork, woodland, vegetation, nature, landscape, sky, cloud, outdoor, infrastructure, communication, green, camera movement",
       "license": "Pixabay Content License",
-      "beat": 8,
-      "query": "radio telescope dish night sky",
-      "file": "shot8.mp4",
-      "luma": 122.6
-    },
-    {
-      "source": "Pixabay",
-      "author": "luciusfelix",
-      "page": "https://pixabay.com/videos/id-164603/",
-      "tags": "archive, file, folder, document, record, library, shelf, storage, retrieval, hand, search, catalog, paperwork, historical, organization, label, binder, close-up, office, repository",
-      "license": "Pixabay Content License",
-      "beat": 9,
-      "query": "archive folders documents shelf",
-      "file": "shot9.mp4",
-      "luma": 73.8
-    },
-    {
-      "source": "Pixabay",
-      "author": "padrinan",
-      "page": "https://pixabay.com/videos/id-64753/",
-      "tags": "cloud, cumulus, sky, blue-sky, white-cloud, fluffy, cloud-bank, cloudscape, atmosphere, weather, nature, daylight, sunlight, outdoors, aerial-view, above-clouds, formation, movement, serene, scenic",
-      "license": "Pixabay Content License",
-      "beat": 10,
-      "query": "clouds aerial view above sunlight",
-      "file": "shot10.mp4",
-      "luma": 151.5
-    },
-    {
-      "source": "Pixabay",
-      "author": "Nature-Stock-Footage",
-      "page": "https://pixabay.com/videos/id-18390/",
-      "tags": "aerial, clouds, sunlight, sky, nature, landscape, morning, dawn, daylight, dusk, fog, horizon, serene, tranquil, ambient, peaceful, sunrise, skyscape, vista",
-      "license": "Pixabay Content License",
-      "beat": 11,
-      "query": "sunlight clouds sunrise aerial",
-      "file": "shot11.mp4",
-      "luma": 137.7
-    },
-    {
-      "source": "Pixabay",
-      "author": "ChristianBodhi",
-      "page": "https://pixabay.com/videos/id-64628/",
-      "tags": "man, silhouette, tunnel, corridor, portal, light, backlight, shadow, perspective, geometry, tile, wall, passage, opening, abstract, surreal, transition, journey, darkness, white",
-      "license": "Pixabay Content License",
       "beat": 12,
-      "query": "dark tunnel lights",
+      "query": "radio telescope dish sky",
       "file": "shot12.mp4",
-      "luma": 54.6
+      "luma": 117.2
     },
     {
       "source": "Pixabay",
-      "author": "Iconikmg",
-      "page": "https://pixabay.com/videos/id-11722/",
-      "tags": "rain, window, drops, dripping, night, light, wet, raindrops, reflection, storm, mood, dark, atmosphere, glass, blurred, evening, weather, downpour, gloomy, ambient",
+      "author": "mootlak",
+      "page": "https://pixabay.com/videos/id-108946/",
+      "tags": "telephone, rotary-dial, vintage, retro, antique, black, handset, dial, telephone-cord, communication, analog, landline, old-fashioned, nostalgia, close-up, indoor, desk, still-life, low-light, shallow-depth-of-field",
       "license": "Pixabay Content License",
       "beat": 13,
-      "query": "rain window night",
+      "query": "red telephone handset desk",
       "file": "shot13.mp4",
-      "luma": 26.2
+      "luma": 59.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "FreeCreativeStuff",
+      "page": "https://pixabay.com/videos/id-28860/",
+      "tags": "night, city, city-lights, blurry, blur, background, colorful, traffic, cars, red, macro, detail, bokeh, circles, road, midnight, black, cinematic, dark",
+      "license": "Pixabay Content License",
+      "beat": 14,
+      "query": "clock midnight dark hands",
+      "file": "shot14.mp4",
+      "luma": 38.9
+    },
+    {
+      "source": "Pixabay",
+      "author": "Gerritsmovieproductions",
+      "page": "https://pixabay.com/videos/id-132507/",
+      "tags": "railroad crossing, railway signal, warning light, red light, flashing light, train, railway, railroad track, night, darkness, close-up, safety, transportation, rail transport, alternating light, blinking, signal lamp, railway infrastructure, red, suspense",
+      "license": "Pixabay Content License",
+      "beat": 15,
+      "query": "red warning light flashing",
+      "file": "shot15.mp4",
+      "luma": 28.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "NASA-Imagery",
+      "page": "https://pixabay.com/videos/id-224/",
+      "tags": "space-shuttle, rocket-launch, nighttime, liftoff, launch-pad, spacecraft, booster, exhaust, flame, smoke, propulsion, spaceflight, astronautics, space-exploration, Kennedy-Space-Center, Florida, United-States, acceleration, plume, ascent",
+      "license": "Pixabay Content License",
+      "beat": 16,
+      "query": "rocket liftoff flames launch",
+      "file": "shot16.mp4",
+      "luma": 90.0
+    },
+    {
+      "source": "Pixabay",
+      "author": "NickyPe",
+      "page": "https://pixabay.com/videos/id-192687/",
+      "tags": "fire, flame, campfire, bonfire, wood, firewood, burning, blaze, heat, warmth, ember, firelight, flicker, orange, night, outdoor, close-up, log, combustion, cozy",
+      "license": "Pixabay Content License",
+      "beat": 17,
+      "query": "launch pad night fire",
+      "file": "shot17.mp4",
+      "luma": 54.0
+    },
+    {
+      "source": "Pixabay",
+      "author": "mephala1980",
+      "page": "https://pixabay.com/videos/id-38084/",
+      "tags": "woman, phone, smartphone, technology, mobile, telephone, cellphone, person, female, wireless, device, media, communication, people, holding, business, hands, nailpolish, focus, screen",
+      "license": "Pixabay Content License",
+      "beat": 18,
+      "query": "hand reaching telephone hesitate",
+      "file": "shot18.mp4",
+      "luma": 99.7
+    },
+    {
+      "source": "Pixabay",
+      "author": "u_xw7yvkis2r",
+      "page": "https://pixabay.com/videos/id-385082/",
+      "tags": "man, silhouette, lonely, depression, storm, lightning, dark, window, night, contemplating, moody, introspective, emotional, solitude, shadow, brooding, pensive, thinking, cloudy, intensity",
+      "license": "Pixabay Content License",
+      "beat": 19,
+      "query": "man silhouette window thinking",
+      "file": "shot19.mp4",
+      "luma": 28.0
+    },
+    {
+      "source": "Pixabay",
+      "author": "Coverr-Free-Footage",
+      "page": "https://pixabay.com/videos/id-8256/",
+      "tags": "pencil, hand, paper, eraser, blank-page, writing, stationery, close-up, placing, release, education, school, office, study, desk, shallow-focus, natural-light, graphite, copy-space, human-hand",
+      "license": "Pixabay Content License",
+      "beat": 20,
+      "query": "handwritten numbers paper pencil",
+      "file": "shot20.mp4",
+      "luma": 122.7
+    },
+    {
+      "source": "Pixabay",
+      "author": "DesignScape",
+      "page": "https://pixabay.com/videos/id-42488/",
+      "tags": "aerial-view, drone, countryside, rural-road, farmland, crop-field, agriculture, farm, barn, silo, intersection, village, woodland, hill, harvest, green, landscape, flight, rural-house, sunny",
+      "license": "Pixabay Content License",
+      "beat": 21,
+      "query": "nuclear missile silo field",
+      "file": "shot21.mp4",
+      "luma": 89.9
+    },
+    {
+      "source": "Pixabay",
+      "author": "Kanenori",
+      "page": "https://pixabay.com/videos/id-285663/",
+      "tags": "starry, night, sky, milky-way, clouds, log-cabin, forest, nature, astronomy, galaxy, stars, trees, wooden-house, night-sky, stargazing, dark, outdoor, cabin, celestial",
+      "license": "Pixabay Content License",
+      "beat": 22,
+      "query": "empty night sky stars",
+      "file": "shot22.mp4",
+      "luma": 102.2
+    },
+    {
+      "source": "Pixabay",
+      "author": "blackmarketmusic",
+      "page": "https://pixabay.com/videos/id-136264/",
+      "tags": "business, office, beautiful wallpaper, contemporary, computer, work, desk, table, technology, room, background, design, interior, workplace, programmer, software, developer, internet, engineer, programming, job, monitor, program, people",
+      "license": "Pixabay Content License",
+      "beat": 23,
+      "query": "spacecraft clean room engineers",
+      "file": "shot23.mp4",
+      "luma": 98.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "TungArt7",
+      "page": "https://pixabay.com/videos/id-207982/",
+      "tags": "book, paper, old, pages, antique, vintage, wood, retro, literature, leather, history, manuscript, document, aged, historic, texture, reading, study, classic, library",
+      "license": "Pixabay Content License",
+      "beat": 24,
+      "query": "stack of paper documents",
+      "file": "shot24.mp4",
+      "luma": 37.7
+    },
+    {
+      "source": "Pixabay",
+      "author": "Engin_Akyurt",
+      "page": "https://pixabay.com/videos/id-29483/",
+      "tags": "television, broadcast, satellite, antenna, glitch, screen, retro, communication, telecommunication, transmission, radio, transmitter, technology, signal, radar, network, broadcasting, frequency, receiver, tv",
+      "license": "Pixabay Content License",
+      "beat": 25,
+      "query": "radar screen sweep green",
+      "file": "shot25.mp4",
+      "luma": 64.2
     },
     {
       "source": "Pixabay",
       "author": "padrinan",
-      "page": "https://pixabay.com/videos/id-25833/",
-      "tags": "typewriter, subscribe, typing, paper, text, vintage, retro, close-up, mechanism, metal, writing, message, social-media, analog, antique, writer, letter, black, white, macro, keyboard, old-fashioned",
+      "page": "https://pixabay.com/videos/id-58011/",
+      "tags": "television static, static, television, CRT, analog signal, signal interference, screen, blue, black, close-up, texture, vintage, retro, electronics, analog television, snow, flicker, grain, no signal, motion, line",
       "license": "Pixabay Content License",
-      "beat": 14,
-      "query": "old typewriter paper typing",
-      "file": "shot14.mp4",
-      "luma": 83.8
+      "beat": 26,
+      "query": "blank empty screen static",
+      "file": "shot26.mp4",
+      "luma": 44.9
     },
     {
       "source": "Pixabay",
-      "author": "conte_public",
-      "page": "https://pixabay.com/videos/id-216833/",
-      "tags": "candle, flame, wick, smoke, extinguishing, lighting, fire, wax, darkness, bokeh, vigil, memorial, mourning, spirituality, ritual, prayer, warm-light, close-up, candlelight, symbolism",
+      "author": "tolomedia43",
+      "page": "https://pixabay.com/videos/id-87146/",
+      "tags": "folder, binder, document, file, paperwork, office, archiving, sorting, hand, organization, storage, paper, yellow, purple, close-up, administration, record, business, filing, colorful, work, manual",
       "license": "Pixabay Content License",
-      "beat": 15,
-      "query": "candle flame dark memorial",
-      "file": "shot15.mp4",
-      "luma": 42.6
+      "beat": 27,
+      "query": "archive shelves folders hand",
+      "file": "shot27.mp4",
+      "luma": 109.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "Anewlifetraveling",
+      "page": "https://pixabay.com/videos/id-186115/",
+      "tags": "beach, sea, ocean, sand, drone, aerial, coast, water, waves, shoreline, landscape, outdoor, tropical, foam, surf, scenic, natural, above, travel, vacation",
+      "license": "Pixabay Content License",
+      "beat": 28,
+      "query": "clouds from above aerial",
+      "file": "shot28.mp4",
+      "luma": 159.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "nanoslavic",
+      "page": "https://pixabay.com/videos/id-47215/",
+      "tags": "motherboard, printed circuit board, electronics, microchip, processor, capacitor, inductor, connector, oscillator, resistor, circuit, computer hardware, technology, macro, close-up, green, electronic component, camera pan, shallow depth of field, engineering",
+      "license": "Pixabay Content License",
+      "beat": 29,
+      "query": "circuit board electronics macro",
+      "file": "shot29.mp4",
+      "luma": 112.2
+    },
+    {
+      "source": "Pixabay",
+      "author": "Life-Of-Vids",
+      "page": "https://pixabay.com/videos/id-4753/",
+      "tags": "clouds, sky, sun, atmosphere, heaven, wind, cloudy, sunny, weather, blue, nature, outdoors, clear, sunshine, bright, light, day, daylight, warmth, rays",
+      "license": "Pixabay Content License",
+      "beat": 30,
+      "query": "sun rays through clouds",
+      "file": "shot30.mp4",
+      "luma": 115.0
+    },
+    {
+      "source": "Pixabay",
+      "author": "NewLayer",
+      "page": "https://pixabay.com/videos/id-27325/",
+      "tags": "aerial, farmland, agriculture, field, crop, countryside, rural, landscape, farm, valley, mountain, cloud, sky, tree, sunlight, dryland, patchwork, panorama, drone, plain, cultivated-land",
+      "license": "Pixabay Content License",
+      "beat": 31,
+      "query": "aerial farmland plains fields",
+      "file": "shot31.mp4",
+      "luma": 137.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "Life-Of-Vids",
+      "page": "https://pixabay.com/videos/id-3136/",
+      "tags": "sunset, sun, horizon, silhouette, treeline, landscape, dusk, sunburst, lens-flare, evening, sky, orange, nature, scenic, rural, tranquil, setting-sun, sunlight, sun-ray, transition, twilight-sky",
+      "license": "Pixabay Content License",
+      "beat": 32,
+      "query": "sun flare bright horizon",
+      "file": "shot32.mp4",
+      "luma": 93.4
+    },
+    {
+      "beat": 33,
+      "source": "Wikimedia Commons",
+      "author": "Queery-54",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Stanislaw-jewgrafowitsch-petrow-2016-2.jpg",
+      "file": "shot33.mp4",
+      "query": "(तस्वीर)"
+    },
+    {
+      "source": "Pixabay",
+      "author": "NTbk",
+      "page": "https://pixabay.com/videos/id-209629/",
+      "tags": "beach, chair, sunset, ocean, sea, wave, shoreline, sand, reflection, silhouette, tide, coast, seascape, tranquility, evening, orange, golden-hour, water, surf, empty-chair",
+      "license": "Pixabay Content License",
+      "beat": 34,
+      "query": "empty interrogation room chair",
+      "file": "shot34.mp4",
+      "luma": 107.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "Primrose",
+      "page": "https://pixabay.com/videos/id-23501/",
+      "tags": "ceremonial guard, marching, parade, military band, soldier, red tunic, bearskin hat, brass instrument, trumpet, drum, bass drum, uniform, London, United Kingdom, British, street, historic building, park, tree, tourism, spring",
+      "license": "Pixabay Content License",
+      "beat": 35,
+      "query": "military uniform jacket close",
+      "file": "shot35.mp4",
+      "luma": 107.2
+    },
+    {
+      "source": "Pixabay",
+      "author": "Dx21",
+      "page": "https://pixabay.com/videos/id-131993/",
+      "tags": "hand, writing, pen, ballpoint pen, paper, handwriting, study, education, school, homework, student, learning, document, note, desk, close-up, concentration, indoors, black, sheet, movement, shallow depth of field",
+      "license": "Pixabay Content License",
+      "beat": 36,
+      "query": "handwriting pen logbook paper",
+      "file": "shot36.mp4",
+      "luma": 111.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "Coverr-Free-Footage",
+      "page": "https://pixabay.com/videos/id-1046/",
+      "tags": "keyboard, typing, hand, computer, mouse, notebook, pen, writing, espresso, coffee, glass, desk, workspace, office, work, study, productivity, technology, business, wooden surface, close-up, home office",
+      "license": "Pixabay Content License",
+      "beat": 37,
+      "query": "empty office desk window",
+      "file": "shot37.mp4",
+      "luma": 109.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "quocvo_net",
+      "page": "https://pixabay.com/videos/id-74388/",
+      "tags": "rain, raindrops, window, relaxing, night, rain on window, cozy, ambience",
+      "license": "Pixabay Content License",
+      "beat": 38,
+      "query": "rain on window night",
+      "file": "shot38.mp4",
+      "luma": 72.7
+    },
+    {
+      "source": "Pixabay",
+      "author": "harambewashere2016",
+      "page": "https://pixabay.com/videos/id-20837/",
+      "tags": "corridor, hallway, empty, interior, dimly-lit, dark, eerie, perspective, vanishing-point, door, ceiling-light, artificial-light, building, passageway, long, narrow, gloomy, suspense, architecture, carpet",
+      "license": "Pixabay Content License",
+      "beat": 39,
+      "query": "door closing dark hallway",
+      "file": "shot39.mp4",
+      "luma": 57.2
+    },
+    {
+      "source": "Pixabay",
+      "author": "Activedia",
+      "page": "https://pixabay.com/videos/id-1383/",
+      "tags": "airport, silhouette, passengers, plane, gate, waiting, sitting, glass, reflection, walking, people, journey, trip, vacation, departure, terminal, waiting area, travel, window, interior",
+      "license": "Pixabay Content License",
+      "beat": 40,
+      "query": "lone silhouette walking tunnel",
+      "file": "shot40.mp4",
+      "luma": 99.8
+    },
+    {
+      "source": "Pixabay",
+      "author": "Dx21",
+      "page": "https://pixabay.com/videos/id-131988/",
+      "tags": "key, disappearance, small-object, metal, table, wooden-table, desk, chair, room, indoor, still-life, static-shot, mystery, magic-trick, close-up, furniture, pink-wall, shallow-depth-of-field, minimalism, empty-table",
+      "license": "Pixabay Content License",
+      "beat": 41,
+      "query": "two empty chairs room",
+      "file": "shot41.mp4",
+      "luma": 106.9
+    },
+    {
+      "source": "Pixabay",
+      "author": "Alanchevereau",
+      "page": "https://pixabay.com/videos/id-22728/",
+      "tags": "cute, bear, mug, coffee, brew, beans, porcelain, ceramic, French press, kitchen, drink, cozy, home, morning, warm, wooden, table, caffeine, smoke, pouring",
+      "license": "Pixabay Content License",
+      "beat": 42,
+      "query": "kitchen window morning light",
+      "file": "shot42.mp4",
+      "luma": 122.2
+    },
+    {
+      "source": "Pixabay",
+      "author": "NickyPe",
+      "page": "https://pixabay.com/videos/id-143419/",
+      "tags": "candle, lighting, flame, burning, matchstick, light, candlelight, Christmas, Advent, warmth, glow, wax, illumination, darkness, festive, tranquility, ritual, soothing, match, extinguishing",
+      "license": "Pixabay Content License",
+      "beat": 43,
+      "query": "candle flame dark room",
+      "file": "shot43.mp4",
+      "luma": 33.1
+    },
+    {
+      "source": "Pixabay",
+      "author": "AttilaPergel",
+      "page": "https://pixabay.com/videos/id-99964/",
+      "tags": "book, antique-book, page-turning, hand, candle, candlelight, flame, magnifying-glass, map, wooden-table, reading, history, vintage, old-paper, illustration, study, warm-light, low-light, close-up, manuscript",
+      "license": "Pixabay Content License",
+      "beat": 44,
+      "query": "old book pages turning",
+      "file": "shot44.mp4",
+      "luma": 51.0
+    },
+    {
+      "beat": 45,
+      "source": "Wikimedia Commons",
+      "author": "Brandmeister (Togrul Safarov)",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:Stanislav_Petrov_memorial_stone.jpg",
+      "file": "shot45.mp4",
+      "query": "(तस्वीर)"
+    },
+    {
+      "source": "Pixabay",
+      "author": "Vlad_Aivazovsky",
+      "page": "https://pixabay.com/videos/id-204738/",
+      "tags": "Earth, planet, space, Earth from space, blue planet, globe, horizon, atmosphere, cloud, ocean, continent, land, orbit, astronomy, outer space, day and night, curvature, nature, environment, space view",
+      "license": "Pixabay Content License",
+      "beat": 46,
+      "query": "earth from space planet",
+      "file": "shot46.mp4",
+      "luma": 49.3
+    },
+    {
+      "source": "Pixabay",
+      "author": "ninosouza",
+      "page": "https://pixabay.com/videos/id-26537/",
+      "tags": "video, recording, cinema, camera, technology, monitoring, production, notebook, monitor, internet, computer, screen, laptop, digital, keyboard, pc, editing, media, control, interface",
+      "license": "Pixabay Content License",
+      "beat": 47,
+      "query": "computer monitor glow dark",
+      "file": "shot47.mp4",
+      "luma": 51.2
+    },
+    {
+      "source": "Pixabay",
+      "author": "SoyKhaler",
+      "page": "https://pixabay.com/videos/id-98523/",
+      "tags": "wheelchair, empty chair, darkness, shadow, spotlight, horror, eerie, abandoned, interior, room, wooden floor, night, suspense, fear, silhouette, cinematic, loneliness, old-fashioned, mystery, light beam",
+      "license": "Pixabay Content License",
+      "beat": 48,
+      "query": "dark empty room light",
+      "file": "shot48.mp4",
+      "luma": 52.1
     }
   ]
 }
