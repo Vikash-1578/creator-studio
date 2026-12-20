@@ -1,0 +1,19 @@
+# Keys: never upload
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Big media files stay on the laptop
+output/
+renders/
+cache/
+*.mp4
+*.wav
+*.mp3
