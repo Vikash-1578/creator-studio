@@ -78,9 +78,11 @@
     },
     {
       "at": "Above him sat men",
-      "query": "empty conference hall chairs",
+      "query": "military parade soldiers marching",
       "query_alt": [
-        "long table dark room"
+        "army officers uniform formation",
+        "soldiers rank uniform line",
+        "war memorial statue soldiers"
       ],
       "wi": 17,
       "s": 8.24,
@@ -91,9 +93,10 @@
     },
     {
       "at": "the Soviet Union had",
-      "query": "soviet flag wind red",
+      "query": "soviet flag hammer sickle red",
       "query_alt": [
-        "kremlin moscow night"
+        "red square moscow night",
+        "kremlin tower star"
       ],
       "wi": 26,
       "s": 10.88,
@@ -117,9 +120,10 @@
     },
     {
       "at": "Twenty-sixth of September",
-      "query": "old calendar pages turning",
+      "query": "old wall calendar paper 1980s",
       "query_alt": [
-        "desk calendar paper close"
+        "date stamp ink paper",
+        "desk calendar close up"
       ],
       "wi": 42,
       "s": 17.92,
@@ -173,9 +177,10 @@
     },
     {
       "at": "An engineer",
-      "query": "engineer hands technical drawing",
+      "query": "technical blueprint drawing desk",
       "query_alt": [
-        "blueprint drafting desk"
+        "drafting tools ruler compass",
+        "engineering diagram paper"
       ],
       "wi": 67,
       "s": 30.56,
@@ -225,9 +230,10 @@
     },
     {
       "at": "Shortly after midnight",
-      "query": "clock midnight dark hands",
+      "query": "clock face midnight hands dark",
       "query_alt": [
-        "night sky stars time"
+        "night sky moon clouds dark",
+        "dark window night city"
       ],
       "wi": 97,
       "s": 43.68,
@@ -238,9 +244,10 @@
     },
     {
       "at": "the system screams",
-      "query": "red warning light flashing",
+      "query": "red warning lamp rotating dark",
       "query_alt": [
-        "alarm lamp siren dark"
+        "siren light flashing night",
+        "emergency light red wall"
       ],
       "wi": 100,
       "s": 44.8,
@@ -264,9 +271,10 @@
     },
     {
       "at": "Then four more",
-      "query": "missile silo rockets row",
+      "query": "missile silo rockets military",
       "query_alt": [
-        "launch pad night fire"
+        "rocket contrail sky trail",
+        "intercontinental missile parade"
       ],
       "wi": 111,
       "s": 51.38,
@@ -277,9 +285,10 @@
     },
     {
       "at": "Petrov does not",
-      "query": "hand reaching telephone hesitate",
+      "query": "empty chair desk dark room",
       "query_alt": [
-        "empty chair control room"
+        "still hand on table dark",
+        "abandoned desk shadow"
       ],
       "wi": 114,
       "s": 53.04,
@@ -316,9 +325,10 @@
     },
     {
       "at": "an American first",
-      "query": "nuclear missile silo field",
+      "query": "nuclear missile row military parade",
       "query_alt": [
-        "warhead weapon military"
+        "warhead silo field",
+        "cold war weapons display"
       ],
       "wi": 141,
       "s": 63.12,
@@ -342,9 +352,10 @@
     },
     {
       "at": "The satellite system was new",
-      "query": "technician assembling satellite lab",
+      "query": "satellite assembly engineers facility",
       "query_alt": [
-        "spacecraft clean room engineers"
+        "spacecraft testing clean room",
+        "antenna dish construction"
       ],
       "wi": 154,
       "s": 69.44,
@@ -407,9 +418,10 @@
     },
     {
       "at": "But here is where it turns",
-      "query": "clouds from above aerial",
+      "query": "sunlight above cloud layer aerial",
       "query_alt": [
-        "cloud layer sky plane"
+        "sunrise over clouds plane",
+        "bright clouds from above"
       ],
       "wi": 211,
       "s": 89.2,
@@ -489,9 +501,10 @@
     },
     {
       "at": "He was questioned",
-      "query": "empty interrogation room chair",
+      "query": "bare room single chair lamp",
       "query_alt": [
-        "bare room table light"
+        "empty interrogation table light",
+        "dark room wooden chair"
       ],
       "wi": 262,
       "s": 108.0,
@@ -502,9 +515,10 @@
     },
     {
       "at": "No medal",
-      "query": "military uniform jacket close",
+      "query": "soviet military medal close up",
       "query_alt": [
-        "empty display case glass"
+        "uniform jacket buttons dark",
+        "empty glass display case"
       ],
       "wi": 270,
       "s": 112.56,
@@ -528,9 +542,10 @@
     },
     {
       "at": "was moved to a quieter post",
-      "query": "empty office desk window",
+      "query": "empty dusty office window light",
       "query_alt": [
-        "abandoned room dust light"
+        "abandoned room desk shadow",
+        "quiet room curtain light"
       ],
       "wi": 288,
       "s": 119.04,
@@ -567,9 +582,10 @@
     },
     {
       "at": "And he told no one",
-      "query": "lone silhouette walking tunnel",
+      "query": "lone silhouette dark corridor",
       "query_alt": [
-        "man alone dark street"
+        "man walking alone night street",
+        "single figure fog dark"
       ],
       "wi": 322,
       "s": 132.4,
@@ -662,9 +678,10 @@
     },
     {
       "at": "Five minutes. One screen",
-      "query": "computer monitor glow dark",
+      "query": "crt monitor screen glow dark",
       "query_alt": [
-        "screen pixels close macro"
+        "old screen static close",
+        "green terminal text screen"
       ],
       "wi": 400,
       "s": 165.36,

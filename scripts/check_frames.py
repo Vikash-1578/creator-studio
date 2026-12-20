@@ -82,6 +82,9 @@ def beat_times(plan, words):
         e = words[ids[i + 1]]["s"] if i + 1 < len(plan["beats"]) else total
         said = " ".join(w["w"] for w in words if s <= w["s"] < e)
         out.append({"i": i, "at": round(s + (e - s) * 0.45, 2), "query": b.get("query", ""),
+                    # तस्वीर वाला beat जान-बूझकर किसी का चेहरा दिखाता है —
+                    # वहाँ "camera में घूर रहा है" शिकायत बेमानी है
+                    "portrait": bool(b.get("image")),
                     "words": said.strip() or "(कुछ नहीं बोला जा रहा)"})
     return out
 
@@ -197,10 +200,12 @@ def main():
         if not got:
             got = {"visible": "(जवाब नहीं आया)", "matches": "unknown",
                    "face_at_camera": "?", "modern_marker": "?", "why": err or (txt or "")[:120]}
-        got.update({"beat": b["i"], "at": b["at"], "query": b["query"], "words": b["words"]})
+        got.update({"beat": b["i"], "at": b["at"], "query": b["query"],
+                    "portrait": b["portrait"], "words": b["words"]})
         rows.append(got)
+        face = got.get("face_at_camera") == "yes" and not b["portrait"]
         bad = got.get("matches") in ("no", "weak", "unknown") \
-            or got.get("face_at_camera") == "yes" or got.get("modern_marker") == "yes"
+            or face or got.get("modern_marker") == "yes"
         mark = "BADLO" if bad else "ok   "
         print(f"  {mark} beat {b['i']:>2} @{b['at']:>6}s  {str(got.get('visible',''))[:76]}")
         if bad:
@@ -232,7 +237,8 @@ def main():
 
     out = os.path.join(a.project, "frame-check.json")
     bad = [r for r in rows if r.get("matches") in ("no", "weak", "unknown")
-           or r.get("face_at_camera") == "yes" or r.get("modern_marker") == "yes"]
+           or (r.get("face_at_camera") == "yes" and not r.get("portrait"))
+           or r.get("modern_marker") == "yes"]
     json.dump({"model": model, "tokens": spend, "beats": rows,
                "needs_change": [r["beat"] for r in bad]},
               open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

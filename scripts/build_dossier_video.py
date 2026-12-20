@@ -9,7 +9,7 @@ scene-plan.json + word timestamps + audio  ->  Veriova "खुली फ़ा�
 Style docs/veriova-style-guide.md से आता है, और उसका असली रूप styles/veriova.css है —
 वही inline होकर composition में जाता है, इसलिए guide और video कभी अलग नहीं होते.
 """
-import argparse, html, json, os, re, shutil, subprocess, sys
+import argparse, hashlib, html, json, os, re, shutil, subprocess, sys, time
 import urllib.parse, urllib.request
 from pathlib import Path
 
@@ -145,12 +145,58 @@ def _download(url, dest):
         return False
 
 
-def pixabay(key, query, dest, skip=0, used=()):
+# आज की दुनिया के निशान. style guide §5a कहता है कि ये 1983 की फ़ाइल का भ्रम
+# तोड़ देते हैं, पर अब तक यह नियम सिर्फ़ लिखा था — clip चुनते समय लागू नहीं होता था.
+# frame-जाँच ने पकड़ा: "Petrov does not report it" पर नेलपॉलिश लगे हाथ में
+# smartphone, "the satellite system was new" पर hoodie पहने coder.
+BANNED = {
+    "smartphone", "iphone", "android", "mobilephone", "cellphone", "laptop",
+    "notebook", "keyboard", "tablet", "touchscreen", "headphones", "earphones",
+    "office", "business", "businessman", "businesswoman", "meeting", "startup",
+    "coding", "code", "programming", "programmer", "developer", "software",
+    "website", "internet", "socialmedia", "app", "selfie", "influencer",
+    "graffiti", "streetart", "tattoo", "sneakers", "jeans", "hoodie",
+    "shopping", "supermarket", "traffic", "highway", "drone", "fitness",
+    "yoga", "coffeeshop", "cafe", "restaurant", "wedding", "party",
+}
+
+
+def modern(tags, page=""):
+    """क्या इस clip में आज की दुनिया झाँक रही है?"""
+    words = {"".join(ch for ch in w.lower() if ch.isalnum())
+             for w in (tags + " " + page.replace("-", " ").replace("/", " ")).split()}
+    return sorted(words & BANNED)
+
+
+CACHE = ROOT / "cache" / "pixabay"
+CACHE_HOURS = 24
+
+
+def search_cached(key, query):
+    """Pixabay का जवाब 24 घंटे रख लो.
+
+    एक video कई बार बनती है — query बदलती नहीं, पर हर बार वही खोज दोबारा जाती है.
+    Pixabay की रोज़ की सीमा है (100 requests / मिनट), और बिना वजह इंतज़ार भी होता है.
+    जवाब में clip के पते होते हैं, key नहीं — इसलिए cache में कुछ गोपनीय नहीं जाता.
+    """
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f = CACHE / (hashlib.sha1(query.encode("utf-8")).hexdigest()[:16] + ".json")
+    if f.is_file() and (time.time() - f.stat().st_mtime) < CACHE_HOURS * 3600:
+        try:
+            return json.loads(f.read_text(encoding="utf-8")), True
+        except json.JSONDecodeError:
+            pass              # बिगड़ी हुई फ़ाइल — दोबारा माँग लो
     url = ("https://pixabay.com/api/videos/?per_page=20&video_type=film"
            f"&key={urllib.parse.quote(key)}&q={urllib.parse.quote(query)}")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    f.write_text(json.dumps(data), encoding="utf-8")
+    return data, False
+
+
+def pixabay(key, query, dest, skip=0, used=()):
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-            data = json.loads(r.read().decode("utf-8"))
+        data, _hit = search_cached(key, query)
     except Exception as e:
         return None, f"Pixabay failed: {type(e).__name__} {getattr(e, 'code', '')}".strip()
     hits = (data.get("hits") or [])[skip:]
@@ -160,7 +206,11 @@ def pixabay(key, query, dest, skip=0, used=()):
         if h.get("pageURL", "") in used:
             continue          # यह clip किसी और beat पर पहले ही चल चुकी है
         tags = h.get("tags", "")
-        if not relevant(query, tags + " " + h.get("pageURL", "").replace("-", " ")):
+        page = h.get("pageURL", "")
+        hit = modern(tags, page)
+        if hit:
+            continue          # आज की चीज़ें — 1983 की फ़ाइल में नहीं चलेंगी
+        if not relevant(query, tags + " " + page.replace("-", " ")):
             continue
         for name in ("medium", "large", "small"):
             v = (h.get("videos") or {}).get(name) or {}
@@ -200,7 +250,14 @@ def still(url, dest, seconds):
     vf = (
         "[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
         "gblur=sigma=30,eq=brightness=-0.16:saturation=0.5[bg];"
-        "[0:v]scale=-2:840:flags=lanczos,pad=iw+16:ih+16:8:8:color=0xE8E0CE[fg];"
+        # 2016 की रंगीन फ़ोटो 1983 की फ़ाइल में चुभती है — हरी घास, नीला आसमान,
+        # और बाक़ी film गहरे सीपिया में. इसलिए तस्वीर को भी वही रंग दिया जाता है:
+        # रंग दबाकर, हल्का गर्म, किनारे गहरे. चेहरा साफ़ रहे, बस ज़माना बदल जाए.
+        "[0:v]scale=-2:840:flags=lanczos,"
+        "eq=saturation=0.20:contrast=1.10:brightness=-0.03,"
+        "colorbalance=rs=0.10:gs=0.02:bs=-0.10:rm=0.06:bm=-0.06,"
+        "vignette=PI/4.5,"
+        "pad=iw+14:ih+14:7:7:color=0xC9BFA6[fg];"
         "[bg][fg]overlay=(W-w)/2:(H-h)/2,"
         f"zoompan=z='min(zoom+0.00035,1.06)':d={frames}:"
         "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=" + str(FPS) +
