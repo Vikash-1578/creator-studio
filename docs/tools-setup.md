@@ -1,7 +1,7 @@
 # औज़ार कैसे लगे हैं
 
 `docs/laptop-setup.md` बताती है कि शुरू से setup कैसे करना है। यह फ़ाइल बताती है कि
-**इस laptop पर अभी क्या लगा है, और कौन सा जुगाड़ क्यों लगाना पड़ा** — ताकि `.venv`
+**इस laptop पर अभी क्या लगा है, और कौन सी दिक़्क़त क्यों आई थी** — ताकि `.venv`
 दोबारा बनाने पर वही ग़लतियाँ फिर से न भुगतनी पड़ें।
 
 ## अभी क्या चल रहा है
@@ -16,42 +16,53 @@
 | HyperFrames | 0.10.56 (npm) |
 | ffmpeg | दो: PATH वाला (7.1.5) और `tools/ffmpeg7/` वाली DLLs |
 
-## जुगाड़ 1 — torchcodec को ffmpeg 7 की DLLs चाहिए
+## ffmpeg — torchcodec को libraries कैसे मिलती हैं
 
-**दिक़्क़त:** WhisperX ऑडियो नहीं खोल पाता था। torchcodec 0.7 ffmpeg 7 की DLLs
-माँगता है, और वे `PATH` में होने भर से नहीं मिलतीं — Windows में Python 3.8 से
-DLL खोज `PATH` से नहीं होती, `os.add_dll_directory()` से होती है।
-
-**हल:** ffmpeg 7 की shared DLLs `tools/ffmpeg7/` में रखी हैं:
+**दिक़्क़त:** torchcodec 0.7 को ffmpeg 7 की shared libraries चाहिए, और Windows पर
+वे `PATH` में होने भर से नहीं मिलतीं। Python 3.8 से DLL की खोज `PATH` को देखती ही
+नहीं (CPython का जानबूझकर किया बदलाव, सुरक्षा के लिए) — खोज
+`os.add_dll_directory()` से होती है। इसलिए ffmpeg लगा होते हुए भी WhisperX टूटता
+है, और error सिर्फ़ इतना कहता है:
 
 ```
-avcodec-61.dll  avdevice-61.dll  avfilter-10.dll  avformat-61.dll
-avutil-59.dll   postproc-58.dll  swresample-5.dll swscale-8.dll
+RuntimeError: Could not load libtorchcodec. Likely causes:
+  1. FFmpeg is not properly installed in your environment...
 ```
 
-और `.venv` के अंदर एक hook फ़ाइल बनाई है जो हर बार Python शुरू होते ही यह folder
-DLL खोज में जोड़ देती है:
+**पहले क्या किया था (और वह ठीक क्यों नहीं था):** `.venv/Lib/site-packages/` में
+एक `.pth` फ़ाइल रख दी थी जो यह काम कर देती थी। चलती तो थी, पर वह `.venv` के अंदर
+थी — और `.venv` git में नहीं जाता। `.venv` मिटाकर दोबारा बनाते ही वह फ़ाइल गायब,
+और WhisperX बिना साफ़ कारण बताए टूट जाता।
 
-`.venv/Lib/site-packages/zz_creator_studio_ffmpeg7.pth`
+**अब क्या है:** वही काम `veriova/bootstrap.py` करता है, जो **repo में** है।
+Clone करते ही साथ आता है, `.venv` से कोई लेना-देना नहीं।
+
 ```python
-import os,sys,pathlib; _p=pathlib.Path(sys.prefix).parent/"tools"/"ffmpeg7"; _p.is_dir() and os.add_dll_directory(str(_p))
+from veriova import ensure_ffmpeg
+ensure_ffmpeg()
 ```
 
-नाम `zz_` से शुरू होता है ताकि यह बाक़ी `.pth` फ़ाइलों के बाद चले।
+यह तीन जगह ढूँढता है, इसी क्रम में:
 
-> **`.venv` दोबारा बनाया तो यह फ़ाइल चली जाएगी।** `tools/ffmpeg7/` git में है, पर
-> `.venv` नहीं। नया `.venv` बनाने के बाद यह एक लाइन फिर से लिखनी पड़ेगी, वरना
-> WhisperX चुपचाप टूटेगा — error साफ़ नहीं बताता कि DLL की कमी है।
+1. `VERIOVA_FFMPEG_DIR` — आपने ख़ुद बताया हो तो वही
+2. repo का `tools/ffmpeg7/` (git में है)
+3. किसी pip package के साथ आई libraries, जैसे PyAV
 
-फिर से बनाने पर:
+Linux और macOS पर यह चुपचाप कुछ नहीं करता — वहाँ loader ख़ुद ढूँढ लेता है।
+
+### जाँच
 
 ```powershell
-python -c "import pathlib,sys; pathlib.Path(sys.prefix,'Lib','site-packages','zz_creator_studio_ffmpeg7.pth').write_text('import os,sys,pathlib; _p=pathlib.Path(sys.prefix).parent/\"tools\"/\"ffmpeg7\"; _p.is_dir() and os.add_dll_directory(str(_p))')"
+./.venv/Scripts/python.exe -m veriova.bootstrap
 ```
 
-जाँच: `./.venv/Scripts/python.exe -c "import torchcodec; print('ok')"`
+यह बताता है कि libraries कहाँ से मिलीं, torchcodec खुला या नहीं, और GPU दिख रहा
+है या नहीं। नया `.venv` बनाने के बाद **सबसे पहले यही चलाओ**।
 
-## जुगाड़ 2 — PyTorch सादा नहीं चलेगा
+जो scripts WhisperX इस्तेमाल करती हैं (`scripts/transcribe.py`) वे सबसे ऊपर यही
+bootstrap बुलाती हैं, इसलिए अलग से कुछ करने की ज़रूरत नहीं।
+
+## PyTorch सादा नहीं चलेगा
 
 `pip install torch` CPU वाला या पुराना CUDA वाला लाता है, और RTX 5050 (sm_120)
 उस पर नहीं चलता — error आता है कि GPU इस build के लिए बहुत नया है।
@@ -62,7 +73,7 @@ pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
 
 जाँच: `torch.cuda.is_available()` → `True`, और `torch.version.cuda` → `12.8`
 
-## जुगाड़ 3 — WhisperX का large-v3 उतरा नहीं है
+## WhisperX का large-v3 उतरा नहीं है
 
 अभी सिर्फ़ `tiny` model cache में है। `large-v3` करीब 3 GB का है और Hindi videos के
 लिए चाहिए होगा — पहली बार चलाने पर अपने आप उतरेगा, तब वक़्त लगेगा।

@@ -10,6 +10,13 @@ voice जो बोले, screen पर वही दिखे, ठीक उ�
 import argparse, json, sys
 from pathlib import Path
 
+# repo का bootstrap: Windows पर torchcodec को ffmpeg की shared libraries दिखाता है.
+# `PATH` से यह काम नहीं होता — Python 3.8 से DLL की खोज उसे नहीं देखती.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from veriova import ensure_ffmpeg  # noqa: E402
+
+ensure_ffmpeg()
+
 
 def main() -> int:
     try:  # Windows console is cp1252; our messages are Hindi+English
