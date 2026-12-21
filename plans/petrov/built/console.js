@@ -42,7 +42,7 @@ export function mount(THREE, { font = null } = {}) {
     const b = new THREE.Mesh(new THREE.CircleGeometry(0.030, 20),
       new THREE.MeshBasicMaterial({ color: 0xff4a2e, transparent: true, opacity: 0 }));
     b.position.set(x, y, 0.004);
-    const halo = new THREE.Mesh(new THREE.RingGeometry(0.035, 0.075, 24),
+    const halo = new THREE.Mesh(new THREE.RingGeometry(0.038, 0.052, 28),
       new THREE.MeshBasicMaterial({ color: 0xff4a2e, transparent: true, opacity: 0 }));
     halo.position.copy(b.position);
     scope.add(b, halo);
@@ -55,8 +55,24 @@ export function mount(THREE, { font = null } = {}) {
   word.position.set(0.62, 0.74, -0.21);
   word.rotation.x = -0.20;
   group.add(word);
+  // शब्द canvas पर लिखा जाता है — किसी font फ़ाइल पर निर्भर नहीं, और
+  // render हर बार एक जैसा निकलता है.
+  const wc = document.createElement("canvas");
+  wc.width = 1024; wc.height = 200;
+  const wx = wc.getContext("2d");
+  wx.fillStyle = "#ff2d18"; wx.fillRect(0, 0, 1024, 200);
+  wx.fillStyle = "#1a0603";
+  wx.textAlign = "center"; wx.textBaseline = "middle";
+  wx.font = "700 108px Georgia, serif";
+  wx.letterSpacing = "18px";
+  wx.fillText("ПУСК", 512, 86);
+  wx.font = "500 40px Georgia, serif";
+  wx.letterSpacing = "10px";
+  wx.fillText("LAUNCH", 512, 158);
+  const wordTex = new THREE.CanvasTexture(wc);
+  wordTex.colorSpace = THREE.SRGBColorSpace;
   const wordLit = new THREE.Mesh(new THREE.PlaneGeometry(1.02, 0.20),
-    new THREE.MeshBasicMaterial({ color: 0xff2d18, transparent: true, opacity: 0 }));
+    new THREE.MeshBasicMaterial({ map: wordTex, transparent: true, opacity: 0 }));
   wordLit.position.set(0.62, 0.74, -0.198);
   wordLit.rotation.x = -0.20;
   group.add(wordLit);
@@ -99,7 +115,7 @@ export function mount(THREE, { font = null } = {}) {
   }
 
   function place(cam, s = {}) {
-    const { dist = 3.1, side = -0.28, high = 0.95 } = s;
+    const { dist = 4.3, side = -0.30, high = 1.15 } = s;
     cam.position.set(side * dist, high, dist);
     cam.lookAt(0, 0.35, 0);
   }
