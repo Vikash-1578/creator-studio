@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VERIOVA · short</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+  /* देवनागरी: Windows का Nirmala UI headless Chrome में नहीं होता, इसलिए
+     font साथ भेजा जाता है. अंग्रेज़ी पर इसका कोई असर नहीं — Georgia पहले आता
+     है और देवनागरी के अक्षर उसमें हैं ही नहीं, तो browser ख़ुद नीचे गिरता है. */
+  @font-face{font-family:"Noto Sans Devanagari";
+    src:url("assets/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+    font-weight:100 900;font-display:block}
+
+  html,body{margin:0;width:100%;height:100%;background:#15130f;overflow:hidden}
+  #root{width:100%;height:100%;position:relative;
+        font-family:Georgia, "Noto Sans Devanagari",'Times New Roman',serif;color:#f3eee2}
+
+  /* ---- परदा ---- */
+  /* घड़ी media पर ही लगती है, किसी लपेटने वाले div पर नहीं — HyperFrames
+     तभी उसका चलना अपने हाथ में लेता है. */
+  .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+        display:block;filter:saturate(.62) contrast(1.06) brightness(.82)}
+  /* ऊपर और नीचे अँधेरा — नीचे शब्दों के लिए, ऊपर tab के लिए */
+  #vig{position:absolute;inset:0;pointer-events:none;z-index:20;
+       background:
+         linear-gradient(180deg,rgba(10,9,7,.88) 0%,rgba(10,9,7,.60) 16%,rgba(10,9,7,0) 28%),
+         linear-gradient(0deg,rgba(8,7,6,.97) 0%,rgba(8,7,6,.90) 26%,rgba(8,7,6,.50) 42%,rgba(8,7,6,0) 58%),
+         radial-gradient(120% 68% at 50% 44%,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 100%)}
+
+  /* ---- ऊपर का निशान ---- */
+  #tab{position:absolute;z-index:30;left:68px;top:268px;display:flex;align-items:center;gap:20px}
+  #tab i{display:block;width:9px;height:42px;background:#c98a2e;border-radius:1px}
+  #tab b{font-weight:600;font-size:36px;letter-spacing:.42em}
+  #case{position:absolute;z-index:30;left:68px;top:330px;font-size:31px;letter-spacing:.14em;
+        color:rgba(243,238,226,.52);text-transform:uppercase}
+
+  /* ---- शब्द ---- */
+  /* Shorts में शब्द नीचे-बीच में, बड़े. 80% के भीतर, ताकि किसी phone पर कटें नहीं. */
+  #caps{position:absolute;z-index:40;left:10%;right:10%;bottom:430px;text-align:center}
+  .cap{position:absolute;left:0;right:0;bottom:0;font-size:63px;line-height:1.3;
+       letter-spacing:.004em;text-shadow:0 3px 26px rgba(0,0,0,.92)}
+  .cap em{font-style:normal;color:#e8b765}
+
+  #rule{position:absolute;z-index:30;left:68px;right:68px;bottom:330px;height:3px;
+        background:rgba(243,238,226,.14)}
+  #rule span{display:block;height:100%;width:100%;background:#c98a2e;
+             transform:scaleX(0);transform-origin:left}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="51.33"
+     data-width="1080" data-height="1920">
+
+  <div id="shots" data-track-kind="graphics">
+    <canvas class="shot clip" id="con" data-start="0" data-duration="51.33" data-track-index="0" style="z-index:1" width="1080" height="1920"></canvas>
+    <img class="shot clip" id="shot1" data-start="5.1" data-duration="4.66" data-track-index="0" style="z-index:3" src="assets/shot1.jpg" alt="">
+    <video class="shot clip" id="shot2" data-start="9.5" data-duration="4.9" data-track-index="0" style="z-index:4" src="assets/shot2.mp4" muted playsinline></video>
+    <video class="shot clip" id="shot4" data-start="22.19" data-duration="6.13" data-track-index="0" style="z-index:6" src="assets/shot4.mp4" muted playsinline></video>
+    <img class="shot clip" id="shot5" data-start="28.06" data-duration="8.1" data-track-index="0" style="z-index:7" src="assets/shot5.jpg" alt="">
+    <img class="shot clip" id="shot7" data-start="43.98" data-duration="7.22" data-track-index="0" style="z-index:9" src="assets/shot7.jpg" alt="">
+  </div>
+
+  <div id="vig"></div>
+  <div id="tab" class="clip" data-start="0" data-duration="51.33"
+       data-track-index="1"><i></i><b>VERIOVA</b></div>
+  <div id="case" class="clip" data-start="0" data-duration="51.33"
+       data-track-index="1">The night the computer lied</div>
+
+  <div id="caps" data-track-kind="captions">
+    <div class="cap clip" id="cap0" data-start="0.080" data-duration="2.320" data-track-index="2">The screen said: missile<br>launch.</div>
+    <div class="cap clip" id="cap1" data-start="3.120" data-duration="2.000" data-track-index="2">He decided it was lying.</div>
+    <div class="cap clip" id="cap2" data-start="5.360" data-duration="2.160" data-track-index="2">September 1983.</div>
+    <div class="cap clip" id="cap3" data-start="7.600" data-duration="2.080" data-track-index="2">A bunker outside Moscow.</div>
+    <div class="cap clip" id="cap4" data-start="9.760" data-duration="2.640" data-track-index="2">Stanislav Petrov watches<br>the satellites.</div>
+    <div class="cap clip" id="cap5" data-start="12.640" data-duration="2.560" data-track-index="2">After midnight, the system<br>screams.</div>
+    <div class="cap clip" id="cap6" data-start="15.440" data-duration="1.640" data-track-index="2">One American missile.</div>
+    <div class="cap clip" id="cap7" data-start="17.440" data-duration="1.400" data-track-index="2">Then four more.</div>
+    <div class="cap clip" id="cap8" data-start="19.120" data-duration="1.100" data-track-index="2">Five minutes.</div>
+    <div class="cap clip" id="cap9" data-start="20.480" data-duration="3.560" data-track-index="2">That is all he has. He<br>does not report it.</div>
+    <div class="cap clip" id="cap10" data-start="24.320" data-duration="5.040" data-track-index="2">Not because he was<br>certain. He said later he<br>was never sure. It was<br>arithmetic.</div>
+    <div class="cap clip" id="cap11" data-start="29.680" data-duration="3.200" data-track-index="2">A real attack would come<br>as everything at once.</div>
+    <div class="cap clip" id="cap12" data-start="32.880" data-duration="1.100" data-track-index="2">Not five.</div>
+    <div class="cap clip" id="cap13" data-start="34.000" data-duration="3.200" data-track-index="2">And the ground radar saw<br>nothing. He was right.</div>
+    <div class="cap clip" id="cap14" data-start="37.200" data-duration="3.000" data-track-index="2">The satellites had caught<br>sunlight off high clouds.</div>
+    <div class="cap clip" id="cap15" data-start="40.448" data-duration="3.392" data-track-index="2">The system saw the sun,<br>and called it war.</div>
+    <div class="cap clip" id="cap16" data-start="44.240" data-duration="3.520" data-track-index="2">No medal. He was<br>reprimanded — for the<br>paperwork.</div>
+    <div class="cap clip" id="cap17" data-start="48.000" data-duration="2.900" data-track-index="2">He told no one. Not even<br>his wife.</div>
+  </div>
+
+  <div id="rule" class="clip" data-start="0" data-duration="51.33"
+       data-track-index="1"><span id="rulefill"></span></div>
+
+  <audio id="vo" src="assets/vo.wav" data-start="0"
+         data-duration="50.8"></audio>
+</div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { mount as makeConsole } from "./built/console.js";
+
+const TOTAL = 51.33;
+const WINDOWS = [{"from": 0.0, "to": 5.36, "t0": 0.88, "t1": 0.94}, {"from": 14.4, "to": 22.45, "t0": 0.0, "t1": 0.78}, {"from": 36.16, "to": 44.24, "t0": 0.9, "t1": 0.12}];     /* console कब-कब, और उस दौरान t कहाँ से कहाँ */
+
+/* ---- console ---- */
+const cv = document.getElementById("con");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, 1080 / 1920, 0.1, 100);
+const con = makeConsole(THREE, {});
+scene.add(con.group);
+
+/* 9:16 की दूरी चौड़ाई से तय होती है, ऊँचाई से नहीं — खड़े परदे में चौड़ाई ही
+   तंग है. camera इतनी दूर रहे कि पूरी screen चौड़ाई में आ जाए; तब वह बीच में
+   एक पट्टी की तरह बैठती है और ऊपर-नीचे अँधेरा रहता है, जहाँ नाम और शब्द हैं.
+   पास लाने पर सिर्फ़ ПУСК का एक कोना दिखता था. */
+const view = { t: 0, dist: 6.7, side: -0.20, high: 1.15 };
+function drawConsole() {
+  con.set(view.t);
+  con.place(cam, view);
+  renderer.render(scene, cam);
+}
+
+/* ---- timeline ---- */
+const tl = gsap.timeline({ paused: true });
+
+/* हर console खिड़की में t अपने हिसाब से चलता है. बीच में canvas छिप जाता है,
+   इसलिए वहाँ कुछ खींचने की ज़रूरत नहीं. */
+WINDOWS.forEach((w, i) => {
+  tl.set(view, { t: w.t0 }, w.from);
+  tl.to(view, { t: w.t1, duration: Math.max(0.1, w.to - w.from), ease: "none" },
+        w.from);
+});
+tl.eventCallback("onUpdate", drawConsole);
+
+gsap.set("#con", {opacity:1});
+tl.fromTo("#shot1", {opacity:0}, {opacity:1, duration:0.34, ease:"power2.out"}, 5.1);
+tl.fromTo("#shot1", {scale:1.0}, {scale:1.11, duration:4.660, ease:"none"}, 5.1);
+tl.fromTo("#shot2", {opacity:0}, {opacity:1, duration:0.34, ease:"power2.out"}, 9.5);
+tl.fromTo("#shot4", {opacity:0}, {opacity:1, duration:0.34, ease:"power2.out"}, 22.19);
+tl.fromTo("#shot5", {opacity:0}, {opacity:1, duration:0.34, ease:"power2.out"}, 28.06);
+tl.fromTo("#shot5", {scale:1.0}, {scale:1.11, duration:8.100, ease:"none"}, 28.06);
+tl.fromTo("#shot7", {opacity:0}, {opacity:1, duration:0.34, ease:"power2.out"}, 43.98);
+tl.fromTo("#shot7", {scale:1.0}, {scale:1.11, duration:7.220, ease:"none"}, 43.98);
+tl.to("#con", {opacity:1, duration:0.3}, 0.000);
+tl.to("#con", {opacity:1, duration:0.3}, 14.100);
+tl.to("#con", {opacity:1, duration:0.3}, 35.860);
+tl.to("#con", {opacity:0, duration:0.3}, 5.360);
+tl.to("#con", {opacity:0, duration:0.3}, 22.450);
+tl.to("#con", {opacity:0, duration:0.3}, 44.240);
+tl.fromTo("#cap0", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 0.080);
+tl.fromTo("#cap1", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 3.120);
+tl.fromTo("#cap2", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 5.360);
+tl.fromTo("#cap3", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 7.600);
+tl.fromTo("#cap4", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 9.760);
+tl.fromTo("#cap5", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 12.640);
+tl.fromTo("#cap6", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 15.440);
+tl.fromTo("#cap7", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 17.440);
+tl.fromTo("#cap8", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 19.120);
+tl.fromTo("#cap9", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 20.480);
+tl.fromTo("#cap10", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 24.320);
+tl.fromTo("#cap11", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 29.680);
+tl.fromTo("#cap12", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 32.880);
+tl.fromTo("#cap13", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 34.000);
+tl.fromTo("#cap14", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 37.200);
+tl.fromTo("#cap15", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 40.448);
+tl.fromTo("#cap16", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 44.240);
+tl.fromTo("#cap17", {opacity:0, y:16}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 48.000);
+tl.fromTo("#rulefill", {scaleX:0}, {scaleX:1, duration:51.33, ease:"none"}, 0);
+
+tl.time(0, false);
+drawConsole();
+/* HyperFrames रुकी हुई timeline को frame-दर-frame खींचता है — दर्ज करना ज़रूरी है */
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body></html>

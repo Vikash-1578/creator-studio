@@ -1,0 +1,3 @@
+file 'bed0.wav'
+file 'bed1.wav'
+file 'bed2.wav'

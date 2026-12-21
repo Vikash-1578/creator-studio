@@ -1,15 +1,453 @@
 {
- "topic": "Stanislav Petrov and the 1983 Soviet nuclear false alarm",
- "era": "1983, Soviet Union, the Cold War",
- "note": "script लिखने से पहले यही चलता है. यहाँ जो मिलेगा, script उसी पर लिखी जाएगी — उल्टा नहीं.",
- "needs": [
-  {"id": "command-room", "kind": "clip", "want": "एक अँधेरा military command room, चमकती screens",
-   "search": ["dark control room monitors", "radar screen green glow"]},
-  {"id": "officer", "kind": "clip", "want": "वर्दी में एक अकेला आदमी, चेहरा camera की तरफ़ नहीं",
-   "search": ["soldier uniform silhouette night", "man alone corridor dark"]},
-  {"id": "petrov", "kind": "photo", "want": "ख़ुद Stanislav Petrov की असली तस्वीर",
-   "search": ["Stanislav Petrov"]},
-  {"id": "moscow-1983", "kind": "photo", "want": "1983 के आसपास की असली सोवियत जगह",
-   "search": ["Moscow 1983", "Soviet Union 1980s street"]}
- ]
+  "topic": "Stanislav Petrov and the 1983 Soviet nuclear false alarm",
+  "era": "1983, Soviet Union, the Cold War",
+  "note": "script लिखने से पहले यही चलता है. यहाँ जो मिलेगा, script उसी पर लिखी जाएगी — उल्टा नहीं.",
+  "needs": [
+    {
+      "id": "command-room",
+      "kind": "clip",
+      "want": "एक अँधेरा military command room, चमकती screens",
+      "search": [
+        "dark control room monitors",
+        "radar screen green glow"
+      ]
+    },
+    {
+      "id": "officer",
+      "kind": "clip",
+      "want": "वर्दी में एक अकेला आदमी, चेहरा camera की तरफ़ नहीं",
+      "search": [
+        "soldier uniform silhouette night",
+        "man alone corridor dark"
+      ]
+    },
+    {
+      "id": "petrov",
+      "kind": "photo",
+      "want": "ख़ुद Stanislav Petrov की असली तस्वीर",
+      "search": [
+        "Stanislav Petrov"
+      ]
+    },
+    {
+      "id": "moscow-1983",
+      "kind": "photo",
+      "want": "1983 के आसपास की असली सोवियत जगह",
+      "search": [
+        "Moscow 1983",
+        "Soviet Union 1980s street"
+      ]
+    },
+    {
+      "id": "control-room-monitors-screens-oper",
+      "kind": "clip",
+      "want": "control room monitors screens operator",
+      "search": [
+        "control room monitors screens operator",
+        "computer screen data dark"
+      ]
+    },
+    {
+      "id": "dark-room-single-desk-lamp",
+      "kind": "clip",
+      "want": "dark room single desk lamp",
+      "search": [
+        "dark room single desk lamp",
+        "shadow wall night room"
+      ]
+    },
+    {
+      "id": "clock-second-hand-ticking-macro",
+      "kind": "clip",
+      "want": "clock second hand ticking macro",
+      "search": [
+        "clock second hand ticking macro",
+        "wristwatch dial close up"
+      ]
+    },
+    {
+      "id": "military-parade-soldiers-marching",
+      "kind": "clip",
+      "want": "military parade soldiers marching",
+      "search": [
+        "military parade soldiers marching",
+        "army officers uniform formation",
+        "soldiers rank uniform line",
+        "war memorial statue soldiers"
+      ]
+    },
+    {
+      "id": "soviet-flag-hammer-sickle-red",
+      "kind": "photo",
+      "want": "soviet flag hammer sickle red",
+      "search": [
+        "soviet flag hammer sickle red",
+        "red square moscow night",
+        "kremlin tower star"
+      ]
+    },
+    {
+      "id": "locked-metal-cabinet-archive",
+      "kind": "photo",
+      "want": "locked metal cabinet archive",
+      "search": [
+        "locked metal cabinet archive",
+        "padlock chain rust"
+      ]
+    },
+    {
+      "id": "old-wall-calendar-paper-1980s",
+      "kind": "photo",
+      "want": "old wall calendar paper 1980s",
+      "search": [
+        "old wall calendar paper 1980s",
+        "date stamp ink paper",
+        "desk calendar close up"
+      ]
+    },
+    {
+      "id": "cold-war-military-bunker-corridor",
+      "kind": "clip",
+      "want": "cold war military bunker corridor",
+      "search": [
+        "cold war military bunker corridor",
+        "concrete tunnel underground"
+      ]
+    },
+    {
+      "id": "vintage-control-panel-switches-dia",
+      "kind": "clip",
+      "want": "vintage control panel switches dials",
+      "search": [
+        "vintage control panel switches dials",
+        "analog instrument gauges"
+      ]
+    },
+    {
+      "id": "technical-blueprint-drawing-desk",
+      "kind": "photo",
+      "want": "technical blueprint drawing desk",
+      "search": [
+        "technical blueprint drawing desk",
+        "drafting tools ruler compass",
+        "engineering diagram paper"
+      ]
+    },
+    {
+      "id": "satellite-orbit-earth-space",
+      "kind": "clip",
+      "want": "satellite orbit earth space",
+      "search": [
+        "satellite orbit earth space",
+        "spacecraft solar panels"
+      ]
+    },
+    {
+      "id": "radio-telescope-dish-sky",
+      "kind": "photo",
+      "want": "radio telescope dish sky",
+      "search": [
+        "radio telescope dish sky",
+        "antenna rotating night"
+      ]
+    },
+    {
+      "id": "red-telephone-handset-desk",
+      "kind": "clip",
+      "want": "red telephone handset desk",
+      "search": [
+        "red telephone handset desk",
+        "rotary phone dark"
+      ]
+    },
+    {
+      "id": "clock-face-midnight-hands-dark",
+      "kind": "clip",
+      "want": "clock face midnight hands dark",
+      "search": [
+        "clock face midnight hands dark",
+        "night sky moon clouds dark",
+        "dark window night city"
+      ]
+    },
+    {
+      "id": "red-warning-lamp-rotating-dark",
+      "kind": "clip",
+      "want": "red warning lamp rotating dark",
+      "search": [
+        "red warning lamp rotating dark",
+        "siren light flashing night",
+        "emergency light red wall"
+      ]
+    },
+    {
+      "id": "rocket-liftoff-flames-launch",
+      "kind": "clip",
+      "want": "rocket liftoff flames launch",
+      "search": [
+        "rocket liftoff flames launch",
+        "space shuttle launch smoke"
+      ]
+    },
+    {
+      "id": "missile-silo-rockets-military",
+      "kind": "clip",
+      "want": "missile silo rockets military",
+      "search": [
+        "missile silo rockets military",
+        "rocket contrail sky trail",
+        "intercontinental missile parade"
+      ]
+    },
+    {
+      "id": "empty-chair-desk-dark-room",
+      "kind": "photo",
+      "want": "empty chair desk dark room",
+      "search": [
+        "empty chair desk dark room",
+        "still hand on table dark",
+        "abandoned desk shadow"
+      ]
+    },
+    {
+      "id": "man-silhouette-window-thinking",
+      "kind": "photo",
+      "want": "man silhouette window thinking",
+      "search": [
+        "man silhouette window thinking",
+        "dark corridor light end"
+      ]
+    },
+    {
+      "id": "handwritten-numbers-paper-pencil",
+      "kind": "photo",
+      "want": "handwritten numbers paper pencil",
+      "search": [
+        "handwritten numbers paper pencil",
+        "mathematics equations blackboard"
+      ]
+    },
+    {
+      "id": "nuclear-missile-row-military-parad",
+      "kind": "clip",
+      "want": "nuclear missile row military parade",
+      "search": [
+        "nuclear missile row military parade",
+        "warhead silo field",
+        "cold war weapons display"
+      ]
+    },
+    {
+      "id": "empty-night-sky-stars",
+      "kind": "photo",
+      "want": "empty night sky stars",
+      "search": [
+        "empty night sky stars",
+        "dark clouds moon"
+      ]
+    },
+    {
+      "id": "stack-of-paper-documents",
+      "kind": "photo",
+      "want": "stack of paper documents",
+      "search": [
+        "stack of paper documents",
+        "files pile desk office"
+      ]
+    },
+    {
+      "id": "radar-screen-sweep-green",
+      "kind": "clip",
+      "want": "radar screen sweep green",
+      "search": [
+        "radar screen sweep green",
+        "sonar display scope"
+      ]
+    },
+    {
+      "id": "blank-empty-screen-static",
+      "kind": "photo",
+      "want": "blank empty screen static",
+      "search": [
+        "blank empty screen static",
+        "dark monitor off"
+      ]
+    },
+    {
+      "id": "archive-shelves-folders-hand",
+      "kind": "photo",
+      "want": "archive shelves folders hand",
+      "search": [
+        "archive shelves folders hand",
+        "library records boxes"
+      ]
+    },
+    {
+      "id": "sunlight-above-cloud-layer-aerial",
+      "kind": "photo",
+      "want": "sunlight above cloud layer aerial",
+      "search": [
+        "sunlight above cloud layer aerial",
+        "sunrise over clouds plane",
+        "bright clouds from above"
+      ]
+    },
+    {
+      "id": "circuit-board-electronics-macro",
+      "kind": "clip",
+      "want": "circuit board electronics macro",
+      "search": [
+        "circuit board electronics macro",
+        "computer hardware vintage"
+      ]
+    },
+    {
+      "id": "sun-rays-through-clouds",
+      "kind": "clip",
+      "want": "sun rays through clouds",
+      "search": [
+        "sun rays through clouds",
+        "sunrise above cloud layer"
+      ]
+    },
+    {
+      "id": "aerial-farmland-plains-fields",
+      "kind": "photo",
+      "want": "aerial farmland plains fields",
+      "search": [
+        "aerial farmland plains fields",
+        "wheat field wind sky"
+      ]
+    },
+    {
+      "id": "sun-flare-bright-horizon",
+      "kind": "clip",
+      "want": "sun flare bright horizon",
+      "search": [
+        "sun flare bright horizon",
+        "lens flare sunlight sky"
+      ]
+    },
+    {
+      "id": "bare-room-single-chair-lamp",
+      "kind": "photo",
+      "want": "bare room single chair lamp",
+      "search": [
+        "bare room single chair lamp",
+        "empty interrogation table light",
+        "dark room wooden chair"
+      ]
+    },
+    {
+      "id": "soviet-military-medal-close-up",
+      "kind": "photo",
+      "want": "soviet military medal close up",
+      "search": [
+        "soviet military medal close up",
+        "uniform jacket buttons dark",
+        "empty glass display case"
+      ]
+    },
+    {
+      "id": "handwriting-pen-logbook-paper",
+      "kind": "photo",
+      "want": "handwriting pen logbook paper",
+      "search": [
+        "handwriting pen logbook paper",
+        "typewriter page close"
+      ]
+    },
+    {
+      "id": "empty-dusty-office-window-light",
+      "kind": "photo",
+      "want": "empty dusty office window light",
+      "search": [
+        "empty dusty office window light",
+        "abandoned room desk shadow",
+        "quiet room curtain light"
+      ]
+    },
+    {
+      "id": "rain-on-window-night",
+      "kind": "photo",
+      "want": "rain on window night",
+      "search": [
+        "rain on window night",
+        "water drops glass dark"
+      ]
+    },
+    {
+      "id": "door-closing-dark-hallway",
+      "kind": "clip",
+      "want": "door closing dark hallway",
+      "search": [
+        "door closing dark hallway",
+        "corridor shadow door"
+      ]
+    },
+    {
+      "id": "lone-silhouette-dark-corridor",
+      "kind": "clip",
+      "want": "lone silhouette dark corridor",
+      "search": [
+        "lone silhouette dark corridor",
+        "man walking alone night street",
+        "single figure fog dark"
+      ]
+    },
+    {
+      "id": "two-empty-chairs-room",
+      "kind": "photo",
+      "want": "two empty chairs room",
+      "search": [
+        "two empty chairs room",
+        "wedding ring table close"
+      ]
+    },
+    {
+      "id": "kitchen-window-morning-light",
+      "kind": "photo",
+      "want": "kitchen window morning light",
+      "search": [
+        "kitchen window morning light",
+        "home interior quiet room"
+      ]
+    },
+    {
+      "id": "candle-flame-dark-room",
+      "kind": "clip",
+      "want": "candle flame dark room",
+      "search": [
+        "candle flame dark room",
+        "single candle burning"
+      ]
+    },
+    {
+      "id": "old-book-pages-turning",
+      "kind": "photo",
+      "want": "old book pages turning",
+      "search": [
+        "old book pages turning",
+        "newspaper print press"
+      ]
+    },
+    {
+      "id": "earth-from-space-planet",
+      "kind": "clip",
+      "want": "earth from space planet",
+      "search": [
+        "earth from space planet",
+        "globe stars space view"
+      ]
+    },
+    {
+      "id": "dark-empty-room-light",
+      "kind": "clip",
+      "want": "dark empty room light",
+      "search": [
+        "dark empty room light",
+        "shadow silhouette quiet"
+      ]
+    }
+  ]
 }

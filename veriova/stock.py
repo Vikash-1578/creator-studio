@@ -63,14 +63,29 @@ def relevant(query, text):
     return len(hits) >= max(1, (len(want) + 1) // 2)
 
 
-def _download(url, dest):
-    try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=180) as r, open(dest, "wb") as out:
-            shutil.copyfileobj(r, out)
-        return dest.is_file() and dest.stat().st_size > 0
-    except Exception:
-        return False
+def _download(url, dest, tries=5):
+    """फ़ाइल उतारो, और 429 पर रुककर दोबारा माँगो.
+
+    Pixabay का CDN एक के बाद एक माँग पर 429 देता है — खोज की सीमा से अलग सीमा
+    है. पहले यह चुपचाप False लौटाता था, तो illustration और vector "download
+    failed" दिखते थे जबकि फ़ाइल मौजूद थी. अब हर बार दूना इंतज़ार.
+    """
+    wait = 1.5
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=180) as r, open(dest, "wb") as out:
+                shutil.copyfileobj(r, out)
+            if dest.is_file() and dest.stat().st_size > 0:
+                return dest
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
+                return False
+            time.sleep(wait)
+            wait *= 2
+        except Exception:
+            return False
+    return False
 
 
 # आज की दुनिया के निशान. style guide §5a कहता है कि ये 1983 की फ़ाइल का भ्रम
@@ -100,7 +115,20 @@ CACHE = ROOT / "cache" / "pixabay"
 CACHE_HOURS = 24
 
 
-def search_cached(key, query):
+# Pixabay पर एक ही key से चार तरह की चीज़ें मिलती हैं. अब तक हम सिर्फ़ clip
+# उठा रहे थे और बाक़ी तीन छोड़ रखी थीं — हालाँकि illustration और vector वही
+# चीज़ें देते हैं जो किसी असली footage में कभी नहीं मिलतीं: साफ़ चिह्न, नक़्शे,
+# रेखाचित्र. (संगीत और sound effects उनकी website पर हैं, पर /api/audio/ हमारी
+# key को 403 कहता है — उन्हें API से नहीं लिया जा सकता.)
+KINDS = {
+    "clip":         ("https://pixabay.com/api/videos/", {"video_type": "film"}),
+    "photo":        ("https://pixabay.com/api/", {"image_type": "photo"}),
+    "illustration": ("https://pixabay.com/api/", {"image_type": "illustration"}),
+    "vector":       ("https://pixabay.com/api/", {"image_type": "vector"}),
+}
+
+
+def search_cached(key, query, kind="clip", fresh=False):
     """Pixabay का जवाब 24 घंटे रख लो.
 
     एक video कई बार बनती है — query बदलती नहीं, पर हर बार वही खोज दोबारा जाती है.
@@ -108,28 +136,50 @@ def search_cached(key, query):
     जवाब में clip के पते होते हैं, key नहीं — इसलिए cache में कुछ गोपनीय नहीं जाता.
     """
     CACHE.mkdir(parents=True, exist_ok=True)
-    f = CACHE / (hashlib.sha1(query.encode("utf-8")).hexdigest()[:16] + ".json")
-    if f.is_file() and (time.time() - f.stat().st_mtime) < CACHE_HOURS * 3600:
+    tag = f"{kind}:{query}"
+    f = CACHE / (hashlib.sha1(tag.encode("utf-8")).hexdigest()[:16] + ".json")
+    if not fresh and f.is_file() and (time.time() - f.stat().st_mtime) < CACHE_HOURS * 3600:
         try:
             return json.loads(f.read_text(encoding="utf-8")), True
         except json.JSONDecodeError:
             pass              # बिगड़ी हुई फ़ाइल — दोबारा माँग लो
-    url = ("https://pixabay.com/api/videos/?per_page=20&video_type=film"
-           f"&key={urllib.parse.quote(key)}&q={urllib.parse.quote(query)}")
+    base, extra = KINDS[kind]
+    q = urllib.parse.urlencode({**extra, "per_page": 20, "key": key, "q": query})
+    url = f"{base}?{q}"
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
         data = json.loads(r.read().decode("utf-8"))
     f.write_text(json.dumps(data), encoding="utf-8")
     return data, False
 
 
-def pixabay(key, query, dest, skip=0, used=()):
+def pixabay(key, query, dest, skip=0, used=(), kind="clip"):
+    """बाहरी परत: बासी पते मिलने पर खोज ताज़ा करके दोबारा.
+
+    Pixabay तस्वीर का पता pixabay.com/get/<token> के रूप में देता है और वह
+    टोकन कुछ घंटों में मर जाता है. हमारा cache 24 घंटे रखता है, तो दूसरे दिन
+    वही पता 429 लौटाता है और लगता है कि download टूट गया. इसलिए: पहली बार
+    cache से, और नाकाम होने पर एक बार बिना cache के.
+    """
+    got, info = _pixabay_once(key, query, dest, skip, used, kind, fresh=False)
+    if got is None and isinstance(info, str) and "download failed" in info:
+        got, info = _pixabay_once(key, query, dest, skip, used, kind, fresh=True)
+    return got, info
+
+
+def _pixabay_once(key, query, dest, skip=0, used=(), kind="clip", fresh=False):
+    """Pixabay से एक चीज़: clip, photo, illustration या vector.
+
+    छानबीन चारों पर एक जैसी है — पहले "आज का निशान", फिर विषय से मेल. फ़र्क़
+    सिर्फ़ यह है कि clip के लिए videos का पता देखा जाता है और बाक़ी के लिए
+    तस्वीर का.
+    """
     try:
-        data, _hit = search_cached(key, query)
+        data, _hit = search_cached(key, query, kind, fresh=fresh)
     except Exception as e:
         return None, f"Pixabay failed: {type(e).__name__} {getattr(e, 'code', '')}".strip()
     hits = (data.get("hits") or [])[skip:]
     if not hits:
-        return None, f"Pixabay: no clip #{skip + 1} for {query!r}"
+        return None, f"Pixabay: no {kind} #{skip + 1} for {query!r}"
     for h in hits:
         if h.get("pageURL", "") in used:
             continue          # यह clip किसी और beat पर पहले ही चल चुकी है
@@ -140,14 +190,28 @@ def pixabay(key, query, dest, skip=0, used=()):
             continue          # आज की चीज़ें — 1983 की फ़ाइल में नहीं चलेंगी
         if not relevant(query, tags + " " + page.replace("-", " ")):
             continue
-        for name in ("medium", "large", "small"):
-            v = (h.get("videos") or {}).get(name) or {}
-            if v.get("url") and (v.get("width") or 0) >= 1280:
-                if not _download(v["url"], dest):
-                    return None, "Pixabay: download failed"
-                return dest, {"source": "Pixabay", "author": h.get("user", "unknown"),
-                              "page": h.get("pageURL", ""), "tags": tags,
-                              "license": "Pixabay Content License"}
+        meta = {"source": "Pixabay", "author": h.get("user", "unknown"),
+                "page": page, "tags": tags, "kind": kind,
+                "license": "Pixabay Content License"}
+        if kind == "clip":
+            for name in ("medium", "large", "small"):
+                v = (h.get("videos") or {}).get(name) or {}
+                if v.get("url") and (v.get("width") or 0) >= 1280:
+                    if not _download(v["url"], dest):
+                        return None, "Pixabay: download failed"
+                    return dest, meta
+            continue
+        # vector के साथ SVG भी आता है — वही चाहिए, क्योंकि उसे किसी भी नाप पर
+        # खींचा जा सकता है और रंग बदले जा सकते हैं.
+        url = (h.get("vectorURL") if kind == "vector" else None) \
+            or h.get("largeImageURL") or h.get("webformatURL")
+        if not url:
+            continue
+        if (h.get("imageWidth") or 0) < 900 and kind != "vector":
+            continue
+        if not _download(url, dest.with_suffix(pathlib_suffix(url))):
+            return None, "Pixabay: download failed"
+        return dest.with_suffix(pathlib_suffix(url)), meta
     return None, f"Pixabay: nothing on-topic for {query!r}"
 
 
@@ -155,7 +219,7 @@ def pathlib_suffix(url):
     """तस्वीर के पते से उसका extension, वरना .jpg."""
     tail = url.split("?")[0].rsplit("/", 1)[-1]
     ext = ("." + tail.rsplit(".", 1)[-1].lower()) if "." in tail else ""
-    return ext if ext in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
+    return ext if ext in (".jpg", ".jpeg", ".png", ".webp", ".svg") else ".jpg"
 
 
 # Wikimedia अपने नियमों में कहता है कि हर client अपनी पहचान दे. इसमें user या

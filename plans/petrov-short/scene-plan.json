@@ -1,0 +1,20 @@
+{
+  "title": "VERIOVA",
+  "case": "The night the computer lied",
+  "audio": "vo.wav",
+  "words": "words.json",
+  "note": "Shorts 9:16. पहला फ़्रेम ही सबसे तेज़ चीज़ है — अँगूठा एक सेकंड में तय करता है.",
+  "shots": [
+    { "from": 0.0,  "to": 5.36, "use": "console", "t": [0.88, 0.94],
+      "why": "hook — screen पहले से जल रही है, वही पहला फ़्रेम" },
+    { "from": 5.36, "to": 9.76, "use": "evidence", "id": "moscow-1983-2" },
+    { "from": 9.76, "to": 14.40, "use": "evidence", "id": "command-room-1" },
+    { "from": 14.40, "to": 22.45, "use": "console", "t": [0.0, 0.78],
+      "why": "अलार्म असल में यहाँ बजता है — एक निशान, फिर चार" },
+    { "from": 22.45, "to": 28.32, "use": "evidence", "id": "command-room-3" },
+    { "from": 28.32, "to": 36.16, "use": "evidence", "id": "moscow-1983-1" },
+    { "from": 36.16, "to": 44.24, "use": "console", "t": [0.9, 0.12],
+      "why": "वह सही था — निशान उल्टे क्रम में बुझते हैं" },
+    { "from": 44.24, "to": 51.2, "use": "evidence", "id": "petrov-1" }
+  ]
+}

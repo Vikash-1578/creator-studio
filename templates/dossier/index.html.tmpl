@@ -12,6 +12,13 @@
 <script src="vendor/topojson-client.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <style>
+  /* देवनागरी: Windows का Nirmala UI headless Chrome में नहीं होता, इसलिए
+     font साथ भेजा जाता है. अंग्रेज़ी पर इसका कोई असर नहीं — Georgia पहले आता
+     है और देवनागरी के अक्षर उसमें हैं ही नहीं, तो browser ख़ुद नीचे गिरता है. */
+  @font-face{font-family:"Noto Sans Devanagari";
+    src:url("assets/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+    font-weight:100 900;font-display:block}
+
 __STYLE__
 
 /* ---- इस composition का अपना layout (system styles ऊपर से आते हैं) ---- */
@@ -21,7 +28,7 @@ __STYLE__
 
 #title { position:absolute; left:0; right:0; top:360px; text-align:center; }
 .mask { overflow:hidden; display:block; }
-#t1 { font-family:Georgia,"Times New Roman",serif; font-size:132px; letter-spacing:.05em;
+#t1 { font-family:Georgia, "Noto Sans Devanagari","Times New Roman",serif; font-size:132px; letter-spacing:.05em;
   color:var(--ink-light); line-height:1.08; padding-bottom:12px;
   text-shadow:0 6px 40px rgba(0,0,0,.65); }
 #t2 { margin-top:24px; font-family:"Courier New",Consolas,monospace; font-size:32px;
@@ -45,7 +52,7 @@ __STYLE__
   padding:26px 34px 28px; }
 #close .c1 { font-family:"Courier New",Consolas,monospace; font-size:var(--floor);
   letter-spacing:.24em; text-transform:uppercase; color:#4d463a; }
-#close .c2 { margin-top:14px; font-family:Georgia,serif; font-size:44px; color:var(--ink); }
+#close .c2 { margin-top:14px; font-family:Georgia, "Noto Sans Devanagari",serif; font-size:44px; color:var(--ink); }
 #close .c2 em { font-style:normal; background:rgba(192,57,43,.16);
   box-shadow:inset 0 -3px 0 var(--stamp); padding:0 6px; }
 </style>

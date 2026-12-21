@@ -135,12 +135,15 @@ def fit(src, dest, seconds):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan")
+    ap.add_argument("--lang", default="en", choices=["en", "hi"],
+                    help="captions किस ज़बान के मानकों पर बँटें")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--min-luma", type=float, default=30.0)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--reuse-clips", action="store_true",
                     help="पहले से उतरी clips दोबारा इस्तेमाल करो (API न पुकारो)")
     a = ap.parse_args()
+    CAP.use(a.lang)
 
     for p in (Path(a.plan), TOPO, STYLE, TMPL):
         if not p.is_file():
@@ -171,6 +174,12 @@ def main():
             except PermissionError:
                 print(f"WARNING: in use, left alone: {child}")
     (out / "assets").mkdir(parents=True, exist_ok=True)
+    # देवनागरी वाला font साथ जाए, वरना --lang hi में डिब्बे दिखते हैं
+    fsrc = ROOT / "assets" / "fonts"
+    if fsrc.is_dir():
+        (out / "assets" / "fonts").mkdir(parents=True, exist_ok=True)
+        for ttf in fsrc.glob("*.ttf"):
+            shutil.copy2(ttf, out / "assets" / "fonts" / ttf.name)
 
     # libraries project के अंदर रख दो, ताकि यह folder अपने आप में पूरा रहे:
     # न CDN पर भरोसा, न render के वक़्त network की ज़रूरत.

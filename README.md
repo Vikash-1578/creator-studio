@@ -89,10 +89,18 @@ HyperFrames, ElevenLabs, Pixabay), और **हर एक को सोचा-�
 हर video इन्हीं कदमों से बनेगी। हर कदम की अपनी file होगी, ताकि काम किसी एक demo पर न
 टिके और हर बार दोहराया जा सके।
 
-### 1. पहले channel देखो, फिर काम शुरू
-हर video से **पहले** YouTube channel का data देखना है (YouTube Data API + Analytics):
-चैनल कैसा चल रहा है, कौन-सी video चली और कौन-सी नहीं, कहाँ लोग छोड़ देते हैं, क्या सुधारना
-है। उसी समझ के हिसाब से विषय, hook, लंबाई और look तय होंगे। यह कदम छोड़ना नहीं है।
+### 1. पहले channel देखो, फिर काम शुरू  ✅ बना
+```
+python scripts/publish.py --login          # सिर्फ़ पहली बार
+python scripts/channel_check.py --json plans/<name>/channel.json
+```
+अपनी ही पिछली फ़िल्मों से तीन बातें निकलती हैं: कौन से विषय चले, कितनी लंबी
+फ़िल्में चलीं, और **किस दिन-किस घंटे चढ़ाई गई फ़िल्मों ने औसत से ज़्यादा पाया**।
+तीसरी ही "सही समय" है — वही `publish.py --publish-at` में जाता है।
+
+Analytics API की अलग अनुमति नहीं ली: `publishedAt` और `viewCount` सार्वजनिक हैं
+और उन्हीं से हिसाब बन जाता है। 10 से कम videos हों तो script साफ़ कह देती है कि
+अभी समय पर कुछ कहना जल्दबाज़ी है — अंदाज़ा नहीं लगाती।
 
 ### 2. Research
 `python scripts/research.py "<topic>" --claims claims.txt -o sources.json` और fact-check
@@ -188,13 +196,37 @@ ElevenLabs से voice, **with-timestamps** विकल्प के साथ
 बनें (सुनकर दोबारा पहचानने की ज़रूरत नहीं)। साथ में `.srt` file भी बने — YouTube पर
 चढ़ाने और खोज में आने के लिए।
 
-### 6. Hindi videos
-- Font: **Noto Sans Devanagari** या **Mukta** (दोनों open licence)
-- WhisperX पर **large-v3** model, क्योंकि छोटे model हिंदी पर कमज़ोर हैं
-- **"।" (दंड)** को वाक्य के अंत की तरह संभालना है — captions वहीं टूटें, बीच में नहीं
+### 6. Hindi videos  ✅ बना
+हर builder में `--lang hi`:
+```
+python scripts/voiceover.py plans/x/script.md -o plans/x --mood "hi warm"
+python scripts/build_short.py plans/x/scene-plan.json -o projects/x --lang hi
+```
+- आवाज़ें: `hi warm` (Arjun), `hi steady` (Raghav), `hi suspense` (Viraj)
+- Font: **Noto Sans Devanagari** `assets/fonts/` में, हर project में अपने-आप जाता है
+  (Windows का Nirmala UI headless Chrome में नहीं होता)
+- captions **14.5 अक्षर/सेकंड**, हद 17 — Netflix का Hindi Timed Text Style Guide।
+  अंग्रेज़ी के 17/20 से कम, क्योंकि देवनागरी में मात्राएँ ऊपर-नीचे लगती हैं
+- WhisperX पर **large-v3**, क्योंकि छोटे model हिंदी पर कमज़ोर हैं
 
-### 7. Music और SFX
-`python scripts/mix_audio.py <vo.wav> --music bed.mp3 -o mixed.wav`
+### 7. Music और SFX  ✅ बना
+```
+python scripts/soundtrack.py plans/<name> --voice plans/<name>/vo.wav -o plans/<name>/mix.wav
+```
+`plans/<name>/sound.json` पढ़कर पूरा sound एक बार में बनता है — bed के टुकड़े
+जुड़ते हैं, मौक़े की आवाज़ें अपनी जगह बैठती हैं, और सब आवाज़ के नीचे मिल जाता है।
+
+**आवाज़ें ख़रीदी नहीं, बनाई जाती हैं** (`veriova/sound.py`)। वजह वही है जो 3D की
+है: stock का "whoosh" हर channel में एक जैसा बजता है, जबकि Oko के console का
+अलार्म असल में एक सुर था — 800 Hz, चार बार प्रति सेकंड। आठ जनरेटर हैं: `bed`,
+`pulse`, `riser`, `oko-alarm`, `mains-hum` (सोवियत बिजली 50 Hz), `relay-click`,
+`paper`, `sub-hit`। सब ffmpeg के lavfi पर — न कोई install, न licence।
+
+(Pixabay की audio API हमारी key को 403 कहती है; vidIQ का संगीत 25 credits
+माँगता है जबकि खाते में 15 हैं। इसलिए यह रास्ता।)
+
+नीचे का हिस्सा, जो `soundtrack.py` ख़ुद बुलाता है:
+`python scripts/mix_audio.py <vo.wav> --music bed.wav -o mixed.wav`
 
 असली काम **ducking** है: बोलते समय संगीत अपने आप नीचे, चुप्पी में भर आए। ffmpeg
 का `sidechaincompress` — आवाज़ ही वह हाथ है जो संगीत दबाती है। attack 12ms (बोलते
@@ -206,9 +238,17 @@ Sound effects `--sfx 12.4:whoosh.wav` से उस पल पर। आख़�
 `--tone` से एक सादा drone बन जाता है — सिर्फ़ जाँचने के लिए, असली video के लिए नहीं।
 
 
-### 8. Shorts
-9:16 (**1080x1920**) के अपने templates। Shorts landscape video को काटकर नहीं बनेंगे;
-उनका अपना ढाँचा होगा।
+### 8. Shorts  ✅ बना
+```
+python scripts/build_short.py plans/<name>/scene-plan.json -o projects/<name>
+```
+9:16 (**1080×1920**) का अपना template — landscape काटकर नहीं। हद **59 सेकंड**:
+60 से ऊपर का Short copyright claim पड़ने पर पूरी दुनिया में बंद हो जाता है।
+
+सुरक्षित जगह: ऊपर ~13% और नीचे ~20% में YouTube के अपने बटन आते हैं, इसलिए सब
+कुछ बीच की पट्टी में। captions 26 अक्षर प्रति पंक्ति (लंबी फ़िल्म के 42 नहीं —
+परदा एक तिहाई चौड़ा है और अक्षर दोगुने बड़े)। हर जड़ तस्वीर पर बहुत धीमा खिंचाव,
+वरना `dead_stretch` आती है और frame मरा हुआ लगता है।
 
 ### 9. Credits और cache
 - हर video का `credits.json` — कौन-सा clip, किसका, किस licence पर। यही description में जाएगा।
@@ -234,9 +274,18 @@ Sound effects `--sfx 12.4:whoosh.wav` से उस पल पर। आख़�
 50 MB से बड़ी निकले तो script चेतावनी देती है (YouTube की असली हद यही है) — YouTube उससे बड़ी नहीं लेता।
 
 
-### 12. Publish
-- Upload YouTube Data API से
-- **सही समय पर**: जब चैनल के दर्शक सबसे ज़्यादा online हों (Analytics से तय हो)
+### 12. Publish  ✅ बना
+```
+python scripts/publish.py renders/x.mp4 --plan plans/x \
+       --thumbnail renders/x.jpg --publish-at 2027-01-05T14:00:00Z
+```
+क्रम जान-बूझकर ऐसा है: **private पर चढ़ाओ → `videos.list` से जाँचो → thumbnail
+लगाओ → तभी खोलो**। YouTube का अपना default `public` है, इसलिए `privacyStatus`
+हर बार भेजा जाता है — एक अधूरी फ़िल्म ग़लती से सबके सामने नहीं जानी चाहिए।
+
+कोई नया package नहीं लगा (`veriova/youtube.py` सीधे urllib पर है)। OAuth की
+फ़ाइलें `secrets/` में रहती हैं, जो gitignored है।
+- **सही समय पर**: `channel_check.py` के `best_slot` से, अंदाज़े से नहीं
 - **मेरी हाँ के बाद ही।** Agent सब बना ले, पर YouTube पर publish तभी हो जब मैं एक बार
   देखकर हाँ कह दूँ। बिना मेरी हाँ के कुछ भी live नहीं जाएगा।
 

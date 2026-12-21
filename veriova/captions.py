@@ -28,6 +28,27 @@ LINE_CHARS = 42      # Netflix: एक पंक्ति
 MAX_CHARS = 84       # दो पंक्ति
 GAP = 0.0            # दो captions एक साथ दिखती ही नहीं, इसलिए झिरी बेकार है
 
+# हर ज़बान की अपनी रफ़्तार. Netflix का Hindi Timed Text Style Guide भी एक पंक्ति
+# में 42 अक्षर ही रखता है, पर पढ़ने की हद 17 अक्षर/सेकंड है — अंग्रेज़ी के 20 से
+# कम. देवनागरी में मात्राएँ ऊपर-नीचे लगती हैं, आँख को हर अक्षर पर ज़्यादा रुकना
+# पड़ता है. इसलिए निशाना भी नीचे खिसकता है.
+LANGS = {
+    "en": {"CPS_GOOD": 17.0, "CPS_MAX": 20.0, "LINE_CHARS": 42, "MAX_CHARS": 84},
+    "hi": {"CPS_GOOD": 14.5, "CPS_MAX": 17.0, "LINE_CHARS": 42, "MAX_CHARS": 84},
+}
+
+
+def use(lang):
+    """पूरे module को एक ज़बान के मानकों पर कर दो.
+
+    builders शुरू में एक बार यह बुलाते हैं. constants बदलते हैं, तरीक़ा नहीं —
+    तोड़ने और नापने का कोड एक ही रहता है, चाहे ज़बान कोई भी हो.
+    """
+    g = globals()
+    for k, v in LANGS.get(lang, LANGS["en"]).items():
+        g[k] = v
+    return lang if lang in LANGS else "en"
+
 
 def hf_floor(n_words: int) -> float:
     """HyperFrames का line_unread नियम."""

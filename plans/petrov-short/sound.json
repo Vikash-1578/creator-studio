@@ -1,0 +1,18 @@
+{
+  "key": "a_minor",
+  "bed": [
+    {"at": 0,     "until": 22.45, "swell": 0.15},
+    {"at": 22.45, "until": 36.16, "swell": 0.55},
+    {"at": 36.16, "until": 51.33, "swell": 0.0}
+  ],
+  "cues": [
+    {"at": 0.10,  "what": "oko-alarm", "secs": 2.2},
+    {"at": 0.10,  "what": "mains-hum", "secs": 5.4},
+    {"at": 5.36,  "what": "paper"},
+    {"at": 14.40, "what": "relay-click"},
+    {"at": 16.70, "what": "oko-alarm", "secs": 5.0},
+    {"at": 22.45, "what": "sub-hit"},
+    {"at": 36.16, "what": "relay-click"},
+    {"at": 44.24, "what": "paper"}
+  ]
+}

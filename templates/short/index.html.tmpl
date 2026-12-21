@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · short</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+  /* देवनागरी: Windows का Nirmala UI headless Chrome में नहीं होता, इसलिए
+     font साथ भेजा जाता है. अंग्रेज़ी पर इसका कोई असर नहीं — Georgia पहले आता
+     है और देवनागरी के अक्षर उसमें हैं ही नहीं, तो browser ख़ुद नीचे गिरता है. */
+  @font-face{font-family:"Noto Sans Devanagari";
+    src:url("assets/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+    font-weight:100 900;font-display:block}
+
+  html,body{margin:0;width:100%;height:100%;background:#15130f;overflow:hidden}
+  #root{width:100%;height:100%;position:relative;
+        font-family:Georgia, "Noto Sans Devanagari",'Times New Roman',serif;color:#f3eee2}
+
+  /* ---- परदा ---- */
+  /* घड़ी media पर ही लगती है, किसी लपेटने वाले div पर नहीं — HyperFrames
+     तभी उसका चलना अपने हाथ में लेता है. */
+  .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+        display:block;filter:saturate(.62) contrast(1.06) brightness(.82)}
+  /* ऊपर और नीचे अँधेरा — नीचे शब्दों के लिए, ऊपर tab के लिए */
+  #vig{position:absolute;inset:0;pointer-events:none;z-index:20;
+       background:
+         linear-gradient(180deg,rgba(10,9,7,.88) 0%,rgba(10,9,7,.60) 16%,rgba(10,9,7,0) 28%),
+         linear-gradient(0deg,rgba(8,7,6,.97) 0%,rgba(8,7,6,.90) 26%,rgba(8,7,6,.50) 42%,rgba(8,7,6,0) 58%),
+         radial-gradient(120% 68% at 50% 44%,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 100%)}
+
+  /* ---- ऊपर का निशान ---- */
+  #tab{position:absolute;z-index:30;left:68px;top:268px;display:flex;align-items:center;gap:20px}
+  #tab i{display:block;width:9px;height:42px;background:#c98a2e;border-radius:1px}
+  #tab b{font-weight:600;font-size:36px;letter-spacing:.42em}
+  #case{position:absolute;z-index:30;left:68px;top:330px;font-size:31px;letter-spacing:.14em;
+        color:rgba(243,238,226,.52);text-transform:uppercase}
+
+  /* ---- शब्द ---- */
+  /* Shorts में शब्द नीचे-बीच में, बड़े. 80% के भीतर, ताकि किसी phone पर कटें नहीं. */
+  #caps{position:absolute;z-index:40;left:10%;right:10%;bottom:430px;text-align:center}
+  .cap{position:absolute;left:0;right:0;bottom:0;font-size:63px;line-height:1.3;
+       letter-spacing:.004em;text-shadow:0 3px 26px rgba(0,0,0,.92)}
+  .cap em{font-style:normal;color:#e8b765}
+
+  #rule{position:absolute;z-index:30;left:68px;right:68px;bottom:330px;height:3px;
+        background:rgba(243,238,226,.14)}
+  #rule span{display:block;height:100%;width:100%;background:#c98a2e;
+             transform:scaleX(0);transform-origin:left}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__"
+     data-width="1080" data-height="1920">
+
+  <div id="shots" data-track-kind="graphics">
+__SHOTS_HTML__
+  </div>
+
+  <div id="vig"></div>
+  <div id="tab" class="clip" data-start="0" data-duration="__TOTAL__"
+       data-track-index="1"><i></i><b>__TITLE__</b></div>
+  <div id="case" class="clip" data-start="0" data-duration="__TOTAL__"
+       data-track-index="1">__CASE__</div>
+
+  <div id="caps" data-track-kind="captions">
+__CAPS_HTML__
+  </div>
+
+  <div id="rule" class="clip" data-start="0" data-duration="__TOTAL__"
+       data-track-index="1"><span id="rulefill"></span></div>
+
+  <audio id="vo" src="assets/__AUDIO__" data-start="0"
+         data-duration="__AUDIO_DUR__"></audio>
+</div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { mount as makeConsole } from "./built/console.js";
+
+const TOTAL = __TOTAL__;
+const WINDOWS = __CONSOLE_JSON__;     /* console कब-कब, और उस दौरान t कहाँ से कहाँ */
+
+/* ---- console ---- */
+const cv = document.getElementById("con");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, 1080 / 1920, 0.1, 100);
+const con = makeConsole(THREE, {});
+scene.add(con.group);
+
+/* 9:16 की दूरी चौड़ाई से तय होती है, ऊँचाई से नहीं — खड़े परदे में चौड़ाई ही
+   तंग है. camera इतनी दूर रहे कि पूरी screen चौड़ाई में आ जाए; तब वह बीच में
+   एक पट्टी की तरह बैठती है और ऊपर-नीचे अँधेरा रहता है, जहाँ नाम और शब्द हैं.
+   पास लाने पर सिर्फ़ ПУСК का एक कोना दिखता था. */
+const view = { t: 0, dist: 6.7, side: -0.20, high: 1.15 };
+function drawConsole() {
+  con.set(view.t);
+  con.place(cam, view);
+  renderer.render(scene, cam);
+}
+
+/* ---- timeline ---- */
+const tl = gsap.timeline({ paused: true });
+
+/* हर console खिड़की में t अपने हिसाब से चलता है. बीच में canvas छिप जाता है,
+   इसलिए वहाँ कुछ खींचने की ज़रूरत नहीं. */
+WINDOWS.forEach((w, i) => {
+  tl.set(view, { t: w.t0 }, w.from);
+  tl.to(view, { t: w.t1, duration: Math.max(0.1, w.to - w.from), ease: "none" },
+        w.from);
+});
+tl.eventCallback("onUpdate", drawConsole);
+
+__TWEENS__
+
+tl.time(0, false);
+drawConsole();
+/* HyperFrames रुकी हुई timeline को frame-दर-frame खींचता है — दर्ज करना ज़रूरी है */
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body></html>
