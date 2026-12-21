@@ -300,6 +300,13 @@ def main():
             except PermissionError:
                 print(f"WARNING: in use, left alone: {child}")
     (out / "assets").mkdir(parents=True, exist_ok=True)
+
+    # libraries project के अंदर रख दो, ताकि यह folder अपने आप में पूरा रहे:
+    # न CDN पर भरोसा, न render के वक़्त network की ज़रूरत.
+    vend = out / "vendor"
+    vend.mkdir(exist_ok=True)
+    for f in sorted((ROOT / "vendor").glob("*.js")):
+        shutil.copy2(f, vend / f.name)
     for n, data in keep.items():
         (out / "assets" / n).write_bytes(data)
 

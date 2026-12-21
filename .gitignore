@@ -24,3 +24,4 @@ tools/
 # Generated projects: code (index.html, meta.json) रहेगा, media और build artifacts नहीं
 projects/*/assets/
 projects/*/.hyperframes/
+projects/*/vendor/

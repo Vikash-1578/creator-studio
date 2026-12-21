@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080" />
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js","three/":"https://cdn.jsdelivr.net/npm/three@0.182.0/"}}</script>
+<!-- libraries project के अंदर रहती हैं, CDN से नहीं आतीं: वरना d3-geo का एक
+     छोटा सा update चुपचाप projection बदल देता और वही video दोबारा बनाने पर
+     अलग निकलता. render के वक़्त network की ज़रूरत भी नहीं पड़ती. -->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <style>
 /* ===========================================================================
    VERIOVA — "खुली फ़ाइल" (open case file / documentary dossier)
@@ -428,6 +431,18 @@ globe.add(ring);
 
 const state = { lon: 24, lat: 12, dist: 4.6, route: 0, pulse: 0, usa: 0 };
 
+/* globe की अपनी timeline, main से अलग और हमेशा रुकी हुई.
+
+   पहले globe के tween सीधे main timeline पर थे और हम उन्हें main के onUpdate
+   में पढ़ते थे — यह मानकर कि onUpdate बच्चों के चलने के बाद आता है. GSAP कहीं
+   लिखकर नहीं देता कि क्रम यही रहेगा, और seek वाले render में एक फ़्रेम पीछे
+   रह जाना दिखाई देता है.
+
+   अब क्रम हमारे हाथ में है: onUpdate में पहले इसे उसी समय पर ले जाते हैं
+   (gtl.time(t, false) — मान तुरंत बैठ जाते हैं, callback नहीं चलते), फिर
+   अगली ही पंक्ति में globe बनाते हैं. किसी अनलिखे क्रम पर भरोसा नहीं. */
+const gtl = gsap.timeline({ paused: true });
+
 function drawGlobe() {
   const p = (90 - state.lat) * Math.PI / 180, t = (state.lon + 180) * Math.PI / 180;
   cam.position.set(-state.dist * Math.sin(p) * Math.cos(t),
@@ -492,15 +507,17 @@ BEATS.forEach((b, i) => {
 
 /* ---------- 5. नक़्शा ठीक उसी पल, जब "country" कहा जाता है ---------- */
 tl.fromTo("#exh", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T_COUNTRY - 1.5)
-  .fromTo(state, { lon: 24, lat: 12, dist: 4.6 },
+  .fromTo("#chip", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, T_COUNTRY + 0.1)
+  .to("#chip", { opacity: 0, duration: 0.3, ease: "power2.in" }, T_ASK2 - 0.45)
+  .to("#exh", { opacity: 0, duration: 0.45, ease: "power2.in" }, T_EXH_OUT);
+
+/* globe के अपने tween — main पर नहीं, gtl पर; समय वही रहता है */
+gtl.fromTo(state, { lon: 24, lat: 12, dist: 4.6 },
     { lon: FOCUS[0], lat: FOCUS[1], dist: 2.75, duration: 1.5, ease: "power2.inOut" }, T_COUNTRY - 1.5)
   .fromTo(state, { usa: 0 }, { usa: 1, duration: 0.22, ease: "power2.out" }, T_COUNTRY)
   .to(state, { dist: 3.25, lon: FOCUS[0] - 14, duration: 5.2, ease: "sine.inOut" }, T_COUNTRY + 0.6)
   .fromTo(state, { pulse: 0 }, { pulse: 1, duration: 1.1, ease: "power2.out" }, T_COUNTRY)
-  .fromTo("#chip", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, T_COUNTRY + 0.1)
-  .to("#chip", { opacity: 0, duration: 0.3, ease: "power2.in" }, T_ASK2 - 0.45)
-  .fromTo(state, { route: 0 }, { route: 1, duration: 1.7, ease: "power2.inOut" }, T_ASK2)
-  .to("#exh", { opacity: 0, duration: 0.45, ease: "power2.in" }, T_EXH_OUT);
+  .fromTo(state, { route: 0 }, { route: 1, duration: 1.7, ease: "power2.inOut" }, T_ASK2);
 
 /* ---------- 6. हर मोड़ पर नई फ़ाइल ---------- */
 TURNS.forEach((tn, i) => {
@@ -519,17 +536,19 @@ tl.to("#caps", { opacity: 0, duration: 0.3, ease: "power2.in" }, T_END + 0.47)
 
 tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
 
-/* redraw children के बाद चले, वरना seek पर globe एक कदम पीछे रह जाता है */
 tl.eventCallback("onUpdate", () => {
   const t = tl.time();
   for (let i = 0; i < LINES.length; i++) {
     lineEls[i].classList.toggle("on", t >= LINES[i].s && t < LINES[i].e);
   }
-  drawGlobe();
+  gtl.time(t, false);   /* पहले globe के मान इसी पल पर बैठाओ... */
+  drawGlobe();          /* ...फिर बनाओ. क्रम साफ़, किसी अनुमान पर नहीं. */
 });
 
 window.__timelines["main"] = tl;
-tl.seek(0);
+tl.time(0, false);
+gtl.time(0, false);
+drawGlobe();
 </script>
 </body>
 </html>
