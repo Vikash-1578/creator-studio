@@ -15,6 +15,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from veriova import captions as CAP  # noqa: E402
+# खोज, "आज के निशान" की छानबीन और उतारना — सब एक ही जगह (veriova/stock.py),
+# ताकि script लिखने से पहले भी वही चले (scripts/evidence.py) और build में भी.
+from veriova.stock import (                       # noqa: E402
+    UA, BANNED, modern, relevant, tokens, pixabay, search_cached,
+    pathlib_suffix, _download, commons,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPO = ROOT / "data" / "countries-110m.json"
@@ -25,46 +31,6 @@ LEAD = 0.30          # clip अपने beat से इतना पहले �
 FOCUS = (-98.0, 39.0)
 ROUTES = [("London", -0.13, 51.51), ("Mexico City", -99.13, 19.43),
           ("Brasilia", -47.93, -15.78), ("Reykjavik", -21.94, 64.15)]
-
-# Pixabay बिना User-Agent की request को 403 देता है. जानबूझकर generic:
-# इसमें user या project का नाम बाहर नहीं जाता.
-UA = {"User-Agent": "Mozilla/5.0 (compatible; media-fetch/1.0)"}
-
-
-STOP = {"the", "and", "with", "from", "into", "over", "slow", "motion", "footage",
-        "video", "shot", "view", "background", "closeup", "close"}
-
-
-def stem(w):
-    """बहुत हल्की stemming — walking/walks -> walk. इससे ज़्यादा चालाकी की ज़रूरत नहीं."""
-    if len(w) > 5 and w.endswith("ing"): return w[:-3]
-    if len(w) > 4 and w.endswith("ed"):  return w[:-2]
-    if len(w) > 4 and w.endswith("es"):  return w[:-2]
-    if len(w) > 3 and w.endswith("s"):   return w[:-1]
-    return w
-
-
-def tokens(text):
-    return {stem(w) for w in "".join(ch if ch.isalnum() else " " for ch in (text or "").lower()).split()
-            if len(w) >= 4 and w not in STOP}
-
-
-def relevant(query, text):
-    """clip वाक़ई उसी विषय की है या नहीं.
-
-    Pixabay कुछ न मिलने पर असंबंधित नतीजे लौटा देता है, इसलिए यह जाँच ज़रूरी है.
-    शुरू में prefix से मिलाया था, पर वह बहुत ढीला निकला: "community" ने
-    "communication" से और "working" ने "work" से मेल खा लिया, और typing तथा
-    social-media की clips "volunteers working together" के लिए पास हो गईं.
-    इसलिए अब पूरा शब्द (stem के बाद) मिलना चाहिए — और query जितनी लंबी,
-    उतने ज़्यादा शब्द.
-    """
-    want = tokens(query)
-    if not want:
-        return True
-    hits = want & tokens(text)
-    return len(hits) >= max(1, (len(want) + 1) // 2)
-
 
 def _plain(w):
     return "".join(ch for ch in w.lower() if ch.isalnum())
@@ -102,101 +68,6 @@ def read_env(path):
                 k, v = line.split("=", 1)
                 out[k.strip()] = v.strip()
     return out
-
-
-def _download(url, dest):
-    try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=180) as r, open(dest, "wb") as out:
-            shutil.copyfileobj(r, out)
-        return dest.is_file() and dest.stat().st_size > 0
-    except Exception:
-        return False
-
-
-# आज की दुनिया के निशान. style guide §5a कहता है कि ये 1983 की फ़ाइल का भ्रम
-# तोड़ देते हैं, पर अब तक यह नियम सिर्फ़ लिखा था — clip चुनते समय लागू नहीं होता था.
-# frame-जाँच ने पकड़ा: "Petrov does not report it" पर नेलपॉलिश लगे हाथ में
-# smartphone, "the satellite system was new" पर hoodie पहने coder.
-BANNED = {
-    "smartphone", "iphone", "android", "mobilephone", "cellphone", "laptop",
-    "notebook", "keyboard", "tablet", "touchscreen", "headphones", "earphones",
-    "office", "business", "businessman", "businesswoman", "meeting", "startup",
-    "coding", "code", "programming", "programmer", "developer", "software",
-    "website", "internet", "socialmedia", "app", "selfie", "influencer",
-    "graffiti", "streetart", "tattoo", "sneakers", "jeans", "hoodie",
-    "shopping", "supermarket", "traffic", "highway", "drone", "fitness",
-    "yoga", "coffeeshop", "cafe", "restaurant", "wedding", "party",
-}
-
-
-def modern(tags, page=""):
-    """क्या इस clip में आज की दुनिया झाँक रही है?"""
-    words = {"".join(ch for ch in w.lower() if ch.isalnum())
-             for w in (tags + " " + page.replace("-", " ").replace("/", " ")).split()}
-    return sorted(words & BANNED)
-
-
-CACHE = ROOT / "cache" / "pixabay"
-CACHE_HOURS = 24
-
-
-def search_cached(key, query):
-    """Pixabay का जवाब 24 घंटे रख लो.
-
-    एक video कई बार बनती है — query बदलती नहीं, पर हर बार वही खोज दोबारा जाती है.
-    Pixabay की रोज़ की सीमा है (100 requests / मिनट), और बिना वजह इंतज़ार भी होता है.
-    जवाब में clip के पते होते हैं, key नहीं — इसलिए cache में कुछ गोपनीय नहीं जाता.
-    """
-    CACHE.mkdir(parents=True, exist_ok=True)
-    f = CACHE / (hashlib.sha1(query.encode("utf-8")).hexdigest()[:16] + ".json")
-    if f.is_file() and (time.time() - f.stat().st_mtime) < CACHE_HOURS * 3600:
-        try:
-            return json.loads(f.read_text(encoding="utf-8")), True
-        except json.JSONDecodeError:
-            pass              # बिगड़ी हुई फ़ाइल — दोबारा माँग लो
-    url = ("https://pixabay.com/api/videos/?per_page=20&video_type=film"
-           f"&key={urllib.parse.quote(key)}&q={urllib.parse.quote(query)}")
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-        data = json.loads(r.read().decode("utf-8"))
-    f.write_text(json.dumps(data), encoding="utf-8")
-    return data, False
-
-
-def pixabay(key, query, dest, skip=0, used=()):
-    try:
-        data, _hit = search_cached(key, query)
-    except Exception as e:
-        return None, f"Pixabay failed: {type(e).__name__} {getattr(e, 'code', '')}".strip()
-    hits = (data.get("hits") or [])[skip:]
-    if not hits:
-        return None, f"Pixabay: no clip #{skip + 1} for {query!r}"
-    for h in hits:
-        if h.get("pageURL", "") in used:
-            continue          # यह clip किसी और beat पर पहले ही चल चुकी है
-        tags = h.get("tags", "")
-        page = h.get("pageURL", "")
-        hit = modern(tags, page)
-        if hit:
-            continue          # आज की चीज़ें — 1983 की फ़ाइल में नहीं चलेंगी
-        if not relevant(query, tags + " " + page.replace("-", " ")):
-            continue
-        for name in ("medium", "large", "small"):
-            v = (h.get("videos") or {}).get(name) or {}
-            if v.get("url") and (v.get("width") or 0) >= 1280:
-                if not _download(v["url"], dest):
-                    return None, "Pixabay: download failed"
-                return dest, {"source": "Pixabay", "author": h.get("user", "unknown"),
-                              "page": h.get("pageURL", ""), "tags": tags,
-                              "license": "Pixabay Content License"}
-    return None, f"Pixabay: nothing on-topic for {query!r}"
-
-
-def pathlib_suffix(url):
-    """तस्वीर के पते से उसका extension, वरना .jpg."""
-    tail = url.split("?")[0].rsplit("/", 1)[-1]
-    ext = ("." + tail.rsplit(".", 1)[-1].lower()) if "." in tail else ""
-    return ext if ext in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
 
 
 def still(url, dest, seconds):
@@ -338,6 +209,18 @@ def main():
     # Pexels अपनी API key नहीं देता, इसलिए B-roll का एकमात्र स्रोत Pixabay है.
     sources = [("PIXABAY_API_KEY", pixabay)]
     raw = out / "assets" / "_src"
+
+    # ताक़ — अगर बनी हो. इसी को देखकर script लिखी गई थी.
+    shelf = {}
+    ev_file = Path(a.plan).parent / "evidence.json"
+    if ev_file.is_file():
+        try:
+            shelf = {s["id"]: s
+                     for s in json.loads(ev_file.read_text(encoding="utf-8"))["shelf"]}
+            print(f"ताक़: {ev_file.name} — {len(shelf)} चीज़ें")
+        except Exception as e:
+            print(f"ताक़ पढ़ी नहीं गई: {type(e).__name__}")
+
     credits, notes = [], []
     # एक ही footage दो beats पर दिखे तो film सस्ती लगती है, और दर्शक को लगता है
     # कहानी वहीं लौट आई. इसलिए हर चुनी हुई clip यहाँ दर्ज होती है.
@@ -362,6 +245,34 @@ def main():
                              f"-- credit पाने के लिए इसे --force से बिना --reuse-clips बनाओ")
             continue
         b["has"] = False
+
+        # ---- पहले ताक़ देखो ----
+        # beat में "evidence" हो तो चुनाव पहले ही हो चुका है: script इसी तस्वीर
+        # को देखकर लिखी गई थी (scripts/evidence.py). यहाँ खोजना नहीं है, उठाना है.
+        # यही वह उलटा क्रम है जो "Petrov does not report it" को एक दुकान की
+        # तस्वीर पर बैठने से रोकता है.
+        ev_id = b.get("evidence")
+        if ev_id:
+            item = shelf.get(ev_id)
+            if not item:
+                notes.append(f"beat {i}: ताक़ में '{ev_id}' नहीं है — "
+                             f"scripts/evidence.py दोबारा चलाओ")
+                continue
+            src = ROOT / item["file"]
+            ok = (still(src.as_uri(), dest, want) if item["kind"] == "photo"
+                  else fit(src, dest, want))
+            if ok:
+                b["has"] = True
+                credits.append({"beat": i, "source": item["source"],
+                                "author": item["author"],
+                                "licence": item.get("license", "?"),
+                                "page": item.get("page", ""), "file": dest.name,
+                                "query": f"(ताक़: {ev_id})"})
+                notes.append(f"beat {i}: ताक़ से — {ev_id} · {item['shows'][:46]}")
+            else:
+                notes.append(f"beat {i}: ताक़ वाली फ़ाइल नहीं बनी ({ev_id})")
+            continue
+
         # असली आदमी का नाम लिया जा रहा हो तो stock footage नहीं चलती — वहाँ
         # beat में "image" होता है, खुली licence वाली तस्वीर का सीधा पता.
         img = b.get("image")

@@ -100,12 +100,43 @@ HyperFrames, ElevenLabs, Pixabay), और **हर एक को सोचा-�
 **हर दावा कम से कम दो अलग sources से जाँचा जाए** (Wikipedia / Wikidata पहली पसंद)।
 जो दावा दो जगह से पक्का न हो, वो video में नहीं जाएगा।
 
+### 2b. सबूत पहले, script बाद में  ← **यही क्रम है, उल्टा नहीं**
+
+```powershell
+python scripts/evidence.py plans/<name>/needs.json --per 3
+python scripts/evidence.py plans/<name>/needs.json --shelf   # बनी हुई ताक़ देखो
+```
+
+`needs.json` में लिखो कि किन-किन चीज़ों की तस्वीर चाहिए (हर एक का `id`, `kind`
+clip/photo, और English खोज-शब्द)। script यह पढ़कर Pixabay और Wikimedia Commons
+पर ढूँढता है, हर उम्मीदवार का एक frame vision model को दिखाता है और पूछता है कि
+**यह सचमुच दिखाता क्या है** — किसी वाक्य से मेल खाता है या नहीं, यह नहीं पूछता,
+क्योंकि अभी वाक्य लिखा ही नहीं गया। नतीजा `evidence.json` में एक "ताक़" है।
+
+**Script इसी ताक़ को देखकर लिखी जाती है। जो ताक़ पर नहीं है, उसका वाक्य मत लिखो।**
+
+फिर scene-plan के beat में `query` की जगह `evidence: "<id>"` जाता है — चुनाव
+पहले ही हो चुका, build के वक़्त कोई खोज नहीं।
+
+<details><summary>यह क्रम क्यों बदला</summary>
+
+पहले हम script लिखते थे, फिर footage ढूँढते थे, फिर `check_frames.py` से
+ग़लतियाँ पकड़ते थे। जाल काम करता है, पर तब तक script लिखी जा चुकी होती है और
+बदलने की गुंजाइश नहीं बचती — इसीलिए "Petrov does not report it" एक दुकान की
+तस्वीर पर बैठ गया और "the satellite system was new" hoodie पहने coder पर।
+
+Vox इसे उल्टा करता है: पहले यह देखो कि किस चीज़ का सबूत मौजूद है, फिर उसी पर
+वाक्य लिखो। उनकी producer का नियम — narrator जो कहे, वह दिखना चाहिए।
+
+`check_frames.py` हटा नहीं है। वह अब भी आख़िरी जाल है। पर जाल पर चलना नहीं है।
+</details>
+
 ### 3. Script
 हर video की अपनी `script.md`, और उसके नियम एक ही जगह:
 **[docs/script-rules.md](docs/script-rules.md)** — cold-open hook (पहले 3 सेकंड में झटका,
 10 सेकंड में दाँव, कोई भूमिका नहीं), हर डेढ़-दो मिनट पर नया मोड़, एक असली किरदार के साथ
 चलती कहानी, सबसे बड़ा राज़ आख़िर में + अटकने वाली लाइन, और subscribe/like/comment कहानी
-तोड़े बिना। Script पहले, visuals बाद में।
+तोड़े बिना। **Script ताक़ (§2b) देखकर लिखो** — जो तस्वीर मौजूद नहीं, उसका वाक्य नहीं।
 
 ### 3b. आवाज़ और captions
 `python scripts/voiceover.py <script.md> -o <folder>`

@@ -310,8 +310,8 @@ html, body { width:1920px; height:1080px; overflow:hidden; background:var(--desk
       <div id="turn1" class="v-turn"><i></i><b>File 03 · the price</b></div>
 
       <div id="close"><div class="body" data-layout-allow-overflow>
-        <div class="c1">Archive · 1983 Soviet nuclear false alarm</div>
-        <div class="c2">the entire human race</div>
+        <div class="c1">Next file</div>
+        <div class="c2">The engineer who warned them the night before.</div>
       </div></div>
 
       <div class="v-track"><i id="fill"></i></div>
@@ -508,7 +508,12 @@ BEATS.forEach((b, i) => {
 /* ---------- 5. नक़्शा ठीक उसी पल, जब "country" कहा जाता है ---------- */
 tl.fromTo("#exh", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T_COUNTRY - 1.5)
   .fromTo("#chip", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, T_COUNTRY + 0.1)
-  .to("#chip", { opacity: 0, duration: 0.3, ease: "power2.in" }, T_ASK2 - 0.45)
+  /* chip उसी exhibit का हिस्सा है, इसलिए उसी के साथ जाए.
+     पहले यह T_ASK2 से बँधा था — वह arcs खिंचने की घड़ी है, अलग चीज़. इस फ़िल्म
+     में दोनों शब्द एक ही निकले (T_COUNTRY = T_ASK2 = 51.38s), तो छिपने का tween
+     दिखने से पहले चल गया और "UNITED STATES" आख़िर तक टँगा रह गया — 71s पर भी,
+     167s पर भी, जहाँ बात अमेरिका की थी ही नहीं. */
+  .to("#chip", { opacity: 0, duration: 0.3, ease: "power2.in" }, T_EXH_OUT - 0.45)
   .to("#exh", { opacity: 0, duration: 0.45, ease: "power2.in" }, T_EXH_OUT);
 
 /* globe के अपने tween — main पर नहीं, gtl पर; समय वही रहता है */

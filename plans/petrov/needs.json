@@ -1,0 +1,15 @@
+{
+ "topic": "Stanislav Petrov and the 1983 Soviet nuclear false alarm",
+ "era": "1983, Soviet Union, the Cold War",
+ "note": "script लिखने से पहले यही चलता है. यहाँ जो मिलेगा, script उसी पर लिखी जाएगी — उल्टा नहीं.",
+ "needs": [
+  {"id": "command-room", "kind": "clip", "want": "एक अँधेरा military command room, चमकती screens",
+   "search": ["dark control room monitors", "radar screen green glow"]},
+  {"id": "officer", "kind": "clip", "want": "वर्दी में एक अकेला आदमी, चेहरा camera की तरफ़ नहीं",
+   "search": ["soldier uniform silhouette night", "man alone corridor dark"]},
+  {"id": "petrov", "kind": "photo", "want": "ख़ुद Stanislav Petrov की असली तस्वीर",
+   "search": ["Stanislav Petrov"]},
+  {"id": "moscow-1983", "kind": "photo", "want": "1983 के आसपास की असली सोवियत जगह",
+   "search": ["Moscow 1983", "Soviet Union 1980s street"]}
+ ]
+}

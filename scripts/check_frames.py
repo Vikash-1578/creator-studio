@@ -17,17 +17,11 @@ import urllib.error, urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-API = "https://openrouter.ai/api/v1/chat/completions"
+# model से पूछने का तरीक़ा veriova/vision.py में है — वही scripts/evidence.py
+# भी इस्तेमाल करता है (script लिखने से पहले) और यह भी (build के बाद).
+sys.path.insert(0, ROOT)
+from veriova.vision import API, MODELS, ask, parse   # noqa: E402
 
-# पहले मुफ़्त, फिर सस्ते. पहला जो चल जाए वही इस्तेमाल होता है.
-MODELS = [
-    "nvidia/nemotron-3.5-super-vl:free",
-    "google/gemma-4-31b-it:free",
-    "google/gemma-4-26b-a4b-it:free",
-    "deepseek/deepseek-v4.1-flash-1214",      # ~$0.034 / 1M input
-    "qwen/qwen3.7-flash",                     # ~$0.030 / 1M input
-    "google/gemma-4-26b-a4b-it",              # ~$0.033 / 1M input
-]
 
 ASK = """You are checking one frame of a documentary against the words spoken at that exact moment.
 
@@ -114,46 +108,6 @@ def snapshot(project, times):
                         "-vf", "scale=1024:-2", "-q:v", "5", d], check=True)
         small.append(d)
     return small
-
-
-def ask(key, model, image, prompt, tries=3):
-    b64 = base64.b64encode(open(image, "rb").read()).decode()
-    body = json.dumps({
-        "model": model, "max_tokens": 800, "temperature": 0,
-        # सोचने वाले models पूरा budget सोचने में लगा देते हैं और जवाब ख़ाली आता है
-        "reasoning": {"enabled": False},
-        "messages": [{"role": "user", "content": [
-            {"type": "text", "text": prompt},
-            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}]}],
-    }).encode()
-    last = ""
-    for t in range(tries):
-        req = urllib.request.Request(API, data=body, headers={
-            "Authorization": "Bearer " + key, "Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=180) as f:
-                j = json.load(f)
-            return j["choices"][0]["message"]["content"], j.get("usage", {}), None
-        except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code} {e.read().decode('utf-8', 'replace')[:180]}"
-            if e.code in (429, 502, 503) and t + 1 < tries:
-                time.sleep(4 * (t + 1)); continue
-            return None, {}, last
-        except Exception as e:
-            last = f"{type(e).__name__} {str(e)[:140]}"
-            if t + 1 < tries:
-                time.sleep(3); continue
-    return None, {}, last
-
-
-def parse(text):
-    m = re.search(r"\{.*\}", text or "", re.S)
-    if not m:
-        return None
-    try:
-        return json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return None
 
 
 def main():

@@ -33,8 +33,8 @@
   },
   "routes_at": "Then four more",
   "close": {
-    "src": "Archive · 1983 Soviet nuclear false alarm",
-    "line": "the entire human race"
+    "src": "Next file",
+    "line": "The engineer who warned them the night before."
   },
   "beats": [
     {
@@ -352,11 +352,7 @@
     },
     {
       "at": "The satellite system was new",
-      "query": "satellite assembly engineers facility",
-      "query_alt": [
-        "spacecraft testing clean room",
-        "antenna dish construction"
-      ],
+      "evidence": "command-room-3",
       "wi": 154,
       "s": 69.44,
       "e": 72.96,
@@ -678,11 +674,7 @@
     },
     {
       "at": "Five minutes. One screen",
-      "query": "crt monitor screen glow dark",
-      "query_alt": [
-        "old screen static close",
-        "green terminal text screen"
-      ],
+      "evidence": "command-room-1",
       "wi": 400,
       "s": 165.36,
       "e": 169.547,

@@ -253,15 +253,13 @@
       "luma": 102.2
     },
     {
+      "beat": 23,
       "source": "Pixabay",
       "author": "blackmarketmusic",
-      "page": "https://pixabay.com/videos/id-143993/",
-      "tags": "hospital, clinic, doctor, patient, medical examination, neurological examination, healthcare, diagnosis, medicine, health, medical, clinical, neurology, coordination test, arm extension, reflex test, white coat, face mask, examination room, male patient, physician",
-      "license": "Pixabay Content License",
-      "beat": 23,
-      "query": "spacecraft testing clean room",
+      "licence": "Pixabay Content License",
+      "page": "https://pixabay.com/videos/id-139021/",
       "file": "shot23.mp4",
-      "luma": 134.0
+      "query": "(ताक़: command-room-3)"
     },
     {
       "source": "Pixabay",
@@ -513,15 +511,13 @@
       "luma": 49.3
     },
     {
-      "source": "Pixabay",
-      "author": "padrinan",
-      "page": "https://pixabay.com/videos/id-58010/",
-      "tags": "television, CRT-screen, static, interference, scanline, analog, signal, noise, distortion, flicker, blue, black, texture, pattern, retro, vintage, technology, close-up, abstract, monitor",
-      "license": "Pixabay Content License",
       "beat": 47,
-      "query": "crt monitor screen glow dark",
+      "source": "Pixabay",
+      "author": "blackmarketmusic",
+      "licence": "Pixabay Content License",
+      "page": "https://pixabay.com/videos/id-139020/",
       "file": "shot47.mp4",
-      "luma": 42.8
+      "query": "(ताक़: command-room-1)"
     },
     {
       "source": "Pixabay",
