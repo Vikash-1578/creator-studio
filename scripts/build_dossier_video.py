@@ -13,6 +13,9 @@ import argparse, hashlib, html, json, os, re, shutil, subprocess, sys, time
 import urllib.parse, urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from veriova import captions as CAP  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 TOPO = ROOT / "data" / "countries-110m.json"
 STYLE = ROOT / "styles" / "veriova.css"
@@ -88,40 +91,6 @@ def word_index(words, spec, what="beat"):
     if isinstance(spec, int):
         return spec
     return find_at(words, str(spec), what)
-
-
-def caption_lines(words, max_words=8, max_gap=0.75, max_len=4.2, cap=14):
-    """शब्दों को पढ़ने लायक़ पंक्तियों में बाँटो — एक बार screen पर एक ही पंक्ति.
-
-    HyperFrames का नियम: पंक्ति कम से कम 0.5 + 0.3 x शब्द सेकंड रहे. आवाज़ कभी-कभी
-    इससे तेज़ बोल जाती है, इसलिए जो पंक्ति अपनी गिनती पूरी नहीं करती उसे अगली के
-    साथ जोड़ दिया जाता है — जोड़ने से समय बढ़ता है गिनती से ज़्यादा, इसलिए यह
-    ठहरता है, घटता नहीं.
-    """
-    def floor(n):
-        return 0.5 + 0.3 * n
-
-    lines, cur = [], []
-    for w in words:
-        if cur and (len(cur) >= max_words
-                    or w["s"] - cur[-1]["e"] > max_gap
-                    or w["e"] - cur[0]["s"] > max_len
-                    or cur[-1]["w"].endswith((".", "?", "!", ":"))):
-            lines.append(cur); cur = []
-        cur.append(w)
-    if cur:
-        lines.append(cur)
-
-    merged, i = [], 0
-    while i < len(lines):
-        ln = lines[i]
-        while (i + 1 < len(lines) and len(ln) + len(lines[i + 1]) <= cap
-               and (lines[i + 1][0]["s"] - ln[0]["s"]) < floor(len(ln))):
-            i += 1
-            ln = ln + lines[i]
-        merged.append(ln)
-        i += 1
-    return merged
 
 
 def read_env(path):
@@ -456,18 +425,25 @@ def main():
     keys = {k.strip(".,!?;:\u201c\u201d").lower() for k in plan.get("highlight", [])}
     def norm(s): return s.strip(".,!?;:\u201c\u201d").lower()
 
-    lines = caption_lines(words)
+    # captions का हिसाब veriova/captions.py में है, .srt वाली फ़ाइल के साथ साझा:
+    # Netflix 42 अक्षर/20 cps, BBC 0.3s प्रति शब्द, HyperFrames की अपनी तलहटी.
+    caps = CAP.split(words)
     LEAD_CAP = 0.26      # पंक्ति बोले जाने से ज़रा पहले आ जाए, जैसे असली subtitles
-    starts = [round(ln[0]["s"] - LEAD_CAP, 3) for ln in lines]
+    starts = [round(c["s"] - LEAD_CAP, 3) for c in caps]
     lines_html, lines_json = [], []
-    for i, ln in enumerate(lines):
-        txt = " ".join(
-            (f'<i>{html.escape(w["w"])}</i>' if norm(w["w"]) in keys else html.escape(w["w"]))
-            for w in ln)
+    for i, cp in enumerate(caps):
+        ws = cp["words"]
+        brk = CAP.wrap_at(cp["text"])      # 42 अक्षर से चौड़ी पंक्ति screen से बाहर
+        bits = []
+        for j, w in enumerate(ws):
+            if brk is not None and j == brk:
+                bits.append("<br>")
+            bits.append(f'<i>{html.escape(w["w"])}</i>'
+                        if norm(w["w"]) in keys else html.escape(w["w"]))
+        txt = " ".join(bits).replace(" <br> ", "<br>")
         lines_html.append(f'        <div class="line" id="L{i}">{txt}</div>')
         # ठीक अगली पंक्ति के आने तक, ताकि दोनों कभी एक साथ screen पर न हों
-        end = starts[i + 1] if i + 1 < len(lines) else ln[-1]["e"] + 0.9
-        end = min(end, ln[-1]["e"] + 1.6)
+        end = starts[i + 1] if i + 1 < len(caps) else cp["e"] + 0.9
         lines_json.append({"i": i, "s": starts[i], "e": round(end, 3)})
 
     turns_html, turns_json = [], []

@@ -11,6 +11,7 @@ captions **लिखी हुई script** से बनती हैं — आ
 """
 import argparse, base64, json, os, re, subprocess, sys, urllib.error, urllib.request
 from datetime import date, datetime, timezone
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -166,52 +167,10 @@ def words_from_alignment(al, offset):
     return words
 
 
-# पढ़ने की रफ़्तार के मानक (प्रसारण उद्योग से, अंदाज़े से नहीं):
-#   Netflix Timed Text Style Guide — एक लाइन में 42 अक्षर, दो लाइन तक, 20 अक्षर
-#   प्रति सेकंड तक (बड़ों के लिए). BBC Subtitle Guidelines — 160-180 शब्द प्रति
-#   मिनट, और हर शब्द के लिए कम-से-कम 0.3 सेकंड.
-# हम 17 cps पर निशाना रखते हैं (थोड़ी गुंजाइश के साथ) और 20 के ऊपर को ख़राब मानते हैं.
-CPS_GOOD, CPS_MAX, MIN_EVENT = 17.0, 20.0, 0.833
-
-
-def caption_speed(lines):
-    """हर caption कितनी तेज़ पढ़नी पड़ती है — और कितनी बहुत तेज़ हैं."""
-    out = []
-    for text, s, e in lines:
-        dur = max(1e-3, e - s)
-        out.append({"text": text, "s": s, "e": e, "dur": round(dur, 2),
-                    "cps": round(len(text) / dur, 1), "chars": len(text)})
-    return out
-
-
-def srt(words, max_words=7, max_gap=0.7, max_len=3.6, with_lines=False):
-    """शब्दों को पढ़ने लायक़ पंक्तियों में बाँधो.
-
-    with_lines=True देने पर (text, शुरू, अंत) की सूची भी लौटाता है, ताकि पढ़ने की
-    रफ़्तार नापी जा सके.
-    """
-    lines, cur = [], []
-    for w in words:
-        if cur and (len(cur) >= max_words
-                    or w["s"] - cur[-1]["e"] > max_gap
-                    or w["e"] - cur[0]["s"] > max_len
-                    or cur[-1]["w"].endswith((".", "?", "!"))):
-            lines.append(cur); cur = []
-        cur.append(w)
-    if cur:
-        lines.append(cur)
-
-    def ts(x):
-        h, r = divmod(x, 3600); m, s = divmod(r, 60)
-        return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)):03d}"
-
-    out, spans = [], []
-    for i, ln in enumerate(lines, 1):
-        text = " ".join(w["w"] for w in ln)
-        spans.append((text, ln[0]["s"], ln[-1]["e"]))
-        out.append(f"{i}\n{ts(ln[0]['s'])} --> {ts(ln[-1]['e'])}\n{text}\n")
-    body = "\n".join(out)
-    return (body, spans) if with_lines else body
+# captions का सारा हिसाब एक ही जगह है: veriova/captions.py
+# (Netflix 42 अक्षर/20 cps, BBC 0.3s प्रति शब्द, HyperFrames की अपनी तलहटी)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from veriova import captions as CAP  # noqa: E402
 
 
 def log_cost(path, entry):
@@ -312,24 +271,10 @@ def main():
                    "language": meta.get("language", "en"), "source": "elevenlabs-timestamps",
                    "model": MODEL, "voice": vname, "words": words}, f,
                   ensure_ascii=False, indent=2)
-    srt_text, srt_lines = srt(words, with_lines=True)
-    open(os.path.join(a.out, "captions.srt"), "w", encoding="utf-8").write(srt_text)
-    speed = caption_speed(srt_lines)
-    fast = [x for x in speed if x["cps"] > CPS_MAX]
-    short = [x for x in speed if x["dur"] < MIN_EVENT]
-    worst = max(speed, key=lambda x: x["cps"]) if speed else None
-    print(f"पढ़ने की रफ़्तार: {len(speed)} captions, सबसे तेज़ "
-          f"{worst['cps'] if worst else 0} cps "
-          f"(निशाना {CPS_GOOD:.0f}, हद {CPS_MAX:.0f})")
-    if fast or short:
-        if fast:
-            print(f"  {len(fast)} बहुत तेज़ — पढ़ने का वक़्त नहीं मिलेगा:")
-            for x in fast[:4]:
-                print(f"    {x['cps']} cps  {x['dur']}s  \"{x['text'][:52]}\"")
-        if short:
-            print(f"  {len(short)} बहुत छोटी ({MIN_EVENT}s से कम)")
-    else:
-        print("  सब पढ़ने लायक़ हैं")
+    caps = CAP.split(words)
+    open(os.path.join(a.out, "captions.srt"), "w", encoding="utf-8").write(
+        CAP.to_srt(caps))
+    CAP.report(caps)
 
     tot = log_cost(a.cost, {
         "video": meta.get("case") or os.path.basename(a.script),
