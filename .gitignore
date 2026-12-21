@@ -25,3 +25,6 @@ tools/
 projects/*/assets/
 projects/*/.hyperframes/
 projects/*/vendor/
+
+# 3D प्रयोगशाला बन जाती है, रखने की ज़रूरत नहीं
+projects/_lab-3d/
